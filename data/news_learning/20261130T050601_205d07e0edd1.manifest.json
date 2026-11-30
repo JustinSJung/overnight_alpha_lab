@@ -1,0 +1,11 @@
+{
+  "schema": "point_in_time_news_v1",
+  "observed_at": "2026-11-30T05:06:01.592550+00:00",
+  "rows": 2198,
+  "sha256": "db2665c83d4821d84e74073b19875391726294674512d496564e5e30dc07b6e5",
+  "requests": [],
+  "rejected": {},
+  "catalog_sha256": "f3592c50fa68d09a7642a9e14f051a6954c413a368d08866c42ef867bb60a6d0",
+  "social_media_collected": false,
+  "scope": "Public headline metadata only; no full article bodies or private posts"
+}
