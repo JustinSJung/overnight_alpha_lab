@@ -1,0 +1,21 @@
+﻿source_provider,query,provider_mix,news_count,unique_source_count,positive_keyword_count,negative_keyword_count,risk_keyword_count,rumor_noise_keyword_count,attention_keyword_count,news_attention_score,rumor_noise_score,news_risk_score,top_titles
+google_news_rss,000040,google_news_rss,5,1,0,2,2,0,0,5,0,6,[MK 골든크로스 돌파종목 : 동아에스티(170900) & KR모터스(000040)] - 매일경제 마켓 | 다이나맥 (000040) - ThinkPool | [MK 골든크로스 돌파종목 : 동아에스티(170900) & KR모터스(000040)] - 매일경제
+google_news_rss,000370,google_news_rss,5,1,2,2,2,0,0,7,0,6,"한화, 63빌딩 멤버십에 ‘PLUS’ 첫 적용 - NSP통신 | 한화금융 PLUS, 63빌딩 멤버십 출시 - 데일리바이트(DAILY BYTE) | 한화손보, 2분기 순익 1천164억, 45.6%↑…신계약 CSM 분기최대 - 매일경제 마켓"
+google_news_rss,000430,google_news_rss,5,1,1,2,2,1,1,8,2,6,"장가계(000430 SZ), 대용고성 재개장 흥행…한 달여 만에 100만명 방문 - 알파경제 | 대원강업 (000430) - ThinkPool | [생생한 주식쇼 생쇼] 대원강업 (000430) - 매일경제TV"
+google_news_rss,000640,google_news_rss,5,1,3,2,2,0,0,8,0,6,"동아제약, 지배구조 3년 연속 A등급 이상…2027년 주주환원정책 검토 - NSP통신 | [실적속보]동아제약, 3년 중 최고 매출 달성, 영업이익은 전년동기 대비 5.4%↑ (연결) - ThinkPool | [바이오스냅] 동아쏘시오그룹, 창립 94주년 기념식 - 연합뉴스"
+google_news_rss,011560,google_news_rss,5,1,2,2,2,0,0,7,0,6,"InvestingPro 적정가치 분석, 국내 산업재 종목에서 64% 수익률 기록 By Investing.com - Investing.com 한국어 | 대한민국 대표 가치투자포털 - 아이투자 | [MK 골든크로스 돌파종목 : 세보엠이씨(011560) & 가온칩스(399720)] - 매일경제"
+google_news_rss,016090,google_news_rss,5,1,2,3,3,0,0,7,0,9,"대현 (016090) - ThinkPool | 대현, 3분기 영업이익 1억원…전년 적자서 흑자 전환 - 비건뉴스 | [종목상담] 신성통상(005390), 대현(016090), 흥아해운(003280) - 매일경제TV"
+google_news_rss,018470,google_news_rss,5,1,3,4,1,1,0,10,2,6,"조일알미늄(018470)밀릴때마다 물량 모아둘 기회로 보이며 이후 전망 및 대응전략. - ThinkPool | 조일알미늄, 양극박 증설에 일감 기대…판가 하락은 변수 - IB토마토 | InvestingPro, 조일알미늄 48% 하락 21개월 전 미리 경고 By Investing.com - Investing.com 한국어"
+google_news_rss,025770,google_news_rss,5,1,1,1,1,0,0,6,0,3,"한국정보통신(025770) - ThinkPool | KB국민은행, 네이버페이 등과 업무협약…소상공인 지원 - 연합뉴스 | 한국정보통신 3분기 영업이익 113억원…매출은 14.9% 증가 - 비건뉴스"
+google_news_rss,027410,google_news_rss,5,1,0,2,2,0,0,5,0,6,"'저PBR 기업' 공개 효과?…지난달 11개사 자사주 취득·소각 - 연합뉴스 | BGF (027410) - ThinkPool | BGF ""계열사 케이엔더블유 주식 818억원에 취득…지분율 56.9%"" - 연합뉴스"
+google_news_rss,031820,google_news_rss,5,1,5,1,1,0,0,10,0,3,"아이티센씨티에스, IT서비스주 고ROE+저PER+저PBR 1위 - 버핏연구소 | 아이티센씨티에스 (031820) - ThinkPool | 아이티센씨티에스, 주식병합 결정 - 디지털투데이"
+google_news_rss,036120,google_news_rss,5,1,0,2,2,0,2,5,0,6,"서울평가정보, 최대주주 50만 주 장내매수 전격 개시… 연말 수급 모멘텀 '본격화' - 인포스탁데일리 | 서울평가정보, 최대주주 50만주 장내매수 본격 실행 - 이데일리 | 서울평가정보, 주주가치 제고 총력…최대주주 ‘50만주’ 매수 예고 - 마켓인"
+google_news_rss,038680,google_news_rss,5,1,3,1,1,1,1,10,2,3,"특징주, 에스넷-네트워크통합 테마 상승세에 18.79% ↑ - 매일경제 마켓 | 에스넷 (038680) - ThinkPool | 이상엽 전무, 에스넷 주식 5000주 증가 - 디지털투데이"
+google_news_rss,060310,google_news_rss,5,1,2,2,2,1,1,9,2,6,"3S (060310) - ThinkPool | 3S, 주식병합 결정 임시주총서 부결 - edaily.co.kr | 대한민국 대표 가치투자포털 - 아이투자"
+google_news_rss,122450,google_news_rss,5,1,2,2,2,0,0,7,0,6,"[리포트 브리핑]KX, '3Q26 Review: 똑똑한 자회사들이 실적 성장 견인' Not Rated - 유진투자증권 - 뉴스핌 | KMH그룹, 사명 'KX그룹'으로 변경…""새 비전 수립"" - 연합뉴스 | KX이노베이션 “캐시카우를 기반으로 기회 확장” - 마켓인"
+google_news_rss,130660,google_news_rss,5,1,4,5,2,1,1,11,2,9,"한전산업개발(주), 정정공시 22건과 '이익 vs 현금' 괴리, 매출채권·현금 감소가 드러낸 실무 리스크 - 데일리연합 | 한전산업 (130660) - ThinkPool | 한전산업 수주공시 - 한국바스프 여수공장 보일러 O&M 175.1억원 (매출액대비 4.76 %) - 한국경제"
+google_news_rss,131220,google_news_rss,5,1,0,2,2,0,0,5,0,6,"경기도의회 신미숙 의원, 외국인노동자 지원사업 중단 경기도 질타 - 코리아투데이뉴스 | 박균택 의원 “임기 2년 만에 ‘정치 인생 건 약속’ 현실로… 윤석열 탄핵·군공항 이전 가시화 달성” - 일등방송 | Gillian Robertson | Submission Showcase - UFC.com"
+google_news_rss,199150,google_news_rss,1,1,0,1,1,0,0,1,0,3,"김지훈, 넷플릭스 시리즈 '다 이루어질지니' 카리스마·유머 모두 갖춘 김기사 役으로 완벽 변신! - K-Classic News"
+google_news_rss,215090,google_news_rss,5,1,2,2,2,0,0,7,0,6,"솔디펜스 (215090) - ThinkPool | 인텔리콘연구소, 교육박람회서 교권 보호 AI '나눔이' 선보인다...양석용 대표 특별 강연도 - 법률신문 | 주가 살리기…솔디펜스의 선택은 병합 - IB토마토"
+google_news_rss,290270,google_news_rss,5,1,4,1,1,0,0,9,0,3,휴네시온 (290270) - ThinkPool | 대한민국 대표 가치투자포털 - 아이투자 | 한국 보안주식 왜 저평가?...보안 상장사 9곳 뭉쳐 공동 설명회 - 지디넷코리아
+google_news_rss,391710,google_news_rss,5,1,4,2,2,1,1,11,2,6,"코닉오토메이션 (391710) - ThinkPool | 특징주, 코닉오토메이션-정보보안 테마 상승세에 19.96% ↑ - 매일경제 마켓 | [생생한 주식쇼 생쇼] 코닉오토메이션 (391710) - 매일경제TV"
