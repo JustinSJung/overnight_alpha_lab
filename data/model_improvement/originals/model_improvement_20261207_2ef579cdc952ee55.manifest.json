@@ -1,0 +1,43 @@
+{
+  "schema": "model_improvement_original_v1",
+  "ledger_file": "model_improvement_20261207_2ef579cdc952ee55.csv",
+  "sha256": "84a9cec52b7d12f9dab2d7db179c8a59d9460f92001f24049b10741f5eecc681",
+  "protocol_sha256": "bcc198875a5243258c026eeeef3624e5e844a66e541c61807bb54965fcc243f8",
+  "recorded_at": "2026-12-08T06:11:29.761137+09:00",
+  "signal_date": "2026-12-07",
+  "candidate_count": 842,
+  "models": {
+    "extra_trees_504": {
+      "dataset_sha256": "1fefe8762d75a7946628f11957c27cd758e8e8490209797746a5b679053027bf",
+      "trained_at": "2026-12-07T21:09:22.759645+00:00",
+      "as_of": "2026-12-07",
+      "target_version": "next_open_to_fifth_close_v1",
+      "baseline_probability": 0.3820838442250451,
+      "model_family": "extra_trees_504"
+    },
+    "auto_linear_504_v1": {
+      "dataset_sha256": "1fefe8762d75a7946628f11957c27cd758e8e8490209797746a5b679053027bf",
+      "trained_at": "2026-12-07T21:10:41.972577+00:00",
+      "as_of": "2026-12-07",
+      "target_version": "next_open_to_fifth_close_v1",
+      "baseline_probability": 0.3820838442250451,
+      "model_family": "auto_linear_504_v1"
+    },
+    "auto_hgb_504_v1": {
+      "dataset_sha256": "1fefe8762d75a7946628f11957c27cd758e8e8490209797746a5b679053027bf",
+      "trained_at": "2026-12-07T21:11:03.509484+00:00",
+      "as_of": "2026-12-07",
+      "target_version": "next_open_to_fifth_close_v1",
+      "baseline_probability": 0.3820838442250451,
+      "model_family": "auto_hgb_504_v1"
+    },
+    "auto_extra_252_v1": {
+      "dataset_sha256": "c005cb76534a89413b290b250b5d26e17c056be63c47fb164d57573a59cb9cab",
+      "trained_at": "2026-12-07T21:11:29.659889+00:00",
+      "as_of": "2026-12-07",
+      "target_version": "next_open_to_fifth_close_v1",
+      "baseline_probability": 0.3820838442250451,
+      "model_family": "auto_extra_252_v1"
+    }
+  }
+}
