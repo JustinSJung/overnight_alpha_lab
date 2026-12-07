@@ -1,0 +1,13 @@
+{
+  "schema": "point_in_time_news_v1",
+  "observed_at": "2026-12-07T05:16:25.950657+00:00",
+  "rows": 833,
+  "sha256": "b2477bf33ed15de10e622c92300416b471121c2b0846a44313c556a66a408f61",
+  "requests": [],
+  "rejected": {
+    "invalid_publication_or_metadata": 3
+  },
+  "catalog_sha256": "56ec62b6c2bf27799d440ed7510267d7ddc532fb0c5ce1b7cf6aa5d38f7f5957",
+  "social_media_collected": false,
+  "scope": "Public headline metadata only; no full article bodies or private posts"
+}
