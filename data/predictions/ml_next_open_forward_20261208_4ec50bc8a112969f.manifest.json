@@ -1,0 +1,12 @@
+{
+  "schema": "next_open_original_v1",
+  "ledger_file": "ml_next_open_forward_20261208_4ec50bc8a112969f.csv",
+  "sha256": "91f2b42f79fe87f57ca531c45da6e3f7756c31eb84ad1d20141a95515a11d27e",
+  "model": {
+    "dataset_sha256": "57d4513e9f28d4c224889e2df50b7a77ddfe64a3d20f4eeab0e32c03439accbf",
+    "trained_at": "2026-12-08T19:54:44.039756+00:00",
+    "as_of": "2026-12-08",
+    "target_version": "next_open_to_fifth_close_v1",
+    "baseline_probability": 0.38273921798649746
+  }
+}
