@@ -1,6 +1,6 @@
 {
   "schema": "forecast_error_feedback_v1",
-  "price_date": "2026-12-08",
+  "price_date": "2026-12-09",
   "version": "3b81bf6eb11d1a7629b1fd10bdde10092bd6315acf8c0f3711053ebc85b30fc6",
   "recording": "new_prospective_shadow",
   "training": {
@@ -20,14 +20,14 @@
         "hit_rate": 0.4
       },
       "(0.3, 0.4]": {
-        "issued": 13766,
+        "issued": 14563,
         "resolved": 10574,
         "dates": 19,
         "mean_prediction": 0.36152129038969466,
         "hit_rate": 0.4905428409305845
       },
       "(0.4, 0.5]": {
-        "issued": 6123,
+        "issued": 6167,
         "resolved": 5903,
         "dates": 20,
         "mean_prediction": 0.43589688422517275,
@@ -648,19 +648,44 @@
           "hit_rate": null
         },
         "top_minus_bottom": null
+      },
+      {
+        "date": "2026-12-09",
+        "all": {
+          "issued": 841,
+          "resolved": 0,
+          "dates": 0,
+          "mean_prediction": null,
+          "hit_rate": null
+        },
+        "top": {
+          "issued": 168,
+          "resolved": 0,
+          "dates": 0,
+          "mean_prediction": null,
+          "hit_rate": null
+        },
+        "bottom": {
+          "issued": 168,
+          "resolved": 0,
+          "dates": 0,
+          "mean_prediction": null,
+          "hit_rate": null
+        },
+        "top_minus_bottom": null
       }
     ],
     "mean_daily_top_minus_bottom": 0.061002171509134576
   },
   "prospective": {
-    "issued": 14321,
+    "issued": 15162,
     "resolved": 10910,
     "resolved_dates": 13,
     "models": {
       "probability_above_cost": {
         "date_brier": 0.26895968085497235,
         "top_5": {
-          "issued": 85,
+          "issued": 90,
           "resolved": 65,
           "success_count": 35,
           "hit_rate": 0.5384615384615384
@@ -675,7 +700,7 @@
       "shadow": {
         "date_brier": 0.2911585973615653,
         "top_5": {
-          "issued": 85,
+          "issued": 90,
           "resolved": 65,
           "success_count": 27,
           "hit_rate": 0.4153846153846154
