@@ -1,37 +1,37 @@
 {
   "schema": "forecast_error_feedback_v1",
-  "price_date": "2026-12-09",
+  "price_date": "2026-12-10",
   "version": "3b81bf6eb11d1a7629b1fd10bdde10092bd6315acf8c0f3711053ebc85b30fc6",
-  "recording": "new_prospective_shadow",
+  "recording": "no_timely_primary_original",
   "training": {
-    "dates": 20,
-    "cases": 16723,
-    "latest_label": "2026-12-07",
+    "dates": 21,
+    "cases": 17556,
+    "latest_label": "2026-12-10",
     "ready": true,
-    "offset": 0.014122113198651826
+    "offset": 0.015702072499331095
   },
   "base_diagnostics": {
     "probability_bands": {
       "(-0.001, 0.3]": {
         "issued": 38,
-        "resolved": 15,
-        "dates": 5,
-        "mean_prediction": 0.29061568834896373,
+        "resolved": 20,
+        "dates": 6,
+        "mean_prediction": 0.2902998481572593,
         "hit_rate": 0.4
       },
       "(0.3, 0.4]": {
         "issued": 14563,
-        "resolved": 10574,
-        "dates": 19,
-        "mean_prediction": 0.36152129038969466,
-        "hit_rate": 0.4905428409305845
+        "resolved": 11375,
+        "dates": 20,
+        "mean_prediction": 0.36180299941997135,
+        "hit_rate": 0.48720879120879124
       },
       "(0.4, 0.5]": {
         "issued": 6167,
-        "resolved": 5903,
-        "dates": 20,
-        "mean_prediction": 0.43589688422517275,
-        "hit_rate": 0.29629002202270033
+        "resolved": 5930,
+        "dates": 21,
+        "mean_prediction": 0.43577495477759964,
+        "hit_rate": 0.2973018549747049
       },
       "(0.5, 0.6]": {
         "issued": 226,
@@ -553,26 +553,26 @@
         "date": "2026-12-03",
         "all": {
           "issued": 839,
-          "resolved": 0,
-          "dates": 0,
-          "mean_prediction": null,
-          "hit_rate": null
+          "resolved": 833,
+          "dates": 1,
+          "mean_prediction": 0.36647770673400226,
+          "hit_rate": 0.44537815126050423
         },
         "top": {
           "issued": 168,
-          "resolved": 0,
-          "dates": 0,
-          "mean_prediction": null,
-          "hit_rate": null
+          "resolved": 168,
+          "dates": 1,
+          "mean_prediction": 0.39157754581211307,
+          "hit_rate": 0.5714285714285714
         },
         "bottom": {
           "issued": 168,
-          "resolved": 0,
-          "dates": 0,
-          "mean_prediction": null,
-          "hit_rate": null
+          "resolved": 165,
+          "dates": 1,
+          "mean_prediction": 0.3370699616256113,
+          "hit_rate": 0.3212121212121212
         },
-        "top_minus_bottom": null
+        "top_minus_bottom": 0.25021645021645017
       },
       {
         "date": "2026-12-04",
@@ -675,20 +675,20 @@
         "top_minus_bottom": null
       }
     ],
-    "mean_daily_top_minus_bottom": 0.061002171509134576
+    "mean_daily_top_minus_bottom": 0.07001237525710198
   },
   "prospective": {
     "issued": 15162,
-    "resolved": 10910,
-    "resolved_dates": 13,
+    "resolved": 11743,
+    "resolved_dates": 14,
     "models": {
       "probability_above_cost": {
-        "date_brier": 0.26895968085497235,
+        "date_brier": 0.26764803414968985,
         "top_5": {
           "issued": 90,
-          "resolved": 65,
-          "success_count": 35,
-          "hit_rate": 0.5384615384615384
+          "resolved": 70,
+          "success_count": 38,
+          "hit_rate": 0.5428571428571428
         },
         "at_least_60pct_top_5": {
           "issued": 0,
@@ -698,12 +698,12 @@
         }
       },
       "shadow": {
-        "date_brier": 0.2911585973615653,
+        "date_brier": 0.2881337567591463,
         "top_5": {
           "issued": 90,
-          "resolved": 65,
-          "success_count": 27,
-          "hit_rate": 0.4153846153846154
+          "resolved": 70,
+          "success_count": 30,
+          "hit_rate": 0.42857142857142855
         },
         "at_least_60pct_top_5": {
           "issued": 0,
@@ -713,7 +713,7 @@
         }
       },
       "validation_base_rate": {
-        "date_brier": 0.272111814350459
+        "date_brier": 0.27063860511757504
       }
     }
   },
