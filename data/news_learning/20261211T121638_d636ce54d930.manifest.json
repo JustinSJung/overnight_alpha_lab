@@ -1,0 +1,652 @@
+{
+  "schema": "point_in_time_news_v1",
+  "observed_at": "2026-12-11T12:16:38.714055+00:00",
+  "rows": 90,
+  "sha256": "c0592c521dae28f022191cacbe9bafee174aba5052b6ff635104d75264a25e8b",
+  "requests": [
+    {
+      "source_provider": "deepsearch_news",
+      "query": "093050",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "093050",
+      "status": "failed",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "gdelt",
+      "query": "093050",
+      "status": "failed",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "naver_search",
+      "query": "093050",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "deepsearch_news",
+      "query": "티로보틱스",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "티로보틱스",
+      "status": "failed",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "gdelt",
+      "query": "티로보틱스",
+      "status": "failed",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "naver_search",
+      "query": "티로보틱스",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "deepsearch_news",
+      "query": "038290",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "038290",
+      "status": "success",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "gdelt",
+      "query": "038290",
+      "status": "failed",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "naver_search",
+      "query": "038290",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "deepsearch_news",
+      "query": "003610",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "003610",
+      "status": "success",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "gdelt",
+      "query": "003610",
+      "status": "skipped_after_repeated_failures",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "naver_search",
+      "query": "003610",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "deepsearch_news",
+      "query": "452450",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "452450",
+      "status": "success",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "gdelt",
+      "query": "452450",
+      "status": "skipped_after_repeated_failures",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "naver_search",
+      "query": "452450",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "deepsearch_news",
+      "query": "033530",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "033530",
+      "status": "success",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "gdelt",
+      "query": "033530",
+      "status": "skipped_after_repeated_failures",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "naver_search",
+      "query": "033530",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "deepsearch_news",
+      "query": "104040",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "104040",
+      "status": "success",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "gdelt",
+      "query": "104040",
+      "status": "skipped_after_repeated_failures",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "naver_search",
+      "query": "104040",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "deepsearch_news",
+      "query": "023960",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "023960",
+      "status": "success",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "gdelt",
+      "query": "023960",
+      "status": "skipped_after_repeated_failures",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "naver_search",
+      "query": "023960",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "deepsearch_news",
+      "query": "031820",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "031820",
+      "status": "success",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "gdelt",
+      "query": "031820",
+      "status": "skipped_after_repeated_failures",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "naver_search",
+      "query": "031820",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "deepsearch_news",
+      "query": "017800",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "017800",
+      "status": "success",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "gdelt",
+      "query": "017800",
+      "status": "skipped_after_repeated_failures",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "naver_search",
+      "query": "017800",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "deepsearch_news",
+      "query": "070590",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "070590",
+      "status": "success",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "gdelt",
+      "query": "070590",
+      "status": "skipped_after_repeated_failures",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "naver_search",
+      "query": "070590",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "deepsearch_news",
+      "query": "004020",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "004020",
+      "status": "success",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "gdelt",
+      "query": "004020",
+      "status": "skipped_after_repeated_failures",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "naver_search",
+      "query": "004020",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "deepsearch_news",
+      "query": "264450",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "264450",
+      "status": "success",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "gdelt",
+      "query": "264450",
+      "status": "skipped_after_repeated_failures",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "naver_search",
+      "query": "264450",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "deepsearch_news",
+      "query": "032680",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "032680",
+      "status": "success",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "gdelt",
+      "query": "032680",
+      "status": "skipped_after_repeated_failures",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "naver_search",
+      "query": "032680",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "deepsearch_news",
+      "query": "145720",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "145720",
+      "status": "success",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "gdelt",
+      "query": "145720",
+      "status": "skipped_after_repeated_failures",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "naver_search",
+      "query": "145720",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "deepsearch_news",
+      "query": "010170",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "010170",
+      "status": "success",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "gdelt",
+      "query": "010170",
+      "status": "skipped_after_repeated_failures",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "naver_search",
+      "query": "010170",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "deepsearch_news",
+      "query": "061250",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "061250",
+      "status": "success",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "gdelt",
+      "query": "061250",
+      "status": "skipped_after_repeated_failures",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "naver_search",
+      "query": "061250",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "deepsearch_news",
+      "query": "064960",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "064960",
+      "status": "success",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "gdelt",
+      "query": "064960",
+      "status": "skipped_after_repeated_failures",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "naver_search",
+      "query": "064960",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "deepsearch_news",
+      "query": "336570",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "336570",
+      "status": "success",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "gdelt",
+      "query": "336570",
+      "status": "skipped_after_repeated_failures",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "naver_search",
+      "query": "336570",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "deepsearch_news",
+      "query": "000180",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "000180",
+      "status": "success",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "gdelt",
+      "query": "000180",
+      "status": "skipped_after_repeated_failures",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    },
+    {
+      "source_provider": "naver_search",
+      "query": "000180",
+      "status": "skipped_missing_credentials",
+      "stock_codes": [],
+      "topic": "company",
+      "observed_at": "2026-12-11T12:16:38.714055+00:00"
+    }
+  ],
+  "rejected": {},
+  "catalog_sha256": "4afd4afc1263a209aeb8ae7f4a6270d12fd3bd32da1a92745eeb2eed35248071",
+  "social_media_collected": false,
+  "scope": "Public headline metadata only; no full article bodies or private posts"
+}
