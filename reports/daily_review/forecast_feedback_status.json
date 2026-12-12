@@ -1,37 +1,37 @@
 {
   "schema": "forecast_error_feedback_v1",
-  "price_date": "2026-12-10",
+  "price_date": "2026-12-11",
   "version": "3b81bf6eb11d1a7629b1fd10bdde10092bd6315acf8c0f3711053ebc85b30fc6",
-  "recording": "no_timely_primary_original",
+  "recording": "new_prospective_shadow",
   "training": {
-    "dates": 21,
-    "cases": 17556,
-    "latest_label": "2026-12-10",
+    "dates": 22,
+    "cases": 18389,
+    "latest_label": "2026-12-11",
     "ready": true,
-    "offset": 0.015702072499331095
+    "offset": 0.0189464543567187
   },
   "base_diagnostics": {
     "probability_bands": {
       "(-0.001, 0.3]": {
-        "issued": 38,
-        "resolved": 20,
-        "dates": 6,
-        "mean_prediction": 0.2902998481572593,
-        "hit_rate": 0.4
+        "issued": 41,
+        "resolved": 24,
+        "dates": 7,
+        "mean_prediction": 0.2896482404284613,
+        "hit_rate": 0.3333333333333333
       },
       "(0.3, 0.4]": {
-        "issued": 14563,
-        "resolved": 11375,
-        "dates": 20,
-        "mean_prediction": 0.36180299941997135,
-        "hit_rate": 0.48720879120879124
+        "issued": 15334,
+        "resolved": 12161,
+        "dates": 21,
+        "mean_prediction": 0.36204869484328417,
+        "hit_rate": 0.48968012498972124
       },
       "(0.4, 0.5]": {
-        "issued": 6167,
-        "resolved": 5930,
-        "dates": 21,
-        "mean_prediction": 0.43577495477759964,
-        "hit_rate": 0.2973018549747049
+        "issued": 6230,
+        "resolved": 5973,
+        "dates": 22,
+        "mean_prediction": 0.4356348721551175,
+        "hit_rate": 0.29850996149338693
       },
       "(0.5, 0.6]": {
         "issued": 226,
@@ -578,26 +578,26 @@
         "date": "2026-12-04",
         "all": {
           "issued": 841,
-          "resolved": 0,
-          "dates": 0,
-          "mean_prediction": null,
-          "hit_rate": null
+          "resolved": 833,
+          "dates": 1,
+          "mean_prediction": 0.3678418126596572,
+          "hit_rate": 0.5198079231692677
         },
         "top": {
           "issued": 168,
-          "resolved": 0,
-          "dates": 0,
-          "mean_prediction": null,
-          "hit_rate": null
+          "resolved": 165,
+          "dates": 1,
+          "mean_prediction": 0.3954625383864573,
+          "hit_rate": 0.5151515151515151
         },
         "bottom": {
           "issued": 168,
-          "resolved": 0,
-          "dates": 0,
-          "mean_prediction": null,
-          "hit_rate": null
+          "resolved": 165,
+          "dates": 1,
+          "mean_prediction": 0.338743469117398,
+          "hit_rate": 0.3696969696969697
         },
-        "top_minus_bottom": null
+        "top_minus_bottom": 0.14545454545454545
       },
       {
         "date": "2026-12-07",
@@ -673,22 +673,47 @@
           "hit_rate": null
         },
         "top_minus_bottom": null
+      },
+      {
+        "date": "2026-12-11",
+        "all": {
+          "issued": 837,
+          "resolved": 0,
+          "dates": 0,
+          "mean_prediction": null,
+          "hit_rate": null
+        },
+        "top": {
+          "issued": 167,
+          "resolved": 0,
+          "dates": 0,
+          "mean_prediction": null,
+          "hit_rate": null
+        },
+        "bottom": {
+          "issued": 167,
+          "resolved": 0,
+          "dates": 0,
+          "mean_prediction": null,
+          "hit_rate": null
+        },
+        "top_minus_bottom": null
       }
     ],
-    "mean_daily_top_minus_bottom": 0.07001237525710198
+    "mean_daily_top_minus_bottom": 0.07344156481153123
   },
   "prospective": {
-    "issued": 15162,
-    "resolved": 11743,
-    "resolved_dates": 14,
+    "issued": 15999,
+    "resolved": 12576,
+    "resolved_dates": 15,
     "models": {
       "probability_above_cost": {
-        "date_brier": 0.26764803414968985,
+        "date_brier": 0.26784997129634086,
         "top_5": {
-          "issued": 90,
-          "resolved": 70,
-          "success_count": 38,
-          "hit_rate": 0.5428571428571428
+          "issued": 95,
+          "resolved": 75,
+          "success_count": 40,
+          "hit_rate": 0.5333333333333333
         },
         "at_least_60pct_top_5": {
           "issued": 0,
@@ -698,12 +723,12 @@
         }
       },
       "shadow": {
-        "date_brier": 0.2881337567591463,
+        "date_brier": 0.28670122858832736,
         "top_5": {
-          "issued": 90,
-          "resolved": 70,
-          "success_count": 30,
-          "hit_rate": 0.42857142857142855
+          "issued": 95,
+          "resolved": 75,
+          "success_count": 32,
+          "hit_rate": 0.4266666666666667
         },
         "at_least_60pct_top_5": {
           "issued": 0,
@@ -713,7 +738,7 @@
         }
       },
       "validation_base_rate": {
-        "date_brier": 0.27063860511757504
+        "date_brier": 0.2704988097357433
       }
     }
   },
