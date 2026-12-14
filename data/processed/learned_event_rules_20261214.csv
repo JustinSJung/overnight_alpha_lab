@@ -1,0 +1,13 @@
+﻿event_type,total_count,success_count,failure_count,pending_count,evaluated_count,success_rate,failure_rate,pending_rate,raw_learned_adjustment,confidence_multiplier,learned_event_score_adjustment,learning_label,learning_reason,minimum_required_evaluated_count,market_adjusted_success_count,market_adjusted_failure_count,market_adjusted_pending_count,market_adjusted_evaluated_count,market_adjusted_success_rate,social_rows,high_attention_count,rumor_noise_count,risk_noise_count,avg_social_attention_score,avg_rumor_noise_score,avg_risk_noise_score
+major_shareholder_change,4140,1439,2008,693,3447,0.4175,0.5825,0.1674,-5,1.0,-5.0,mild_negative_learning,성공률이 낮아 해당 이벤트 유형 점수를 소폭 하향합니다.,5,0,0,625,0,0,38.0,1.0,1.0,13.0,5.82,0.21,1.11
+paid_in_capital_increase,3859,1782,1495,582,3277,0.5438,0.4562,0.1508,0,1.0,0.0,neutral_learning,성공률이 중립 구간이므로 조정하지 않습니다.,5,0,0,528,0,0,20.0,0.0,0.0,20.0,3.8,0.0,4.95
+supply_contract,2574,882,1297,395,2179,0.4048,0.5952,0.1535,-5,1.0,-5.0,mild_negative_learning,성공률이 낮아 해당 이벤트 유형 점수를 소폭 하향합니다.,5,0,0,367,0,0,25.0,4.0,1.0,2.0,9.14,0.16,0.36
+convertible_bond,2152,1019,760,373,1779,0.5728,0.4272,0.1733,5,1.0,5.0,mild_positive_learning,성공률이 기준보다 약간 높아 소폭 상향합니다.,5,0,0,337,0,0,17.0,0.0,0.0,17.0,4.09,0.0,5.12
+merger,1248,519,568,161,1087,0.4775,0.5225,0.129,0,1.0,0.0,neutral_learning,성공률이 중립 구간이므로 조정하지 않습니다.,5,0,0,144,0,0,3.0,0.0,0.0,1.0,6.17,0.0,1.0
+lawsuit,871,384,344,143,728,0.5275,0.4725,0.1642,0,1.0,0.0,neutral_learning,성공률이 중립 구간이므로 조정하지 않습니다.,5,0,0,135,0,0,8.0,0.0,0.0,8.0,4.75,0.0,3.0
+investment_decision,828,344,357,127,701,0.4907,0.5093,0.1534,0,1.0,0.0,neutral_learning,성공률이 중립 구간이므로 조정하지 않습니다.,5,0,0,114,0,0,9.0,0.0,0.0,1.0,7.83,0.0,0.33
+disclosure_violation,266,81,111,74,192,0.4219,0.5781,0.2782,-5,1.0,-5.0,mild_negative_learning,성공률이 낮아 해당 이벤트 유형 점수를 소폭 하향합니다.,5,0,0,67,0,0,1.0,0.0,0.0,1.0,3.5,0.0,3.0
+bond_with_warrant,188,68,108,12,176,0.3864,0.6136,0.0638,-5,1.0,-5.0,mild_negative_learning,성공률이 낮아 해당 이벤트 유형 점수를 소폭 하향합니다.,5,0,0,12,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+bonus_issue,168,88,73,7,161,0.5466,0.4534,0.0417,0,1.0,0.0,neutral_learning,성공률이 중립 구간이므로 조정하지 않습니다.,5,0,0,7,0,0,1.0,0.0,0.0,0.0,3.5,0.0,0.0
+spin_off,196,58,102,36,160,0.3625,0.6375,0.1837,-5,1.0,-5.0,mild_negative_learning,성공률이 낮아 해당 이벤트 유형 점수를 소폭 하향합니다.,5,0,0,33,0,0,3.0,0.0,0.0,2.0,7.5,0.0,2.0
+earnings_guidance,113,28,74,11,102,0.2745,0.7255,0.0973,-10,1.0,-10.0,negative_learning,성공률이 낮아 해당 이벤트 유형 점수를 하향합니다.,5,0,0,11,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
