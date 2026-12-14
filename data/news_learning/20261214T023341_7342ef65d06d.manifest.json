@@ -1,0 +1,244 @@
+{
+  "schema": "point_in_time_news_v1",
+  "observed_at": "2026-12-14T02:33:41.252019+00:00",
+  "rows": 0,
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "requests": [
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"인바이오\"",
+      "status": "failed_TimeoutError",
+      "stock_codes": [
+        "352940"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-14T02:33:41.252019+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"엔젠바이오\"",
+      "status": "failed_HTTPError",
+      "stock_codes": [
+        "354200"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-14T02:33:41.252019+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"크라우드웍스\"",
+      "status": "failed_HTTPError",
+      "stock_codes": [
+        "355390"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-14T02:33:41.252019+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"티엘비\"",
+      "status": "failed_TimeoutError",
+      "stock_codes": [
+        "356860"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-14T02:33:41.252019+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"싸이버원\"",
+      "status": "failed_HTTPError",
+      "stock_codes": [
+        "356890"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-14T02:33:41.252019+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"코람코라이프인프라리츠\"",
+      "status": "failed_TimeoutError",
+      "stock_codes": [
+        "357120"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-14T02:33:41.252019+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"SKAI\"",
+      "status": "failed_HTTPError",
+      "stock_codes": [
+        "357880"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-14T02:33:41.252019+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"SK아이이테크놀로지\"",
+      "status": "failed_TimeoutError",
+      "stock_codes": [
+        "361610"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-14T02:33:41.252019+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"티와이홀딩스\"",
+      "status": "failed_TimeoutError",
+      "stock_codes": [
+        "363280"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-14T02:33:41.252019+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"나인앤컴퍼니\"",
+      "status": "failed_HTTPError",
+      "stock_codes": [
+        "366030"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-14T02:33:41.252019+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"아이씨에이치\"",
+      "status": "failed_TimeoutError",
+      "stock_codes": [
+        "368600"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-14T02:33:41.252019+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"파이버프로\"",
+      "status": "failed_TimeoutError",
+      "stock_codes": [
+        "368770"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-14T02:33:41.252019+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"오에스피\"",
+      "status": "failed_HTTPError",
+      "stock_codes": [
+        "368970"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-14T02:33:41.252019+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"아이티아이즈\"",
+      "status": "failed_TimeoutError",
+      "stock_codes": [
+        "372800"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-14T02:33:41.252019+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"엠아이큐브솔루션\"",
+      "status": "failed_TimeoutError",
+      "stock_codes": [
+        "373170"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-14T02:33:41.252019+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"엑스플러스\"",
+      "status": "failed_TimeoutError",
+      "stock_codes": [
+        "373200"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-14T02:33:41.252019+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"DL이앤씨\"",
+      "status": "failed_TimeoutError",
+      "stock_codes": [
+        "375500"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-14T02:33:41.252019+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"HEM파마\"",
+      "status": "failed_HTTPError",
+      "stock_codes": [
+        "376270"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-14T02:33:41.252019+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"카카오페이\"",
+      "status": "failed_HTTPError",
+      "stock_codes": [
+        "377300"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-14T02:33:41.252019+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"리파인\"",
+      "status": "failed_TimeoutError",
+      "stock_codes": [
+        "377450"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-14T02:33:41.252019+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "Federal Reserve interest rates",
+      "status": "failed_TimeoutError",
+      "stock_codes": [],
+      "topic": "rates",
+      "observed_at": "2026-12-14T02:33:41.252019+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "semiconductor chip exports",
+      "status": "failed_TimeoutError",
+      "stock_codes": [],
+      "topic": "semiconductors",
+      "observed_at": "2026-12-14T02:33:41.252019+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "oil prices Middle East",
+      "status": "failed_TimeoutError",
+      "stock_codes": [],
+      "topic": "energy",
+      "observed_at": "2026-12-14T02:33:41.252019+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "China economy tariffs",
+      "status": "failed_TimeoutError",
+      "stock_codes": [],
+      "topic": "trade",
+      "observed_at": "2026-12-14T02:33:41.252019+00:00"
+    }
+  ],
+  "rejected": {},
+  "catalog_sha256": "4afd4afc1263a209aeb8ae7f4a6270d12fd3bd32da1a92745eeb2eed35248071",
+  "social_media_collected": false,
+  "scope": "Public headline metadata only; no full article bodies or private posts"
+}
