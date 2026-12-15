@@ -1,7 +1,7 @@
 {
   "schema": "public_reliability_goal_v1",
-  "generated_at": "2026-12-12T09:59:54.938882+09:00",
-  "price_date": "2026-12-11",
+  "generated_at": "2026-12-15T13:13:08.969339+09:00",
+  "price_date": "2026-12-14",
   "target_success_rate": 0.6,
   "target_lower": 0.6,
   "minimum_cases": 300,
