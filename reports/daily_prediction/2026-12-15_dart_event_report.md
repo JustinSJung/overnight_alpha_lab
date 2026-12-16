@@ -8,7 +8,7 @@ This report summarizes DART disclosures collected after market close and classif
 
 | Event Type | Count |
 |---|---:|
-| Other | 1303 |
+| Other | 1312 |
 | Insider or Major Holder Disclosure | 46 |
 | Supply Contract | 39 |
 | Major Shareholder Change | 21 |
@@ -56,7 +56,7 @@ This report summarizes DART disclosures collected after market close and classif
 
 ## Daily Insight Notes
 
-- Total disclosures collected: 1447
+- Total disclosures collected: 1456
 - Classified non-other events: 144
 - Supply contract disclosures: 39
 - Financing-related disclosures: 29
