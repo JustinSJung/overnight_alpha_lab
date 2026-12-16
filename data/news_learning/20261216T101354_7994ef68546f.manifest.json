@@ -1,0 +1,246 @@
+{
+  "schema": "point_in_time_news_v1",
+  "observed_at": "2026-12-16T10:13:54.985281+00:00",
+  "rows": 119,
+  "sha256": "06327d0e94911ff48d87b5500c8a726496436c5320f031aad8e59e5bcd89911e",
+  "requests": [
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"티비에이치글로벌\"",
+      "status": "success",
+      "stock_codes": [
+        "084870"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-16T10:13:54.985281+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"미래에셋생명\"",
+      "status": "success",
+      "stock_codes": [
+        "085620"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-16T10:13:54.985281+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"차바이오텍\"",
+      "status": "success",
+      "stock_codes": [
+        "085660"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-16T10:13:54.985281+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"뉴프렉스\"",
+      "status": "success",
+      "stock_codes": [
+        "085670"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-16T10:13:54.985281+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"바이오톡스텍\"",
+      "status": "success",
+      "stock_codes": [
+        "086040"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-16T10:13:54.985281+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"에코프로\"",
+      "status": "success",
+      "stock_codes": [
+        "086520"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-16T10:13:54.985281+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"선진뷰티사이언스\"",
+      "status": "success",
+      "stock_codes": [
+        "086710"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-16T10:13:54.985281+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"이수앱지스\"",
+      "status": "success",
+      "stock_codes": [
+        "086890"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-16T10:13:54.985281+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"모바일어플라이언스\"",
+      "status": "success",
+      "stock_codes": [
+        "087260"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-16T10:13:54.985281+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"이녹스\"",
+      "status": "success",
+      "stock_codes": [
+        "088390"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-16T10:13:54.985281+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"진도\"",
+      "status": "success",
+      "stock_codes": [
+        "088790"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-16T10:13:54.985281+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"넥스턴앤롤코리아\"",
+      "status": "success",
+      "stock_codes": [
+        "089140"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-16T10:13:54.985281+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "",
+      "status": "success",
+      "stock_codes": [
+        "089230"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-16T10:13:54.985281+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"롯데렌탈\"",
+      "status": "success",
+      "stock_codes": [
+        "089860"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-16T10:13:54.985281+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"평화산업\"",
+      "status": "success",
+      "stock_codes": [
+        "090080"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-16T10:13:54.985281+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"메타랩스\"",
+      "status": "success",
+      "stock_codes": [
+        "090370"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-16T10:13:54.985281+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"아모레퍼시픽\"",
+      "status": "success",
+      "stock_codes": [
+        "090430"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-16T10:13:54.985281+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"제이스로보틱스\"",
+      "status": "success",
+      "stock_codes": [
+        "090470"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-16T10:13:54.985281+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"휴림로봇\"",
+      "status": "success",
+      "stock_codes": [
+        "090710"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-16T10:13:54.985281+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "\"남화토건\"",
+      "status": "success",
+      "stock_codes": [
+        "091590"
+      ],
+      "topic": "company",
+      "observed_at": "2026-12-16T10:13:54.985281+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "Federal Reserve interest rates",
+      "status": "success",
+      "stock_codes": [],
+      "topic": "rates",
+      "observed_at": "2026-12-16T10:13:54.985281+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "semiconductor chip exports",
+      "status": "success",
+      "stock_codes": [],
+      "topic": "semiconductors",
+      "observed_at": "2026-12-16T10:13:54.985281+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "oil prices Middle East",
+      "status": "success",
+      "stock_codes": [],
+      "topic": "energy",
+      "observed_at": "2026-12-16T10:13:54.985281+00:00"
+    },
+    {
+      "source_provider": "google_news_rss",
+      "query": "China economy tariffs",
+      "status": "success",
+      "stock_codes": [],
+      "topic": "trade",
+      "observed_at": "2026-12-16T10:13:54.985281+00:00"
+    }
+  ],
+  "rejected": {
+    "invalid_publication_or_metadata": 1
+  },
+  "catalog_sha256": "10fb3de043ab5e651e42d29b17e39fb5ac4b7a44993ef533a4d6d9299ba19214",
+  "social_media_collected": false,
+  "scope": "Public headline metadata only; no full article bodies or private posts"
+}
