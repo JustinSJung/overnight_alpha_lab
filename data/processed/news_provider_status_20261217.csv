@@ -1,0 +1,81 @@
+﻿source_provider,query,status,provider_status,item_count,error_message,updated_at
+deepsearch_news,088790,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:21
+google_news_rss,088790,success,success,1,,2026-12-17 04:16:21
+gdelt,088790,failed,failed,0,URLError,2026-12-17 04:16:27
+naver_search,088790,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:27
+deepsearch_news,136150,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:27
+google_news_rss,136150,success,success,5,,2026-12-17 04:16:28
+gdelt,136150,failed,failed,0,URLError,2026-12-17 04:16:34
+naver_search,136150,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:34
+deepsearch_news,071280,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:34
+google_news_rss,071280,success,success,5,,2026-12-17 04:16:34
+gdelt,071280,failed,failed,0,URLError,2026-12-17 04:16:40
+naver_search,071280,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:40
+deepsearch_news,016090,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:40
+google_news_rss,016090,success,success,5,,2026-12-17 04:16:40
+gdelt,016090,skipped_after_repeated_failures,skipped_after_repeated_failures,0,Provider disabled for this run after repeated failures.,2026-12-17 04:16:40
+naver_search,016090,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:40
+deepsearch_news,134790,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:40
+google_news_rss,134790,success,success,5,,2026-12-17 04:16:41
+gdelt,134790,skipped_after_repeated_failures,skipped_after_repeated_failures,0,Provider disabled for this run after repeated failures.,2026-12-17 04:16:41
+naver_search,134790,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:41
+deepsearch_news,037440,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:41
+google_news_rss,037440,success,success,5,,2026-12-17 04:16:41
+gdelt,037440,skipped_after_repeated_failures,skipped_after_repeated_failures,0,Provider disabled for this run after repeated failures.,2026-12-17 04:16:41
+naver_search,037440,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:41
+deepsearch_news,068290,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:41
+google_news_rss,068290,success,success,5,,2026-12-17 04:16:41
+gdelt,068290,skipped_after_repeated_failures,skipped_after_repeated_failures,0,Provider disabled for this run after repeated failures.,2026-12-17 04:16:41
+naver_search,068290,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:41
+deepsearch_news,051780,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:41
+google_news_rss,051780,success,success,5,,2026-12-17 04:16:41
+gdelt,051780,skipped_after_repeated_failures,skipped_after_repeated_failures,0,Provider disabled for this run after repeated failures.,2026-12-17 04:16:41
+naver_search,051780,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:41
+deepsearch_news,119610,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:41
+google_news_rss,119610,success,success,5,,2026-12-17 04:16:42
+gdelt,119610,skipped_after_repeated_failures,skipped_after_repeated_failures,0,Provider disabled for this run after repeated failures.,2026-12-17 04:16:42
+naver_search,119610,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:42
+deepsearch_news,045340,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:42
+google_news_rss,045340,success,success,4,,2026-12-17 04:16:42
+gdelt,045340,skipped_after_repeated_failures,skipped_after_repeated_failures,0,Provider disabled for this run after repeated failures.,2026-12-17 04:16:42
+naver_search,045340,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:42
+deepsearch_news,064480,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:42
+google_news_rss,064480,success,success,5,,2026-12-17 04:16:42
+gdelt,064480,skipped_after_repeated_failures,skipped_after_repeated_failures,0,Provider disabled for this run after repeated failures.,2026-12-17 04:16:42
+naver_search,064480,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:42
+deepsearch_news,001390,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:42
+google_news_rss,001390,success,success,5,,2026-12-17 04:16:43
+gdelt,001390,skipped_after_repeated_failures,skipped_after_repeated_failures,0,Provider disabled for this run after repeated failures.,2026-12-17 04:16:43
+naver_search,001390,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:43
+deepsearch_news,464580,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:43
+google_news_rss,464580,success,success,5,,2026-12-17 04:16:43
+gdelt,464580,skipped_after_repeated_failures,skipped_after_repeated_failures,0,Provider disabled for this run after repeated failures.,2026-12-17 04:16:43
+naver_search,464580,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:43
+deepsearch_news,091810,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:43
+google_news_rss,091810,success,success,5,,2026-12-17 04:16:43
+gdelt,091810,skipped_after_repeated_failures,skipped_after_repeated_failures,0,Provider disabled for this run after repeated failures.,2026-12-17 04:16:43
+naver_search,091810,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:43
+deepsearch_news,004830,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:43
+google_news_rss,004830,success,success,5,,2026-12-17 04:16:44
+gdelt,004830,skipped_after_repeated_failures,skipped_after_repeated_failures,0,Provider disabled for this run after repeated failures.,2026-12-17 04:16:44
+naver_search,004830,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:44
+deepsearch_news,290520,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:44
+google_news_rss,290520,success,success,5,,2026-12-17 04:16:44
+gdelt,290520,skipped_after_repeated_failures,skipped_after_repeated_failures,0,Provider disabled for this run after repeated failures.,2026-12-17 04:16:44
+naver_search,290520,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:44
+deepsearch_news,099750,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:44
+google_news_rss,099750,success,success,5,,2026-12-17 04:16:44
+gdelt,099750,skipped_after_repeated_failures,skipped_after_repeated_failures,0,Provider disabled for this run after repeated failures.,2026-12-17 04:16:44
+naver_search,099750,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:44
+deepsearch_news,142210,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:44
+google_news_rss,142210,success,success,5,,2026-12-17 04:16:44
+gdelt,142210,skipped_after_repeated_failures,skipped_after_repeated_failures,0,Provider disabled for this run after repeated failures.,2026-12-17 04:16:44
+naver_search,142210,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:44
+deepsearch_news,900120,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:44
+google_news_rss,900120,success,success,5,,2026-12-17 04:16:45
+gdelt,900120,skipped_after_repeated_failures,skipped_after_repeated_failures,0,Provider disabled for this run after repeated failures.,2026-12-17 04:16:45
+naver_search,900120,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:45
+deepsearch_news,373220,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:45
+google_news_rss,373220,success,success,5,,2026-12-17 04:16:45
+gdelt,373220,skipped_after_repeated_failures,skipped_after_repeated_failures,0,Provider disabled for this run after repeated failures.,2026-12-17 04:16:45
+naver_search,373220,skipped_missing_credentials,skipped_missing_credentials,0,,2026-12-17 04:16:45
