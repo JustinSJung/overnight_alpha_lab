@@ -1,7 +1,7 @@
 {
   "schema": "price_reliability_goal_report_v1",
-  "generated_at": "2026-12-17T03:33:45.271484+09:00",
-  "price_date": "2026-12-16",
+  "generated_at": "2026-12-17T23:49:09.864733+09:00",
+  "price_date": "2026-12-17",
   "goal": {
     "schema": "price_reliability_goal_v1",
     "agreed_at": "2026-10-26",
@@ -49,7 +49,7 @@
       "evaluated_cases": 0,
       "selected_cases": 0,
       "selected_signal_dates": 0,
-      "mature_issue_dates": 33,
+      "mature_issue_dates": 34,
       "outcome_coverage": null,
       "issue_date_coverage": 0.0,
       "pooled_success_rate": null,
@@ -75,8 +75,8 @@
       "one_sided_alpha_at_look": 0.003125,
       "recent_health_success": null,
       "scope": "Fixed-policy prospective learning-system evidence; not a guarantee of future returns",
-      "recorded_candidates": 22674,
-      "recorded_issue_dates": 27,
+      "recorded_candidates": 23510,
+      "recorded_issue_dates": 28,
       "later_duplicate_batches_or_candidates_excluded": 829,
       "original_hashes": {
         "ml_next_open_forward_20261021_98ed5285bba06867.csv": "f675e446bdf635207966439ec7b1a9be626600086d8362fd351272be62ac52c6",
@@ -106,9 +106,10 @@
         "ml_next_open_forward_20261208_4ec50bc8a112969f.csv": "91f2b42f79fe87f57ca531c45da6e3f7756c31eb84ad1d20141a95515a11d27e",
         "ml_next_open_forward_20261209_5b59ed06d0dbfdc2.csv": "abe97420327b947e8eed59ffafd493866673ed95a6e03780b80fdf01d6c3e667",
         "ml_next_open_forward_20261211_af6bf0e494c218de.csv": "4ce39daa4da40a621de1fb9e2589404c765ca3516ee25c126dc2a79975a4bc59",
-        "ml_next_open_forward_20261216_ddac7d5ff572444a.csv": "df40b738c0ccd75eb6967ca6354be67f809b0e904601120687d99c07370da5b3"
+        "ml_next_open_forward_20261216_ddac7d5ff572444a.csv": "df40b738c0ccd75eb6967ca6354be67f809b0e904601120687d99c07370da5b3",
+        "ml_next_open_forward_20261217_17ef03a96dd865a0.csv": "6117207f7995c5a4f15f4ae71488f311dae8694e674e7a319144ea423aaf353d"
       },
-      "recorded_origin_price_revised_rows": 15604
+      "recorded_origin_price_revised_rows": 16302
     },
     "neural_circuit_v1": {
       "status": "insufficient_future_evidence",
