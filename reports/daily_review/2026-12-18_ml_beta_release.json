@@ -1,0 +1,17 @@
+{
+  "schema": "ml_beta_release_v1",
+  "generated_at": "2026-12-18T23:33:59.972469+09:00",
+  "status": "beta_under_validation",
+  "universe_count": 901,
+  "price_date": "2026-12-18",
+  "new_mature_labels": 832,
+  "learning_state": "new_mature_labels_learned",
+  "recording_state": "new_timely_original_recorded",
+  "new_frozen_predictions": 836,
+  "model_trained_at": "2026-12-18T14:30:50.419190+00:00",
+  "dataset_sha256": "2a778dcd66e0d898cbf3b802036555529a8ad161fc3b9f6e1fcca77d72d3f1f0",
+  "history_manifest": "/home/runner/work/overnight_alpha_lab/overnight_alpha_lab/data/ml_beta_state/prices/snapshot_20261218/history_manifest.json",
+  "goal_passed": false,
+  "recommendation_enabled": false,
+  "automatic_orders": false
+}
