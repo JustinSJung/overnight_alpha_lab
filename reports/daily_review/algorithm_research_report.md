@@ -8,14 +8,14 @@ RESEARCH_ONLY. Offline program search, not autonomous LLM reasoning or verified 
 ```json
 {
   "schema": "algorithm_research_status_v1",
-  "generated_at": "2026-12-17T14:56:42.876226+00:00",
+  "generated_at": "2026-12-18T14:40:13.620541+00:00",
   "status": "researching_not_production_validated",
   "llm_enabled": false,
   "paid_api_calls": false,
   "future_validation_required": true,
   "automatic_orders": false,
-  "trials_reserved": 64,
-  "trials_completed": 64,
+  "trials_reserved": 66,
+  "trials_completed": 66,
   "trials_failed": 0,
   "trials_incomplete": 0,
   "research_screen_passed": 0,
@@ -28,10 +28,10 @@ RESEARCH_ONLY. Offline program search, not autonomous LLM reasoning or verified 
 
 ```json
 {
-  "does_not_beat_past_constant": 64,
-  "development_outcomes_incomplete": 64,
-  "too_few_selected_development_cases": 64,
-  "unstable_across_development_periods": 41,
+  "does_not_beat_past_constant": 66,
+  "development_outcomes_incomplete": 66,
+  "too_few_selected_development_cases": 66,
+  "unstable_across_development_periods": 43,
   "no_error_reduction_against_matched_control": 12
 }
 ```
