@@ -1,0 +1,47 @@
+{
+  "generated_at": "2026-12-24T00:20:34.339644+09:00",
+  "price_date": "2026-12-23",
+  "learning_state": "new_mature_labels_learned",
+  "new_mature_labels": 834,
+  "serving_family": "extra_trees_504",
+  "publication_uses_current_model": true,
+  "fit_label_cutoff": "2026-12-23",
+  "model_trained_at": "2026-12-23T15:20:10.423211+00:00",
+  "dataset_sha256": "f06b054e593e1f87ab2f72645b84477e3bb4aaa385ac4273694c9912d1c76190",
+  "recording_state": "new_timely_original_recorded",
+  "new_frozen_predictions": 836,
+  "original_registry_files": 33,
+  "later_duplicate_candidates_not_used": 829,
+  "evidence_scope": "First timely recorded model batch per signal date, same next-open target; evolving learning system, not one static model",
+  "forward": {
+    "recorded_candidates": 26853,
+    "evaluated_cases": 22556,
+    "unresolved_cases": 4297,
+    "states": {
+      "resolved": 22556,
+      "awaiting_future_sessions": 4179,
+      "exit_price_unavailable": 72,
+      "entry_price_unavailable": 36,
+      "price_discontinuity_requires_review": 10
+    },
+    "pooled_success_rate": 0.42884376662528817,
+    "date_brier": 0.2543124355250688,
+    "frozen_baseline_date_brier": 0.2547726818380901,
+    "recommendation_enabled": false,
+    "status": "incomplete_forward_outcomes",
+    "fixed_policy": {
+      "selected_cases": 7,
+      "selected_dates": 2,
+      "evaluated_cases": 7,
+      "unresolved_cases": 0,
+      "outcome_coverage": 1.0,
+      "conditional_success_rate": 0.5714285714285714,
+      "conditional_date_success_rate": 0.7,
+      "conditional_mean_net_return_proxy": 0.06248333599167782,
+      "all_date_net_return_proxy": 0.007129894408713151,
+      "all_date_net_lower_95": -0.00019718635641559346,
+      "unknown_states": {}
+    }
+  },
+  "recommendation_enabled": false
+}
