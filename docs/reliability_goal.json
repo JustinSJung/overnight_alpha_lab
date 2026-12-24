@@ -1,7 +1,7 @@
 {
   "schema": "public_reliability_goal_v1",
-  "generated_at": "2026-12-24T00:23:04.935885+09:00",
-  "price_date": "2026-12-23",
+  "generated_at": "2026-12-25T00:19:31.901449+09:00",
+  "price_date": "2026-12-24",
   "target_success_rate": 0.6,
   "target_lower": 0.6,
   "minimum_cases": 300,
@@ -11,7 +11,7 @@
   "goal_passed": false,
   "evaluated_cases": 0,
   "selected_signal_dates": 0,
-  "recorded_candidates": 26853,
+  "recorded_candidates": 27686,
   "actual_success_rate": null,
   "actual_success_lower": null,
   "recommendation_enabled": false
