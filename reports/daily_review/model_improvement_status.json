@@ -1,6 +1,6 @@
 {
   "schema": "model_improvement_status_v1",
-  "generated_at": "2026-12-25T00:13:55.152003+09:00",
+  "generated_at": "2026-12-26T00:16:04.312033+09:00",
   "status": "collecting_forward_evidence",
   "active_family": "extra_trees_504",
   "previous_family": "extra_trees_504",
@@ -124,7 +124,7 @@
   "automatic_model_replacement": true,
   "recommendation_enabled": false,
   "automatic_orders": false,
-  "original_batches": 30,
+  "original_batches": 31,
   "later_batches_excluded": 0,
   "price_date": "2026-12-24",
   "original_sha256": [
@@ -157,10 +157,11 @@
     "0bb7b902def8e8b954fc892385ffbd1bc95a5f394931876e42c4977a11617d18",
     "9dab113a16d8f0f13c5e8adb5cbf1349457ecf5ad2d2adbd77625706bfe54019",
     "6cdc1c7ee8813e774aebc98593c96c095c0e5df765152c7efb83a0e2d6e97c9a",
-    "1e7915b3d83da6138783c721a4b46216067d8e3225f8daac420b033d47b16acc"
+    "1e7915b3d83da6138783c721a4b46216067d8e3225f8daac420b033d47b16acc",
+    "e0a03d1a29d950441a8ad83ac9a119d52cdedd2e92a81820c4023594c7453c56"
   ],
-  "activation": "current_model_used",
-  "recording": "new_prospective_batch_recorded",
-  "trained_families": 3,
+  "activation": "existing_original_preserved",
+  "recording": "original_batch_preserved",
+  "trained_families": 0,
   "candidate_count": 833
 }

@@ -1,9 +1,9 @@
 {
   "schema": "stock_lookup_v1",
   "scope": "lookup_only_not_evaluation",
-  "generated_at": "2026-12-24T15:20:49.126170+00:00",
+  "generated_at": "2026-12-25T15:18:26.199030+00:00",
   "price_date": "2026-12-24",
-  "primary_sha256": "4fd9feca9e6f8cd797993c7983ba0e918d4e28f176f13dc38689c159f8b0b9ba",
+  "primary_sha256": "30e0fffc925da1ab3d0c7702a966e153206c57407d05021f4ae47c1d54090f94",
   "recommendation_enabled": false,
   "states": {
     "000210": "available",
@@ -112,7 +112,7 @@
     {
       "stock_code": "000520",
       "signal_date": "2026-12-24",
-      "probability": 0.4034867877405076,
+      "probability": 0.4034867877405075,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -121,7 +121,7 @@
     {
       "stock_code": "000660",
       "signal_date": "2026-12-24",
-      "probability": 0.41150759311367613,
+      "probability": 0.411507593113676,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -130,7 +130,7 @@
     {
       "stock_code": "000720",
       "signal_date": "2026-12-24",
-      "probability": 0.4087517714073009,
+      "probability": 0.40875177140730085,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -148,7 +148,7 @@
     {
       "stock_code": "003350",
       "signal_date": "2026-12-24",
-      "probability": 0.3806032989759642,
+      "probability": 0.38060329897596423,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -166,7 +166,7 @@
     {
       "stock_code": "004250",
       "signal_date": "2026-12-24",
-      "probability": 0.38505997282418364,
+      "probability": 0.3850599728241837,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -175,7 +175,7 @@
     {
       "stock_code": "005610",
       "signal_date": "2026-12-24",
-      "probability": 0.4074684751159424,
+      "probability": 0.40746847511594225,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -184,7 +184,7 @@
     {
       "stock_code": "005940",
       "signal_date": "2026-12-24",
-      "probability": 0.4045568676728343,
+      "probability": 0.40455686767283416,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -202,7 +202,7 @@
     {
       "stock_code": "006260",
       "signal_date": "2026-12-24",
-      "probability": 0.3922634829632995,
+      "probability": 0.39226348296329944,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -211,7 +211,7 @@
     {
       "stock_code": "006340",
       "signal_date": "2026-12-24",
-      "probability": 0.38081308332579794,
+      "probability": 0.380813083325798,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -220,7 +220,7 @@
     {
       "stock_code": "006980",
       "signal_date": "2026-12-24",
-      "probability": 0.3591303035251233,
+      "probability": 0.3591303035251235,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -229,7 +229,7 @@
     {
       "stock_code": "009150",
       "signal_date": "2026-12-24",
-      "probability": 0.3941211938065868,
+      "probability": 0.3941211938065867,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -238,7 +238,7 @@
     {
       "stock_code": "009410",
       "signal_date": "2026-12-24",
-      "probability": 0.4252218914372119,
+      "probability": 0.4252218914372117,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -247,7 +247,7 @@
     {
       "stock_code": "010120",
       "signal_date": "2026-12-24",
-      "probability": 0.3957753126273966,
+      "probability": 0.39577531262739657,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -274,7 +274,7 @@
     {
       "stock_code": "011300",
       "signal_date": "2026-12-24",
-      "probability": 0.41895533924819095,
+      "probability": 0.4189553392481909,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -283,7 +283,7 @@
     {
       "stock_code": "011930",
       "signal_date": "2026-12-24",
-      "probability": 0.4095711849201214,
+      "probability": 0.4095711849201213,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -292,7 +292,7 @@
     {
       "stock_code": "012160",
       "signal_date": "2026-12-24",
-      "probability": 0.37377561846172763,
+      "probability": 0.37377561846172774,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -301,7 +301,7 @@
     {
       "stock_code": "013360",
       "signal_date": "2026-12-24",
-      "probability": 0.38594491739905556,
+      "probability": 0.38594491739905573,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -319,7 +319,7 @@
     {
       "stock_code": "017940",
       "signal_date": "2026-12-24",
-      "probability": 0.39151595173934506,
+      "probability": 0.391515951739345,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -328,7 +328,7 @@
     {
       "stock_code": "018500",
       "signal_date": "2026-12-24",
-      "probability": 0.3897417998675168,
+      "probability": 0.3897417998675167,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -346,7 +346,7 @@
     {
       "stock_code": "025560",
       "signal_date": "2026-12-24",
-      "probability": 0.37081111847352355,
+      "probability": 0.37081111847352366,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -373,7 +373,7 @@
     {
       "stock_code": "027580",
       "signal_date": "2026-12-24",
-      "probability": 0.38624119056352324,
+      "probability": 0.3862411905635232,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -382,7 +382,7 @@
     {
       "stock_code": "028100",
       "signal_date": "2026-12-24",
-      "probability": 0.4056374052680739,
+      "probability": 0.40563740526807374,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -391,7 +391,7 @@
     {
       "stock_code": "028260",
       "signal_date": "2026-12-24",
-      "probability": 0.4122593761523129,
+      "probability": 0.4122593761523128,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -409,7 +409,7 @@
     {
       "stock_code": "033310",
       "signal_date": "2026-12-24",
-      "probability": 0.3853195196328394,
+      "probability": 0.38531951963283956,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -427,7 +427,7 @@
     {
       "stock_code": "036620",
       "signal_date": "2026-12-24",
-      "probability": 0.4041961621117193,
+      "probability": 0.4041961621117192,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -445,7 +445,7 @@
     {
       "stock_code": "054940",
       "signal_date": "2026-12-24",
-      "probability": 0.4701924228617368,
+      "probability": 0.4701924228617364,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -454,7 +454,7 @@
     {
       "stock_code": "059270",
       "signal_date": "2026-12-24",
-      "probability": 0.3672977619137254,
+      "probability": 0.3672977619137255,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -472,7 +472,7 @@
     {
       "stock_code": "065450",
       "signal_date": "2026-12-24",
-      "probability": 0.3844293475077441,
+      "probability": 0.38442934750774405,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -481,7 +481,7 @@
     {
       "stock_code": "068290",
       "signal_date": "2026-12-24",
-      "probability": 0.39850464293265975,
+      "probability": 0.39850464293265964,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -490,7 +490,7 @@
     {
       "stock_code": "070960",
       "signal_date": "2026-12-24",
-      "probability": 0.38534621524175494,
+      "probability": 0.38534621524175483,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -508,7 +508,7 @@
     {
       "stock_code": "079900",
       "signal_date": "2026-12-24",
-      "probability": 0.38420989813380546,
+      "probability": 0.38420989813380557,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -517,7 +517,7 @@
     {
       "stock_code": "080010",
       "signal_date": "2026-12-24",
-      "probability": 0.37120168290614586,
+      "probability": 0.37120168290614597,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -526,7 +526,7 @@
     {
       "stock_code": "082270",
       "signal_date": "2026-12-24",
-      "probability": 0.3581242353478871,
+      "probability": 0.35812423534788723,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -553,7 +553,7 @@
     {
       "stock_code": "123010",
       "signal_date": "2026-12-24",
-      "probability": 0.4250095953032559,
+      "probability": 0.4250095953032557,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -571,7 +571,7 @@
     {
       "stock_code": "126340",
       "signal_date": "2026-12-24",
-      "probability": 0.3578899348593576,
+      "probability": 0.3578899348593577,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -589,7 +589,7 @@
     {
       "stock_code": "196170",
       "signal_date": "2026-12-24",
-      "probability": 0.41311166159091445,
+      "probability": 0.4131116615909144,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -598,7 +598,7 @@
     {
       "stock_code": "211270",
       "signal_date": "2026-12-24",
-      "probability": 0.3615234839595991,
+      "probability": 0.3615234839595992,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -607,7 +607,7 @@
     {
       "stock_code": "214330",
       "signal_date": "2026-12-24",
-      "probability": 0.3812486803516555,
+      "probability": 0.3812486803516556,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -616,7 +616,7 @@
     {
       "stock_code": "234300",
       "signal_date": "2026-12-24",
-      "probability": 0.3618303334605622,
+      "probability": 0.36183033346056226,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -652,7 +652,7 @@
     {
       "stock_code": "288620",
       "signal_date": "2026-12-24",
-      "probability": 0.3696177313078195,
+      "probability": 0.36961773130781955,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -661,7 +661,7 @@
     {
       "stock_code": "290120",
       "signal_date": "2026-12-24",
-      "probability": 0.3846847706702911,
+      "probability": 0.3846847706702912,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -670,7 +670,7 @@
     {
       "stock_code": "317400",
       "signal_date": "2026-12-24",
-      "probability": 0.35958708967566305,
+      "probability": 0.35958708967566333,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -679,7 +679,7 @@
     {
       "stock_code": "318060",
       "signal_date": "2026-12-24",
-      "probability": 0.3617818711463179,
+      "probability": 0.36178187114631805,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -688,7 +688,7 @@
     {
       "stock_code": "320000",
       "signal_date": "2026-12-24",
-      "probability": 0.3751619423527812,
+      "probability": 0.3751619423527813,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -697,7 +697,7 @@
     {
       "stock_code": "347700",
       "signal_date": "2026-12-24",
-      "probability": 0.3774917403689001,
+      "probability": 0.3774917403689002,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -715,7 +715,7 @@
     {
       "stock_code": "363280",
       "signal_date": "2026-12-24",
-      "probability": 0.3655438453083793,
+      "probability": 0.3655438453083795,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -724,7 +724,7 @@
     {
       "stock_code": "366030",
       "signal_date": "2026-12-24",
-      "probability": 0.4127793058744212,
+      "probability": 0.412779305874421,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -733,7 +733,7 @@
     {
       "stock_code": "375500",
       "signal_date": "2026-12-24",
-      "probability": 0.4150385586538465,
+      "probability": 0.41503855865384615,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -751,7 +751,7 @@
     {
       "stock_code": "396470",
       "signal_date": "2026-12-24",
-      "probability": 0.38250808150784904,
+      "probability": 0.3825080815078491,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -769,7 +769,7 @@
     {
       "stock_code": "407400",
       "signal_date": "2026-12-24",
-      "probability": 0.36525328850093775,
+      "probability": 0.36525328850093786,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -787,7 +787,7 @@
     {
       "stock_code": "452260",
       "signal_date": "2026-12-24",
-      "probability": 0.3747837397720926,
+      "probability": 0.37478373977209256,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -805,7 +805,7 @@
     {
       "stock_code": "465770",
       "signal_date": "2026-12-24",
-      "probability": 0.3582291217416996,
+      "probability": 0.35822912174169974,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -814,7 +814,7 @@
     {
       "stock_code": "473980",
       "signal_date": "2026-12-24",
-      "probability": 0.41110599878127324,
+      "probability": 0.41110599878127313,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
@@ -823,7 +823,7 @@
     {
       "stock_code": "900100",
       "signal_date": "2026-12-24",
-      "probability": 0.3183576995241939,
+      "probability": 0.31835769952419424,
       "predicted_return": null,
       "stale": false,
       "recommended": false,
