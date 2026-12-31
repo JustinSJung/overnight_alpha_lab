@@ -119,3 +119,4 @@
 2026-12-25,2026-12-25 03:23:29,780,780,131,131,131,311,850,850,0,0,0,True,True,data/raw/dart_disclosures_20261224.csv,data/processed/ml_dataset_20261225.csv
 2026-12-29,2026-12-29 06:54:00,614,614,112,112,112,307,1695,0,1125,570,1695,True,True,data/raw/dart_disclosures_20261228.csv,data/processed/ml_dataset_20261229.csv
 2026-12-30,2026-12-30 06:01:16,947,947,135,135,135,330,174,0,0,0,0,True,True,data/raw/dart_disclosures_20261229.csv,data/processed/ml_dataset_20261230.csv
+2026-12-31,2026-12-31 03:34:05,1611,1611,163,163,163,570,296,0,0,0,0,True,True,data/raw/dart_disclosures_20261230.csv,data/processed/ml_dataset_20261231.csv
