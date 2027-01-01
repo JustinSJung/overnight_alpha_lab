@@ -37,14 +37,11 @@ def render_news_learning_card(path, now=None):
                 note = '같은 기간의 가격 모델과 비교 중이며, 현재 예측에는 아직 적용하지 않습니다.'
             else:
                 raise ValueError('Unknown news learning state.')
-            details = f'<div class="muted-helper">Outcome-ready days / 평가 가능한 날짜: {days:,}일</div>'
+            details = f'<small>평가 가능한 날짜: {days:,}일</small>'
     except FileNotFoundError:
         pass
     except (OSError, ValueError, KeyError, TypeError, OverflowError):
         en, ko, color = 'Needs Review', '점검 필요', 'badge-orange'
         note = '뉴스 학습 상태를 확인 중입니다. 현재 가격 예측에는 미적용입니다.'
-    return f'''<div class="card" id="news-learning-state">
-      <div class="label">News Learning</div><div class="ko-desc">뉴스 기반 학습</div>
-      <span class="status-pill {color}">{en}<br>{ko}</span>
-      {details}<div class="muted-helper">{note}</div>
-    </div>'''
+    return f'''<div id="news-learning-state"><dt>뉴스 학습<small>{note}</small></dt>
+      <dd>{ko}{details}</dd></div>'''

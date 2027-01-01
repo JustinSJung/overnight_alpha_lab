@@ -13,7 +13,7 @@ from src.features.next_open_dataset import TARGET_VERSION, build_next_open_datas
 from src.models.selected_price_model import COLUMNS, fit_data_digest, prepare_selected_features
 from src.pipeline.next_open_learning_cycle import collect_originals, implementation_digest, run_cycle
 from src.report_generator.next_open_forecast_report import build_payload, observed_performance
-from src.report_generator.price_model_panel import load_public_forecast, render_model_panel
+from src.report_generator.price_model_panel import load_public_forecast, render_model_details, render_model_panel
 
 
 class NextOpenLearningCycleTests(unittest.TestCase):
@@ -143,8 +143,8 @@ class NextOpenLearningCycleTests(unittest.TestCase):
             loaded = load_public_forecast(path)
             self.assertIsNotNone(loaded)
             html, script = render_model_panel(loaded)
-            self.assertIn('다음 거래일 시가', html)
-            self.assertIn('학습 시스템의 실제 미래 평가', html)
+            self.assertIn('다음 거래일 시가', script)
+            self.assertIn('학습 시스템의 실제 미래 평가', render_model_details(loaded))
             self.assertIn('미제공', script)
             payload.update(model_state='validated', recommendation_enabled=True)
             payload['forward'].update(recorded=1000, resolved=1000, pending=0, signal_dates=100, passed=True)

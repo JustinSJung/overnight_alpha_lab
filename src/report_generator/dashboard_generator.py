@@ -2621,6 +2621,68 @@ def recommendation_quality_label(metrics):
     return "Needs Improvement", "개선 필요", "badge-red"
 
 
+def count_text(value):
+    return f"{int(safe_float(value)):,}"
+
+
+def plain_rate(value):
+    return "자료 부족" if value is None or value == "" else f"{safe_float(value):.1f}%"
+
+
+def detail_row(label, value, note=""):
+    small = f"<small>{note}</small>" if note else ""
+    return f"<div><dt>{label}{small}</dt><dd>{value}</dd></div>"
+
+
+def plain_baseline_line(line):
+    """Short reading of the baseline comparison; the full line stays in the detail area."""
+    text = str(line or "")
+    if "무작위 대비 구분 안 됨" in text:
+        return "상위 종목을 골라도 무작위로 고른 것과 차이가 확인되지 않았습니다."
+    if "무작위 대비 열위" in text:
+        return "상위 종목을 골랐을 때 무작위로 고른 것보다 결과가 나빴습니다."
+    if "무작위 대비 우위" in text:
+        return "상위 종목을 골랐을 때 무작위로 고른 것보다 결과가 나았습니다. 비용을 뺀 수익과는 다른 이야기입니다."
+    return None
+
+
+PAGE_CSS = """
+    :root { --bg:#f3f6f8; --ink:#17232e; --muted:#566573; --line:#dde4ea; --accent:#146a54; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif; font-size:16px; line-height:1.5; }
+    .container { max-width:720px; margin:0 auto; padding:32px 20px 56px; }
+    header { margin-bottom:20px; }
+    .brand { margin:0 0 18px; color:var(--muted); font-size:14px; font-weight:650; }
+    h1 { margin:0; font-size:32px; line-height:1.3; word-break:keep-all; text-wrap:balance; }
+    h2 { font-size:20px; line-height:1.4; }
+    .lead { margin:8px 0 0; color:var(--muted); font-size:16px; line-height:1.6; word-break:keep-all; }
+    .panel { margin-top:16px; padding:24px; border:1px solid var(--line); border-radius:16px; background:white; }
+    .ml-today h2 { margin:0 0 8px; color:var(--muted); font-size:15px; font-weight:650; }
+    .trust-verdict { margin:8px 0 0; font-size:17px; font-weight:650; word-break:keep-all; }
+    .trust-points { margin:20px 0 0; padding:0; list-style:none; }
+    .trust-points li { padding:12px 0; border-top:1px solid var(--line); line-height:1.6; word-break:keep-all; }
+    .goal { margin-top:20px; }
+    .goal h3 { font-size:16px; }
+    .goal-row { display:flex; justify-content:space-between; gap:12px; margin-top:12px; font-size:15px; }
+    .goal-row strong { white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .goal-bar { height:8px; margin-top:6px; border-radius:999px; background:#dfe6ec; overflow:hidden; }
+    .goal-bar span { display:block; height:100%; background:var(--accent); }
+    .more { margin-top:16px; border:1px solid var(--line); border-radius:16px; background:white; }
+    .more > summary { min-height:56px; padding:16px 24px; cursor:pointer; font-weight:650; }
+    .more-body { padding:0 24px 24px; }
+    .detail-block { margin-top:24px; }
+    .detail-block h3 { margin:0 0 4px; font-size:17px; }
+    .rows { margin:8px 0 0; }
+    .rows > div { display:flex; justify-content:space-between; gap:20px; padding:12px 0; border-top:1px solid var(--line); }
+    .rows dt { flex:1 1 60%; min-width:0; word-break:keep-all; }
+    .rows dd { flex:0 1 40%; margin:0; text-align:right; font-weight:650; font-variant-numeric:tabular-nums; word-break:keep-all; }
+    .rows small { display:block; margin-top:3px; color:var(--muted); font-size:13px; font-weight:400; line-height:1.5; }
+    footer { margin-top:24px; color:var(--muted); font-size:14px; line-height:1.6; word-break:keep-all; }
+    footer a { display:inline-block; padding:12px 14px 12px 0; color:var(--accent); }
+    @media (max-width:480px) { .container { padding:22px 14px 40px; } h1 { font-size:27px; } .panel { padding:20px 18px; } .more > summary { padding:16px 18px; } .more-body { padding:0 18px 18px; } }
+"""
+
+
 def build_html(metrics, stock_data):
     from src.report_generator.news_learning_panel import render_news_learning_card
     news_learning_card = render_news_learning_card(PROJECT_ROOT / 'reports/daily_review/news_learning_status.json')
@@ -2629,378 +2691,102 @@ def build_html(metrics, stock_data):
     from src.report_generator.algorithm_research_panel import render_algorithm_research_card
     algorithm_research_card = render_algorithm_research_card(PROJECT_ROOT / 'reports/daily_review/algorithm_research_status.json')
     from src.report_generator.price_model_panel import (
-        PANEL_CSS, load_public_forecast, model_status, render_model_panel,
+        PANEL_CSS, korean_date, load_public_forecast, model_status, render_model_details, render_model_panel,
+        render_trust_section,
     )
     ml_data = load_public_forecast(DOCS_DIR / 'price_model.json')
-    ml_status_en, ml_status_ko, ml_status_class = model_status(ml_data)
+    ml_status_ko = model_status(ml_data)[1]
     from src.report_generator.stock_lookup_data import load_lookup
     lookup = load_lookup(DOCS_DIR / 'stock_lookup.json', ml_data, PROJECT_ROOT) if ml_data else None
     ml_section, ml_script = render_model_panel(ml_data, lookup)
     from src.report_generator.reliability_goal_panel import render_goal_progress
     goal_progress = render_goal_progress(DOCS_DIR / 'reliability_goal.json')
-    if goal_progress:
-        ml_section = ml_section.replace('<div class="ml-status-grid">', goal_progress + '<div class="ml-status-grid">', 1)
-    success_width = min(max(safe_float(metrics.get("price_success_rate", 0)), 0), 100)
-    reliability_width = min(max(safe_float(metrics.get("reliability_score", 0)), 0), 100)
-    benchmark_width = min(max(safe_float(metrics.get("benchmark_success_rate", 0)), 0), 100)
-    evaluated_width = 0
-    price_total = metrics.get("price_evaluated_count", 0) + metrics.get("price_pending_count", 0)
-    if price_total:
-        evaluated_width = min(max(metrics.get("price_evaluated_count", 0) / price_total * 100, 0), 100)
+    baseline_line = metrics["baseline_comparison_line"]
+    trust_section = render_trust_section(ml_data, goal_progress, plain_baseline_line(baseline_line))
+    basis = f"{korean_date(ml_data['price_date'])} 종가 기준 · " if ml_data else ""
 
-    confidence_class = {
-        "WATCHLIST": "badge-green",
-        "MODERATE CONFIDENCE": "badge-green",
-        "HIGH CONFIDENCE": "badge-green",
-        "EARLY STAGE": "badge-orange",
-        "NOT READY": "badge-orange",
-        "LOW CONFIDENCE": "badge-red",
-    }.get(str(metrics.get("confidence_status", "")).upper(), "badge-gray")
-    data_en, data_ko, data_class = data_status_label(metrics)
-    benchmark_en, benchmark_ko, benchmark_class = benchmark_status_label(metrics)
-    news_en = metrics.get("news_coverage_en", "Needs Review")
-    news_ko = metrics.get("news_coverage_ko", "점검 필요")
-    news_class = metrics.get("news_coverage_class", "badge-orange")
-    dart_en, dart_ko, dart_class = source_status_label(
-        safe_float(metrics.get("pending_count"), 0) > 0 or safe_float(metrics.get("evaluated_count"), 0) > 0
-    )
-    overall_en, overall_ko, overall_class = quality_label_from_rate(metrics.get("price_success_rate"))
-    recommendation_en, recommendation_ko, recommendation_class = recommendation_quality_label(metrics)
-    buy_en, buy_ko, buy_class = quality_label_from_rate(metrics.get("buy_success_rate"))
-    avoid_en, avoid_ko, avoid_class = quality_label_from_rate(metrics.get("avoid_success_rate"))
+    d = metrics["open_entry_by_direction"]
+    pair = lambda key: f'{format_rate(d[key + "_t1"]["success_rate"])} / {format_rate(d[key + "_t5"]["success_rate"])}'
+    cases = lambda key: f'{count_text(d[key + "_t1"]["evaluated_count"])} / {count_text(d[key + "_t5"]["evaluated_count"])}건'
+    no_cost = f'{format_rate(d["avoid_t1_no_cost"]["success_rate"])} / {format_rate(d["avoid_t5_no_cost"]["success_rate"])}'
     top_group_rate = metrics.get("v2_monitor_selected_success_rate") or metrics.get("top_20_success_rate")
-    last_updated = metrics.get("generated_at", "N/A")
+    recommendation_ko = recommendation_quality_label(metrics)[1]
+    dart_ko = source_status_label(
+        safe_float(metrics.get("pending_count"), 0) > 0 or safe_float(metrics.get("evaluated_count"), 0) > 0
+    )[1]
 
     html = f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daily Price-Signal Learning System</title>
+  <title>종목 예측 조회 - Overnight Alpha Lab</title>
   <style>
+    {PAGE_CSS}
     {PANEL_CSS}
-    :root {{
-      --bg: #f4f7fb;
-      --ink: #172033;
-      --muted: #647086;
-      --line: #e2e8f0;
-      --panel: #ffffff;
-      --green: #168a5b;
-      --green-soft: #e7f6ef;
-      --orange: #b76b00;
-      --orange-soft: #fff4df;
-      --red: #be3144;
-      --red-soft: #ffe9ed;
-      --gray: #526070;
-      --gray-soft: #edf1f5;
-      --blue: #2454a6;
-      --blue-soft: #e8efff;
-      --shadow: 0 16px 42px rgba(23, 32, 51, 0.10);
-    }}
-    * {{ box-sizing: border-box; }}
-    body {{
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }}
-    .container {{ max-width: 1120px; margin: 0 auto; padding: 28px 20px 44px; }}
-    .hero {{
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr);
-      gap: 28px;
-      padding: 34px;
-      border-radius: 24px;
-      color: white;
-      background:
-        radial-gradient(circle at top left, rgba(79, 122, 255, 0.25), transparent 32%),
-        linear-gradient(135deg, #111827 0%, #1d3557 54%, #235a67 100%);
-      box-shadow: var(--shadow);
-    }}
-    .eyebrow {{ margin: 0 0 12px; color: rgba(255,255,255,0.72); font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }}
-    h1 {{ margin: 0; font-size: clamp(34px, 6vw, 56px); line-height: 1.02; }}
-    h2 {{ margin: 0; font-size: 22px; }}
-    .subtitle {{ margin-top: 14px; color: rgba(255,255,255,0.86); font-size: 20px; font-weight: 650; }}
-    .hero-copy {{ max-width: 720px; margin: 18px 0 0; color: rgba(255,255,255,0.76); font-size: 15px; line-height: 1.7; }}
-    .hero-panel {{
-      min-height: 245px;
-      padding: 24px;
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 18px;
-      background: rgba(255,255,255,0.12);
-      backdrop-filter: blur(10px);
-    }}
-    .badge, .status-pill {{
-      display: inline-flex;
-      align-items: center;
-      width: fit-content;
-      max-width: 100%;
-      padding: 8px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      line-height: 1.25;
-      text-align: center;
-    }}
-    .badge {{ letter-spacing: 0.06em; text-transform: uppercase; }}
-    .badge-green, .status-pill.badge-green {{ color: var(--green); background: var(--green-soft); }}
-    .badge-orange, .status-pill.badge-orange {{ color: var(--orange); background: var(--orange-soft); }}
-    .badge-red, .status-pill.badge-red {{ color: var(--red); background: var(--red-soft); }}
-    .badge-gray, .status-pill.badge-gray {{ color: var(--gray); background: var(--gray-soft); }}
-    .hero-rate-label {{ margin-top: 30px; color: rgba(255,255,255,0.68); font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }}
-    .hero-rate {{ margin-top: 8px; font-size: clamp(46px, 8vw, 72px); line-height: 0.95; font-weight: 850; }}
-    .hero-rate-unit {{ font-size: clamp(22px, 4vw, 34px); color: rgba(255,255,255,0.68); }}
-    .progress, .mini-bar {{ height: 9px; margin-top: 16px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,0.18); }}
-    .mini-bar {{ background: #e7edf5; }}
-    .progress > span, .mini-bar > span {{ display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #46d39a, #9ee6be); }}
-    .mini-bar > span {{ background: var(--blue); }}
-    .section {{ margin-top: 28px; }}
-    .section-heading {{ margin-bottom: 14px; }}
-    .heading-ko {{ display: inline-block; margin-left: 8px; color: var(--muted); font-size: 14px; font-weight: 650; }}
-    .section-subtitle {{ margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }}
-    .kpi-grid {{ display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }}
-    .signal-grid {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }}
-    .card {{
-      min-width: 0;
-      min-height: 132px;
-      padding: 18px;
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      border-radius: 8px;
-      background: var(--panel);
-      box-shadow: 0 10px 26px rgba(23, 32, 51, 0.06);
-    }}
-    .card.primary {{ background: linear-gradient(180deg, #f1fff7 0%, #ffffff 100%); border-color: #bcebd4; }}
-    .label {{ margin-bottom: 8px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: 0.08em; line-height: 1.35; text-transform: uppercase; }}
-    .ko-desc {{ margin: 0 0 12px; color: #8190a3; font-size: 12px; }}
-    .value {{ font-size: clamp(28px, 4vw, 40px); line-height: 1; font-weight: 850; }}
-    .value.success {{ color: var(--green); }}
-    .value.warning {{ color: var(--orange); }}
-    .value.risk {{ color: var(--red); }}
-    .muted-helper {{ margin-top: 10px; color: var(--muted); font-size: 12px; line-height: 1.45; }}
-    .note {{ padding: 15px 18px; border: 1px solid #dbeafe; border-radius: 8px; background: var(--blue-soft); color: #28446d; font-size: 13px; line-height: 1.6; }}
-    .links a {{ display: inline-block; margin: 10px 10px 0 0; padding: 10px 12px; border-radius: 999px; background: var(--gray-soft); color: #24435f; text-decoration: none; font-size: 13px; font-weight: 750; }}
-    @media (max-width: 920px) {{
-      .hero {{ grid-template-columns: 1fr; padding: 26px; }}
-      .kpi-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
-      .signal-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
-    }}
-    @media (max-width: 620px) {{
-      .container {{ padding: 14px 12px 34px; }}
-      .hero {{ border-radius: 20px; padding: 22px; }}
-      .kpi-grid, .signal-grid {{ grid-template-columns: 1fr; }}
-    }}
   </style>
 </head>
 <body>
   <div class="container">
-    <section class="hero">
-      <div>
-        <p class="eyebrow">Overnight Alpha Lab · Beta / 검증 중 베타</p>
-        <h1>Daily Price-Signal Learning System</h1>
-        <div class="subtitle">KIS Price-Based Learning Dashboard / KIS 가격 기반 학습 대시보드</div>
-        <p class="hero-copy">학습 모델의 종목별 가격 예측, 추천 판단과 실제 검증 결과를 확인합니다.<br>공시·뉴스·관심도는 보조 신호이며 자동 주문은 실행하지 않습니다.</p>
-      </div>
-      <div class="hero-panel">
-        <span class="badge {ml_status_class}" id="ml-hero-badge">{ml_status_en}</span>
-        <div class="hero-rate-label">ML Forecast Status<br>학습 모델 예측 상태</div>
-        <div class="hero-rate" id="ml-hero-state" style="font-size:36px;line-height:1.25;">{ml_status_ko}</div>
-        <p class="hero-copy" style="margin-top:14px;">추천은 모델 성능과 미래 예측 검증 기준을 통과한 경우에만 제공합니다. 기존 가격 신호 평가 점수는 ML 예측 정확도가 아닙니다.</p>
-      </div>
-    </section>
-
+    <header>
+      <p class="brand">Overnight Alpha Lab</p>
+      <h1>이 종목, 일주일 뒤 이익이 날까?</h1>
+      <p class="lead">종목을 검색하면 학습 모델이 계산한 가능성을 보여드립니다.<br>{basis}<span id="ml-hero-state">{ml_status_ko}</span></p>
+    </header>
+    <main>
     {ml_section}
-
-    <section class="section">
-      <div class="section-heading">
-        <h2>Price Signal Track Record <span class="heading-ko">기존 가격 신호 기록</span></h2>
-        <p class="section-subtitle">누적 가격 후보 평가입니다. 위 학습 모델의 미래 예측 성과와는 별도로 집계됩니다.</p>
+    {trust_section}
+    <details class="more">
+      <summary>자세한 기록 보기 (연구용)</summary>
+      <div class="more-body">
+        {render_model_details(ml_data)}
+        <section class="detail-block">
+          <h3>예전 가격 신호의 성과</h3>
+          <p class="ml-caption">위 학습 모델과는 다른, 먼저 쓰던 규칙 방식의 기록입니다. 매수형은 오를 것, 회피형은 내릴 것으로 본 종목입니다.</p>
+          <dl class="rows">
+            {detail_row("매수형 성공률 (1일 / 5일)", pair("buy"), f"다음 거래일 시가에 사고 비용 0.3%를 뺀 결과 · {cases('buy')}")}
+            {detail_row("회피형 성공률 (1일 / 5일)", pair("avoid"), f"비용 때문에 성공 판정이 유리해짐. 비용 없이 채점하면 {no_cost} · {cases('avoid')}")}
+            {detail_row("시장 대비 성공률", plain_rate(metrics["benchmark_success_rate"]))}
+            {detail_row("상위로 고른 종목의 성공률", plain_rate(top_group_rate))}
+            {detail_row("신뢰도 점수", f'{metrics["reliability_score"]} / 100', f'매수형+회피형 혼합, 참고용. 날짜 블록 하한값이며 Wilson 참고값은 {metrics["reliability_score_wilson_reference"]}')}
+            {detail_row("최근 7일 / 30일 성공률", f'{plain_rate(metrics["rolling_7d_success_rate"])} / {plain_rate(metrics["rolling_30d_success_rate"])}', "매수형과 회피형을 합친 참고값")}
+            {detail_row("신호 당일 종가 기준 성공률", f'{plain_rate(metrics["buy_success_rate"])} / {plain_rate(metrics["avoid_success_rate"])}', f'매수형 / 회피형. {metrics["legacy_execution_note_ko"]}')}
+            {detail_row("추천 품질 진단", recommendation_ko)}
+          </dl>
+          <p class="ml-caption">{escape_html(baseline_line)}</p>
+          <p class="ml-caption">{escape_html(metrics["unavailable_footnote"])}</p>
+        </section>
+        <section class="detail-block">
+          <h3>데이터와 시스템 상태</h3>
+          <dl class="rows">
+            {detail_row("결과를 확인한 예전 신호", f'{count_text(metrics["price_evaluated_count"])}건', f'대기 {count_text(metrics["waiting_for_outcome_count"])}건 · 가격 없음 {count_text(metrics["data_unavailable_count"])}건 · 채점 대상 아님 {count_text(metrics["not_scored_count"])}건')}
+            {detail_row("오늘 살펴본 후보", f'{count_text(metrics["price_candidate_rows"])}건')}
+            {detail_row("데이터 점검", data_status_label(metrics)[1])}
+            {detail_row("시장 비교 자료", benchmark_status_label(metrics)[1])}
+            {detail_row("뉴스 수집", metrics.get("news_coverage_ko", "점검 필요"), f'활성 뉴스 소스 {metrics["news_provider_available_count"]}개')}
+            {detail_row("공시 수집", dart_ko)}
+            {detail_row("소문·위험 뉴스", metrics["market_noise_ko"], f'소문 {metrics["news_rumor_noise_keyword_count"]}건 · 위험 {metrics["news_risk_keyword_count"]}건')}
+            {news_learning_card}
+            {improvement_card}
+            {algorithm_research_card}
+            {detail_row("마지막 갱신", metrics.get("generated_at", "N/A"))}
+          </dl>
+        </section>
       </div>
-      <div class="kpi-grid">
-        <div class="card primary">
-          <div class="label">Historical Signal Score (buy + avoid blended, reference)</div>
-          <div class="ko-desc">기존 가격 신호 평가 점수 (매수형+회피형 혼합, 참고용)</div>
-          <div class="value">{metrics["reliability_score"]} / 100</div>
-          <div class="mini-bar"><span style="width: {reliability_width:.0f}%"></span></div>
-          <div class="muted-helper">Date-block lower bound; Wilson reference {metrics["reliability_score_wilson_reference"]}.<br>날짜 블록 하한값입니다. Wilson 참고값 {metrics["reliability_score_wilson_reference"]}.</div>
-        </div>
-{open_entry_cards(metrics)}
-        <div class="card">
-          <div class="label">Benchmark-Adjusted Success Rate</div>
-          <div class="ko-desc">시장 대비 성공률</div>
-          {render_kpi_value(metrics["benchmark_success_rate"], "%")}
-          <div class="mini-bar"><span style="width: {benchmark_width:.0f}%"></span></div>
-        </div>
-        <div class="card">
-          <div class="label">Evaluated Cases</div>
-          <div class="ko-desc">평가 완료 수</div>
-          <div class="value">{metrics["price_evaluated_count"]}</div>
-          <div class="mini-bar"><span style="width: {evaluated_width:.0f}%"></span></div>
-        </div>
-        <div class="card">
-          <div class="label">Last Updated</div>
-          <div class="ko-desc">최근 업데이트</div>
-          <div class="muted-helper">{last_updated}</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-heading">
-        <h2>Historical Signal Performance <span class="heading-ko">기존 가격 신호 성과</span></h2>
-        <p class="section-subtitle">Buy-type and avoid-type candidates are evaluated in opposite directions, so their success rates are shown separately as the primary metrics. 매수형과 회피형 후보는 성공 방향이 반대이므로 방향별 성과를 핵심 지표로 우선 표시합니다.</p>
-        <p class="section-subtitle"><b>{escape_html(metrics["baseline_comparison_line"])}</b></p>
-      </div>
-      <div class="signal-grid">
-        <div class="card primary">
-          <div class="label">Buy-Type Candidate Success Rate</div>
-          <div class="ko-desc">매수형 후보 성과</div>
-          {render_kpi_value(metrics["buy_success_rate"], "%")}
-          <div class="muted-helper">Evaluated cases: {metrics["buy_evaluated_count"]}<br>평가 완료: {metrics["buy_evaluated_count"]}<br>{metrics["legacy_execution_note_ko"]}</div>
-        </div>
-        <div class="card primary">
-          <div class="label">Avoid-Type Candidate Success Rate</div>
-          <div class="ko-desc">회피형 후보 성과</div>
-          {render_kpi_value(metrics["avoid_success_rate"], "%")}
-          <div class="muted-helper">Evaluated cases: {metrics["avoid_evaluated_count"]}<br>평가 완료: {metrics["avoid_evaluated_count"]}<br>{metrics["legacy_execution_note_ko"]}</div>
-        </div>
-        <div class="card">
-          <div class="label">Recent 7-Day Success Rate</div>
-          <div class="ko-desc">최근 7일 성공률</div>
-          {render_kpi_value(metrics["rolling_7d_success_rate"], "%")}
-        </div>
-        <div class="card">
-          <div class="label">Recent 30-Day Success Rate</div>
-          <div class="ko-desc">최근 30일 성공률</div>
-          {render_kpi_value(metrics["rolling_30d_success_rate"], "%")}
-        </div>
-        <div class="card">
-          <div class="label">Waiting for Outcome</div>
-          <div class="ko-desc">결과 대기</div>
-          <div class="value warning">{metrics["waiting_for_outcome_count"]}</div>
-          <div class="muted-helper">Still waiting for future price data to confirm the result.<br>미래 가격 데이터가 아직 도착하지 않아 대기 중입니다.</div>
-        </div>
-        <div class="card">
-          <div class="label">Not Scored</div>
-          <div class="ko-desc">평가 대상 아님</div>
-          <div class="value">{metrics["not_scored_count"]}</div>
-          <div class="muted-helper">Not a buy/avoid directional call, so no success/failure applies.<br>매수/회피 방향성 판단이 아니므로 성공/실패를 매기지 않습니다.</div>
-        </div>
-        <div class="card">
-          <div class="label">Data Unavailable</div>
-          <div class="ko-desc">데이터 없음</div>
-          <div class="value risk">{metrics["data_unavailable_count"]}</div>
-          <div class="muted-helper">Price data needed to resolve this prediction is missing or never arrived.<br>판정에 필요한 가격 데이터가 없거나 끝내 도착하지 않았습니다.</div>
-        </div>
-        <div class="card">
-          <div class="label">Today Candidate Count</div>
-          <div class="ko-desc">오늘 후보 수</div>
-          <div class="value">{metrics["price_candidate_rows"]}</div>
-        </div>
-      </div>
-      <p class="muted-helper">{escape_html(metrics["unavailable_footnote"])}</p>
-    </section>
-
-    <section class="section">
-      <div class="section-heading">
-        <h2>System & Data Status <span class="heading-ko">시스템 및 데이터 상태</span></h2>
-      </div>
-      <div class="signal-grid">
-        <div class="card">
-          <div class="label">Data Integrity Status</div>
-          <div class="ko-desc">데이터 무결성 상태</div>
-          <div>{simple_status(data_en, data_ko, data_class)}</div>
-          <div class="muted-helper">Public metrics use deduplicated evaluation counts.<br>공개 지표는 중복을 줄인 평가 수를 사용합니다.</div>
-        </div>
-        <div class="card">
-          <div class="label">Benchmark Coverage</div>
-          <div class="ko-desc">시장 기준 데이터 커버리지</div>
-          <div>{simple_status(benchmark_en, benchmark_ko, benchmark_class)}</div>
-          <div class="muted-helper">{format_metric_value(metrics["integrity_benchmark_coverage"], "%")}</div>
-        </div>
-        <div class="card">
-          <div class="label">News Source Status</div>
-          <div class="ko-desc">뉴스 수집 상태</div>
-          <div>{simple_status(news_en, news_ko, news_class)}</div>
-        </div>
-        {news_learning_card}
-        {improvement_card}
-        {algorithm_research_card}
-        <div class="card">
-          <div class="label">News Provider Coverage</div>
-          <div class="ko-desc">뉴스 소스 커버리지</div>
-          <div>{simple_status(metrics["news_coverage_en"], metrics["news_coverage_ko"], metrics["news_coverage_class"])}</div>
-          <div class="muted-helper">{metrics["news_provider_available_count"]} active provider(s)<br>활성 뉴스 소스 {metrics["news_provider_available_count"]}개</div>
-        </div>
-        <div class="card">
-          <div class="label">Market Noise Status</div>
-          <div class="ko-desc">시장 노이즈 상태</div>
-          <div>{simple_status(metrics["market_noise_en"], metrics["market_noise_ko"], metrics["market_noise_class"])}</div>
-          <div class="muted-helper">Rumor/noise: {metrics["news_rumor_noise_keyword_count"]} · Risk: {metrics["news_risk_keyword_count"]}<br>루머/노이즈: {metrics["news_rumor_noise_keyword_count"]} · 리스크: {metrics["news_risk_keyword_count"]}</div>
-        </div>
-        <div class="card">
-          <div class="label">DART Source Status</div>
-          <div class="ko-desc">공시 데이터 상태</div>
-          <div>{simple_status(dart_en, dart_ko, dart_class)}</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-heading">
-        <h2>Historical Candidate Quality <span class="heading-ko">기존 후보 선별 품질</span></h2>
-        <p class="section-subtitle">A simple view of whether the candidate ranking is becoming useful. 후보 선별 품질을 쉬운 등급으로 표시합니다.</p>
-      </div>
-      <div class="signal-grid">
-        <div class="card">
-          <div class="label">Buy-Type Recommendation Quality</div>
-          <div class="ko-desc">매수형 추천 품질</div>
-          <div>{simple_status(buy_en, buy_ko, buy_class)}</div>
-          <div class="muted-helper">{format_metric_value(metrics["buy_success_rate"], "%")} · {metrics["buy_evaluated_count"]} evaluated<br>{format_metric_value(metrics["buy_success_rate"], "%")} · 평가 완료 {metrics["buy_evaluated_count"]}건</div>
-        </div>
-        <div class="card">
-          <div class="label">Avoid-Type Recommendation Quality</div>
-          <div class="ko-desc">회피형 추천 품질</div>
-          <div>{simple_status(avoid_en, avoid_ko, avoid_class)}</div>
-          <div class="muted-helper">{format_metric_value(metrics["avoid_success_rate"], "%")} · {metrics["avoid_evaluated_count"]} evaluated<br>{format_metric_value(metrics["avoid_success_rate"], "%")} · 평가 완료 {metrics["avoid_evaluated_count"]}건</div>
-        </div>
-        <div class="card">
-          <div class="label">Top Selected Group Performance</div>
-          <div class="ko-desc">상위 추천군 성과</div>
-          {render_kpi_value(top_group_rate, "%")}
-        </div>
-        <div class="card">
-          <div class="label">Recommendation Quality Diagnosis</div>
-          <div class="ko-desc">추천 품질 진단</div>
-          <div>{simple_status(recommendation_en, recommendation_ko, recommendation_class)}</div>
-        </div>
-        <div class="card">
-          <div class="label">Research Scope</div>
-          <div class="ko-desc">연구 범위</div>
-          <div class="muted-helper">Monitoring only. This dashboard does not provide investment advice or trading automation.<br>모니터링 전용이며 투자 조언이나 자동매매 기능을 제공하지 않습니다.</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="note">
-        Current performance is mixed and still under validation.<br>
-        현재 성과는 혼재되어 있으며 계속 검증 중입니다.<br><br>
-        Primary learning is based on Korea Investment API price-candidate evaluation. DART, news, Snacks, and social attention are supplementary signals.<br>
-        주요 학습은 Korea Investment API 가격 후보 평가를 기반으로 하며, 공시/뉴스/Snacks/관심도 신호는 보조 지표입니다.
-      </div>
-      <div class="links">
-        <a href="https://github.com/JustinSJung/overnight_alpha_lab#readme" target="_blank">README</a>
-        <a href="index.html">Development Log</a>
-        <a href="https://github.com/JustinSJung/overnight_alpha_lab/tree/main/reports/daily_prediction" target="_blank">Key Reports</a>
-      </div>
-    </section>
+    </details>
+    </main>
+    <footer>
+      예측을 기록하고 맞는지 확인하는 연구용 서비스입니다. 투자 조언이 아니며 자동으로 주문하지 않습니다.<br>
+      <a href="https://github.com/JustinSJung/overnight_alpha_lab#readme">프로젝트 소개</a>
+      <a href="index.html">개발 기록</a>
+      <a href="https://github.com/JustinSJung/overnight_alpha_lab/tree/main/reports/daily_prediction">일일 보고서</a>
+    </footer>
   </div>
   {ml_script}
 </body>
 </html>
 """
     return html
-
 
 
 def main():
