@@ -36,24 +36,11 @@ def render_goal_progress(path, now=None):
         case_width, day_width = min(100, cases / case_goal * 100), min(100, days / day_goal * 100)
     except (OSError, ValueError, KeyError, TypeError, OverflowError):
         return ''
-    return f'''<style>
-      .ml-goal-progress {{ padding:18px 0; margin:18px 0; border-block:1px solid var(--line); }}
-      .ml-goal-progress h3 {{ margin:0 0 10px; font-size:18px; overflow-wrap:anywhere; }}
-      .ml-goal-values {{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }}
-      .ml-goal-values > div {{ min-width:0; }}
-      .ml-goal-caption {{ font-size:12px; line-height:1.6; color:var(--muted); overflow-wrap:anywhere; }}
-      .ml-goal-values strong {{ display:block; margin:6px 0; font-size:20px; }}
-      .ml-goal-bar {{ height:5px; background:#e3eaf1; }}
-      .ml-goal-bar span {{ display:block; height:100%; background:#697b8b; }}
-      @media(max-width:620px) {{ .ml-goal-values {{ grid-template-columns:1fr; gap:14px; }} }}
-    </style><section class="ml-goal-progress" id="ml-goal-progress">
-      <h3>Reliability Goal / 학습 목표: 적중률 {target:.0%} 이상</h3>
-      <div class="ml-goal-values">
-        <div><span class="ml-goal-caption">Future Policy Evaluations / 새 목표의 실제 선택 후보 평가</span>
-          <strong>{cases:,} / 최소 {case_goal:,}건</strong><div class="ml-goal-bar" role="progressbar" aria-label="평가 건수 진행률" aria-valuemin="0" aria-valuemax="{case_goal}" aria-valuenow="{min(cases, case_goal)}"><span style="width:{case_width:.1f}%"></span></div></div>
-        <div><span class="ml-goal-caption">Evaluated Signal Days / 선택 신호일</span>
-          <strong>{days:,} / 최소 {day_goal:,}일</strong><div class="ml-goal-bar" role="progressbar" aria-label="평가 신호일 진행률" aria-valuemin="0" aria-valuemax="{day_goal}" aria-valuenow="{min(days, day_goal)}"><span style="width:{day_width:.1f}%"></span></div></div>
-        <div><span class="ml-goal-caption">Observed Success Rate / 실제 미래 성공률</span><strong>{escape(measured)}</strong>
-          <span class="ml-goal-caption">통계 하한·손익·시장 대비 성과도 검증합니다.</span></div>
-      </div><p class="ml-goal-caption">목표 등록 이후의 사전 예측만 집계합니다. 과거 성공률이나 모델 추정 확률과 별개이며, 표본 기준만 채웠다고 추천을 승인하지 않습니다. 기준일 {escape(data['price_date'])}.</p>
-    </section>'''
+    return f'''<div class="goal" id="ml-goal-progress">
+      <h3>추천을 시작하기 위한 검증</h3>
+      <div class="goal-row"><span>결과를 확인한 종목</span><strong>{cases:,} / 최소 {case_goal:,}건</strong></div>
+      <div class="goal-bar" role="progressbar" aria-label="평가 건수 진행률" aria-valuemin="0" aria-valuemax="{case_goal}" aria-valuenow="{min(cases, case_goal)}"><span style="width:{case_width:.1f}%"></span></div>
+      <div class="goal-row"><span>결과를 확인한 날</span><strong>{days:,} / 최소 {day_goal:,}일</strong></div>
+      <div class="goal-bar" role="progressbar" aria-label="평가 신호일 진행률" aria-valuemin="0" aria-valuemax="{day_goal}" aria-valuenow="{min(days, day_goal)}"><span style="width:{day_width:.1f}%"></span></div>
+      <p class="ml-caption">지금의 기준을 정한 뒤에 기록한 예측만 셉니다. 목표는 적중률 {target:.0%} 이상이고, 현재 적중률은 {escape(measured)}입니다. 건수만 채웠다고 추천을 승인하지 않습니다. 손익과 시장 대비 성과도 함께 봅니다.</p>
+    </div>'''

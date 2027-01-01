@@ -100,45 +100,43 @@ def model_status(data):
         return 'UPDATE NEEDED', '가격 갱신 필요', 'badge-orange'
     if data['recommendation_enabled']:
         return 'VALIDATED', '검증 기준 통과', 'badge-green'
-    return 'BETA / UNDER VALIDATION', '검증 중 베타', 'badge-orange'
+    return 'BETA / UNDER VALIDATION', '검증 중', 'badge-orange'
 
 
 PANEL_CSS = """
-    .ml-section, .ml-section * { letter-spacing: 0; }
-    .ml-status-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
-    .ml-status-grid > .card { min-width:0; }
-    .ml-status-grid .label { overflow-wrap:anywhere; letter-spacing:0; }
-    .ml-observed { margin-top:20px; padding:18px 0; border-block:1px solid var(--line); }
-    .ml-observed-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
-    .ml-observed-grid > div { min-width:0; }
-    .ml-observed strong { display:block; font-size:24px; margin:8px 0; overflow-wrap:anywhere; }
-    .ml-section h3 { margin:0 0 12px; font-size:18px; }
-    .ml-section .ko-desc { word-break:keep-all; }
-    .ml-query { margin-top:24px; padding-top:22px; border-top:1px solid var(--line); }
-    .ml-form { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0; }
-    .ml-form input { flex:1 1 240px; min-width:0; padding:12px; border:1px solid #b8c7d4; border-radius:6px; font:inherit; background:white; }
-    .ml-form button { padding:12px 20px; border:0; border-radius:6px; background:#176b55; color:white; font:inherit; font-weight:700; cursor:pointer; }
-    .ml-form :focus-visible, .ml-stock-button:focus-visible { outline:3px solid #319381; outline-offset:3px; }
-    .ml-result { padding:18px 0; border-block:1px solid var(--line); }
-    .ml-result-values { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:14px 0; }
-    .ml-result-values dt { font-size:12px; color:var(--muted); margin-bottom:8px; }
-    .ml-result-values dd { margin:0; font-size:24px; font-weight:750; overflow-wrap:anywhere; }
-    .ml-result-values dd.ml-result-decision { font-size:18px; }
-    .ml-caption { font-size:13px; color:var(--muted); line-height:1.6; overflow-wrap:anywhere; }
-    .ml-error { color:#a12a3a; font-size:14px; }
-    .ml-lists { margin-top:24px; }
-    .ml-watchlist { margin-top:22px; }
-    .ml-watchlist summary { cursor:pointer; font-weight:700; padding:14px 0; }
-    .ml-table-wrap { overflow:auto; }
-    .ml-table { width:100%; border-collapse:collapse; font-size:14px; }
-    .ml-table th { text-align:left; font-size:12px; color:var(--muted); font-weight:600; }
-    .ml-table td, .ml-table th { padding:12px 8px; border-bottom:1px solid var(--line); }
-    .ml-table td:first-child { width:auto; color:var(--ink); }
-    .ml-stock-button { padding:0; border:0; background:none; color:#176b55; font:inherit; text-decoration:underline; cursor:pointer; text-align:left; overflow-wrap:anywhere; }
+    .ml-section h2, .ml-section h3 { margin:0; }
+    .ml-form { display:flex; gap:10px; margin:0; }
+    .ml-form input { flex:1 1 auto; min-width:0; min-height:54px; padding:0 16px; border:1.5px solid #9fb0bf; border-radius:12px; font:inherit; font-size:17px; color:var(--ink); background:white; }
+    .ml-form button { flex:none; min-height:54px; padding:0 24px; border:0; border-radius:12px; background:var(--accent); color:white; font:inherit; font-size:16px; font-weight:700; cursor:pointer; }
+    .ml-form :focus-visible, .ml-stock-button:focus-visible, .ml-example:focus-visible, summary:focus-visible { outline:3px solid #58a891; outline-offset:2px; }
+    .ml-examples { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:12px; color:var(--muted); font-size:14px; }
+    .ml-example { min-height:44px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:white; color:var(--ink); font:inherit; cursor:pointer; }
+    #ml-search-candidates { list-style:none; margin:8px 0 0; padding:0; border:1px solid var(--line); border-radius:12px; background:white; overflow:hidden; }
+    #ml-search-candidates li + li { border-top:1px solid var(--line); }
+    #ml-search-candidates .ml-stock-button { display:block; width:100%; min-height:46px; padding:10px 16px; color:var(--ink); text-decoration:none; }
+    #ml-search-candidates .ml-stock-button:hover { background:var(--bg); }
+    .ml-error { margin:10px 0 0; color:#a12a3a; font-size:15px; line-height:1.5; }
+    .ml-error:empty { display:none; }
+    .ml-result { margin-top:20px; padding-top:20px; border-top:1px solid var(--line); }
+    .ml-result h3 { font-size:18px; }
+    .ml-result-main { margin:10px 0 0; font-size:28px; font-weight:750; line-height:1.3; word-break:keep-all; }
+    .ml-result-text { margin:8px 0 0; font-size:16px; line-height:1.6; word-break:keep-all; }
+    .ml-scale { margin:22px 0 6px; }
+    .ml-scale-track { position:relative; height:12px; border-radius:999px; background:#dfe6ec; }
+    .ml-scale-fill { height:100%; border-radius:inherit; background:var(--accent); }
+    .ml-scale-half { position:absolute; left:50%; top:-5px; width:2px; height:22px; background:var(--ink); }
+    .ml-scale-labels { display:grid; grid-template-columns:1fr auto 1fr; margin-top:10px; color:var(--muted); font-size:13px; }
+    .ml-scale-labels span:last-child { text-align:right; }
+    .ml-caption { margin:8px 0 0; font-size:14px; color:var(--muted); line-height:1.6; word-break:keep-all; overflow-wrap:anywhere; }
+    .ml-today strong { display:block; font-size:20px; line-height:1.4; word-break:keep-all; }
+    .ml-watchlist { margin-top:14px; border-top:1px solid var(--line); }
+    .ml-watchlist summary { min-height:44px; padding:14px 0 0; cursor:pointer; font-weight:650; }
+    .ml-table { width:100%; margin-top:8px; border-collapse:collapse; font-size:15px; }
+    .ml-table th { text-align:left; font-size:13px; color:var(--muted); font-weight:600; }
+    .ml-table td, .ml-table th { padding:8px 0; border-bottom:1px solid var(--line); }
     .ml-table .ml-numeric { white-space:nowrap; text-align:right; font-variant-numeric:tabular-nums; }
-    @media(max-width:920px) { .ml-status-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    @media(max-width:620px) { .ml-result-values, .ml-observed-grid { grid-template-columns:1fr; } .ml-status-grid { grid-template-columns:1fr 1fr; } .ml-table { font-size:12px; } }
-    @media(max-width:360px) { .ml-status-grid { grid-template-columns:1fr; } }
+    .ml-stock-button { min-height:44px; padding:0; border:0; background:none; color:var(--accent); font:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer; text-align:left; overflow-wrap:anywhere; }
+    @media(max-width:480px) { .ml-form button { padding:0 18px; } .ml-result-main { font-size:24px; } }
 """
 
 
@@ -154,35 +152,29 @@ def render_observed_performance(data):
     if m.get('unavailable_cases') is not None:
         detail = ', '.join(f'{escape(str(k))} {v:,}' for k, v in sorted(reasons.items())) or '없음'
         failure_rate = '미확정' if as_failure is None else f'{as_failure:.1%}'
-        unavailable_note = (f"<span class=\"ml-caption\">가격 없는 사례 제외 {all_rate} · 실패로 계산 {failure_rate}"
-                            f" (가격 없음 {m['unavailable_cases']:,}건: {detail})</span>")
-    return f'''<section class="ml-observed" id="ml-observed-performance">
-      <h3>Recorded Forecast Results <span class="heading-ko">사전 예측 실제 결과</span></h3>
-      <div class="ml-observed-grid">
-        <div><span class="ml-caption">All Forecasts / 전체 사전 예측 성공률</span><strong>{all_rate}</strong>
-          <span class="ml-caption">평가 {m['evaluated_cases']:,}건 · 성공 {m['success_count']:,}건 · 실패 {m['failure_count']:,}건</span>{unavailable_note}</div>
-        <div><span class="ml-caption">Selected Candidates / 고정 기준 선택 후보 성공률</span><strong>{selected_rate}</strong>
-          <span class="ml-caption">평가 {m['selected_evaluated_cases']:,}건 · 미확인 {m['selected_pending_or_unavailable']:,}건</span></div>
-        <div><span class="ml-caption">Evaluated Signal Days / 평가된 신호일</span><strong>{m['signal_dates']:,}일</strong>
-          <span class="ml-caption">선택 후보 평가 {m['selected_signal_dates']:,}일</span></div>
-      </div><p class="ml-caption">결과가 확인된 사전 예측의 관측치이며, 표본이 작으면 크게 바뀔 수 있습니다. 선택 후보도 검증 전 관찰 대상입니다. 이 결과는 목표 등록 전 예측을 포함하며 위 목표 검증과 범위가 다릅니다. 미확인 결과를 성공·실패로 바꾸지 않습니다.</p>
+        unavailable_note = (f"<p class=\"ml-caption\">가격 없는 사례 제외 {all_rate} · 실패로 계산 {failure_rate}"
+                            f" (가격 없음 {m['unavailable_cases']:,}건: {detail})</p>")
+    return f'''<section class="detail-block" id="ml-observed-performance">
+      <h3>학습 모델의 사전 예측 결과</h3>
+      <dl class="rows">
+        <div><dt>예측한 전체 종목 중 이익이 난 비율<small>시장 흐름을 보여주는 값이며 모델 적중률이 아닙니다.</small></dt>
+          <dd>{all_rate}<small>{m['evaluated_cases']:,}건 중 {m['success_count']:,}건</small></dd></div>
+        <div><dt>모델이 기준에 따라 고른 종목 중 이익이 난 비율<small>건수가 적으면 우연일 수 있습니다.</small></dt>
+          <dd>{selected_rate}<small>{m['selected_evaluated_cases']:,}건 중 {m['selected_success_count']:,}건 · 결과 미확인 {m['selected_pending_or_unavailable']:,}건</small></dd></div>
+        <div><dt>결과를 확인한 날</dt><dd>{m['signal_dates']:,}일<small>고른 종목이 있던 날 {m['selected_signal_dates']:,}일</small></dd></div>
+      </dl>{unavailable_note}
     </section>'''
 
 
+def korean_date(text):
+    day = datetime.strptime(text, '%Y-%m-%d')
+    return f'{day.month}월 {day.day}일'
+
+
 def render_model_panel(data, lookup=None):
+    """Search, one plain answer and today's recommendation state. Evidence lives in render_trust_section."""
     if not data:
-        return '<section class="section ml-section"><h2>ML Forecasts <span class="heading-ko">학습 모델 예측</span></h2><p class="ml-caption">모델 예측 데이터가 아직 연결되지 않았습니다. 기존 가격 신호 평가 점수는 ML 예측 정확도가 아닙니다.</p></section>', ''
-    en, ko, css = model_status(data)
-    forward = data['forward']
-    unavailable_note = f" · 확인 불가 {forward['unavailable']}건" if forward.get('unavailable', 0) else ''
-    next_open = data.get('prediction_target') == 'next_open_to_fifth_close_v1'
-    target_note = ('다음 거래일 시가 → 5번째 거래일 종가' if next_open else f"{data['horizon_sessions']}거래일 가격 예측")
-    return_note = ('다음 날 진입 가격 기준의 연구용 확률이며, 수익률 점추정은 제공하지 않습니다.' if next_open
-                   else '수익률은 종가 기준의 연구용 예측입니다.')
-    learning_note = (f" · 학습 정답 기준일 {escape(data['learned_labels_through'])}" if next_open else '')
-    recording_note = (('표시된 확률은 장 시작 전에 기록한 원본입니다. 재학습 후에도 과거 예측을 바꾸지 않습니다.'
-                       if data.get('prediction_origin') == 'frozen_original' else
-                       '현재 값은 사전 기록되지 않은 연구용 추정치이며 실제 미래 평가에 포함하지 않습니다.') if next_open else '')
+        return '<section class="panel ml-section" id="ml-forecasts"><h2>지금은 예측을 볼 수 없습니다</h2><p class="ml-caption">모델 예측 데이터가 아직 연결되지 않았습니다. 다음 갱신 후 다시 확인해 주세요.</p></section>', ''
     safe = {key: data[key] for key in ['price_date', 'generated_at', 'horizon_sessions', 'cost_assumption',
                                        'recommendation_enabled', 'recommendations', 'watchlist']}
     fields = ['stock_code', 'stock_name', 'aliases', 'signal_date', 'probability', 'predicted_return', 'stale', 'recommended']
@@ -192,34 +184,75 @@ def render_model_panel(data, lookup=None):
     safe['prediction_target'] = data.get('prediction_target', 'signal_close')
     encoded = json.dumps(safe, ensure_ascii=False, allow_nan=False).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
     html = f'''
-    <section class="section ml-section" id="ml-forecasts">
-      <div class="section-heading"><h2>ML Forecasts <span class="heading-ko">학습 모델 예측</span></h2>
-      <p class="section-subtitle">{target_note} · 정기 예측 {len(data['stocks'])}종목 · 저장된 완료 일봉 기준{learning_note}</p></div>
-      <p class="ml-caption">{recording_note}</p>
-      <div class="ml-status-grid">
-        <div class="card"><div class="label">Model Status</div><div class="ko-desc">모델 검증 상태</div><span class="status-pill {css}" id="ml-panel-state">{escape(en)}<br>{escape(ko)}</span></div>
-        <div class="card"><div class="label">Price Data As Of</div><div class="ko-desc">가격 기준일</div><strong>{escape(data['price_date'])}</strong><p class="ml-caption">실시간 현재가 아님</p></div>
-        <div class="card"><div class="label">Future Evaluations</div><div class="ko-desc">{'학습 시스템의 실제 미래 평가' if next_open else '이 모델의 실제 미래 평가'}</div><div class="value">{forward['resolved']}</div><p class="ml-caption">완료 {forward['signal_dates']}개 신호일 · 대기 {forward['pending']}건{unavailable_note}</p></div>
-        <div class="card"><div class="label">Recommendations</div><div class="ko-desc">추천 기준 통과 종목</div><div class="value" id="ml-recommendation-count">{len(data['recommendations'])}</div><p class="ml-caption">{'모델 검증 기준 통과' if data['recommendation_enabled'] else '성능 검증 전에는 추천 보류'}</p></div>
-      </div>
-      {render_observed_performance(data)}
-      <div class="ml-query" id="ml-search">
-        <h3>Stock Forecast <span class="heading-ko">종목별 예측</span></h3>
-        <p class="ml-error" id="ml-runtime-warning" hidden>가격 갱신이 필요합니다. 아래 값은 오래된 가격으로 계산된 과거 예측입니다.</p>
-        <form class="ml-form" id="ml-search-form"><input id="ml-stock-input" aria-label="종목명 또는 6자리 종목코드" placeholder="종목명 또는 6자리 종목코드" list="ml-stock-names" autocomplete="off" required><datalist id="ml-stock-names"></datalist><button type="submit">예측 조회</button></form>
+    <section class="panel ml-section" id="ml-forecasts">
+      <div id="ml-search">
+        <p class="ml-error" id="ml-runtime-warning" hidden>가격 정보가 오래됐습니다. 아래 값은 지난 예측이니 지금 판단에 쓰지 마세요.</p>
+        <form class="ml-form" id="ml-search-form"><input id="ml-stock-input" type="search" aria-label="종목 이름 또는 6자리 종목코드" placeholder="종목 이름 또는 코드" autocomplete="off" enterkeyhint="search" required><button type="submit">조회</button></form>
         <p class="ml-error" id="ml-search-error" role="alert"></p>
-        <ul id="ml-search-candidates" hidden></ul>
-        <div class="ml-result" id="ml-stock-result" hidden aria-live="polite"><h3 id="ml-result-name"></h3><p class="ml-caption" id="ml-result-date"></p>
-          <dl class="ml-result-values"><div><dt>Probability / 비용 초과 상승 확률 추정</dt><dd id="ml-result-probability"></dd></div><div><dt>Return Estimate / 예상 종가 수익률</dt><dd id="ml-result-return"></dd></div><div><dt>Decision / 추천 판단</dt><dd class="ml-result-decision" id="ml-result-decision"></dd></div></dl>
+        <ul id="ml-search-candidates" aria-label="검색된 종목" hidden></ul>
+        <div class="ml-examples" id="ml-examples"></div>
+        <div class="ml-result" id="ml-stock-result" hidden aria-live="polite">
+          <h3 id="ml-result-name"></h3>
+          <p class="ml-result-main" id="ml-result-main"></p>
+          <p class="ml-result-text" id="ml-result-text"></p>
+          <div class="ml-scale" id="ml-result-scale" aria-hidden="true">
+            <div class="ml-scale-track"><div class="ml-scale-fill" id="ml-result-fill"></div><div class="ml-scale-half"></div></div>
+            <div class="ml-scale-labels"><span>0%</span><span>50% 반반</span><span>100%</span></div>
+          </div>
+          <p class="ml-result-text"><strong id="ml-result-decision"></strong></p>
           <p class="ml-caption" id="ml-result-note"></p>
         </div>
-        <p class="ml-caption">확률은 학습 모델의 추정치이며 실제 적중률이나 보장된 신뢰도가 아닙니다. {return_note}</p>
       </div>
-      <div class="ml-lists"><h3>Recommendations <span class="heading-ko">추천 종목</span></h3><p class="ml-caption" id="ml-recommendation-note"></p><div class="ml-table-wrap" id="ml-recommendations"></div></div>
-      <details class="ml-watchlist"><summary>Research Watchlist / 검증 전 관찰 목록 · 추천 아님</summary><p class="ml-caption">모델 추정 확률 순으로 정렬한 참고 목록입니다. 매수 추천이나 검증된 우수 종목 목록이 아닙니다.</p><div class="ml-table-wrap" id="ml-watchlist"></div></details>
+    </section>
+    <section class="panel ml-section ml-today" aria-labelledby="ml-today-title">
+      <h2 id="ml-today-title">오늘의 추천</h2>
+      <strong id="ml-recommendation-title"></strong>
+      <p class="ml-caption" id="ml-recommendation-note"></p>
+      <div id="ml-recommendations"></div>
+      <details class="ml-watchlist"><summary>예측값 상위 5종목 보기 (추천 아님)</summary><p class="ml-caption" id="ml-watchlist-note"></p><div id="ml-watchlist"></div></details>
     </section>
     <script id="ml-public-data" type="application/json">{encoded}</script>'''
     return html, PANEL_SCRIPT
+
+
+def render_trust_section(data, goal_html='', comparison_line=None):
+    """Plain answer to 'can I rely on this?'. Shares of risen stocks are never called accuracy."""
+    if not data:
+        return ''
+    m = data.get('observed_performance') or {}
+    points = []
+    if m.get('success_rate') is not None:
+        points.append(f"<li><b>비교 기준:</b> 최근 확인한 {m['signal_dates']:,}일 동안, 예측한 종목 100개 중 약 {m['success_rate'] * 100:.0f}개가 비용을 빼고 이익이 났습니다. 모델이 도움이 되려면 이보다 꾸준히 잘 골라야 합니다.</li>")
+    if m.get('selected_evaluated_cases'):
+        few = ' 아직 너무 적어서 실력인지 우연인지 알 수 없습니다.' if m['selected_evaluated_cases'] < 300 else ''
+        points.append(f"<li><b>모델이 고른 종목:</b> {m['selected_evaluated_cases']:,}건 중 {m['selected_success_count']:,}건이 이익이었습니다.{few}</li>")
+    if comparison_line:
+        points.append(f'<li><b>예전 방식:</b> {escape(comparison_line)}</li>')
+    verdict = '검증 기준을 통과했습니다. 그래도 수익이 보장되지는 않습니다.' if data['recommendation_enabled'] else '아직은 참고만 해 주세요. 검증이 끝나지 않았습니다.'
+    return f'''<section class="panel ml-section" id="trust">
+      <h2>얼마나 믿을 수 있나요?</h2>
+      <p class="trust-verdict" id="ml-trust-verdict">{verdict}</p>
+      {goal_html}
+      <ul class="trust-points">{''.join(points)}</ul>
+    </section>'''
+
+
+def render_model_details(data):
+    if not data:
+        return ''
+    forward = data['forward']
+    next_open = data.get('prediction_target') == 'next_open_to_fifth_close_v1'
+    learning = f"<div><dt>학습에 쓴 결과의 마지막 날</dt><dd>{escape(data['learned_labels_through'])}</dd></div>" if next_open else ''
+    origin = (('표시된 확률은 장 시작 전에 기록한 원본입니다. 재학습 후에도 과거 예측을 바꾸지 않습니다.'
+               if data.get('prediction_origin') == 'frozen_original' else
+               '현재 값은 사전 기록되지 않은 연구용 추정치이며 실제 미래 평가에 포함하지 않습니다.') if next_open else '')
+    unavailable = f" · 확인 불가 {forward['unavailable']:,}건" if forward.get('unavailable', 0) else ''
+    return f'''{render_observed_performance(data)}
+    <section class="detail-block"><h3>학습 모델 정보</h3><dl class="rows">
+      <div><dt>가격 기준일</dt><dd>{escape(data['price_date'])}</dd></div>{learning}
+      <div><dt>매일 예측하는 종목</dt><dd>{len(data['stocks']):,}개</dd></div>
+      <div><dt>{'학습 시스템의 실제 미래 평가' if next_open else '이 모델의 실제 미래 평가'}</dt><dd>{forward['resolved']:,}건<small>대기 {forward['pending']:,}건{unavailable}</small></dd></div>
+    </dl><p class="ml-caption">{origin}</p></section>'''
 
 
 PANEL_SCRIPT = r'''
@@ -229,14 +262,15 @@ PANEL_SCRIPT = r'''
     const byCode = new Map(data.stocks.map(row => [row.stock_code, row]));
     const input = document.getElementById('ml-stock-input');
     const percent = value => Number.isFinite(value) ? new Intl.NumberFormat('ko-KR', {style:'percent', maximumFractionDigits:1}).format(value) : '미제공';
+    const byId = id => document.getElementById(id);
     const today = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
     const publicationStale = (Date.parse(today) - Date.parse(data.price_date)) / 86400000 > 7 || (Date.now() - Date.parse(data.generated_at)) / 86400000 > 7;
     const stale = row => row.stale || publicationStale || (Date.parse(today) - Date.parse(row.signal_date)) / 86400000 > 7;
     if (publicationStale) {
       data.recommendation_enabled = false;
       document.getElementById('ml-runtime-warning').hidden = false;
-      document.getElementById('ml-recommendation-count').textContent = '0';
-      ['ml-hero-state', 'ml-panel-state', 'ml-hero-badge'].forEach(id => { const node = document.getElementById(id); if (node) { node.textContent = '가격 갱신 필요'; node.classList.remove('badge-green'); if (id !== 'ml-hero-state') node.classList.add('badge-orange'); } });
+      const verdict = byId('ml-trust-verdict'); if (verdict) verdict.textContent = '가격 정보가 오래됐습니다. 지금 판단에 쓰지 마세요.';
+      const state = byId('ml-hero-state'); if (state) state.textContent = '가격 갱신 필요';
     }
     const safeRecommendation = row => !row.lookup_only && data.recommendation_enabled && row.recommended && !stale(row) && row.signal_date === data.price_date;
     const catalog = data.lookup ? data.lookup.catalog : data.stocks;
@@ -244,52 +278,72 @@ PANEL_SCRIPT = r'''
     const states = data.lookup ? data.lookup.states : {};
     const suggestions = document.getElementById('ml-search-candidates');
     const normalize = text => String(text).normalize('NFKC').toLocaleLowerCase().replace(/[\s\u200b-\u200d\ufeff]/g, '');
-    const datalist = document.getElementById('ml-stock-names');
-    catalog.forEach(row => { const option = document.createElement('option'); option.value = row.stock_name + ' (' + row.stock_code + ')'; option.label = row.stock_code; datalist.append(option); });
-    function show(row) {
+    const probabilities = data.stocks.map(row => row.probability);
+    const average = probabilities.reduce((sum, value) => sum + value, 0) / probabilities.length;
+    const buying = data.prediction_target === 'next_open_to_fifth_close_v1' ? '다음 거래일 시가에 사서 5번째 거래일 종가에 팔 때' : data.horizon_sessions + '거래일 뒤 종가에 팔 때';
+    function reset(entry) {
       suggestions.hidden = true;
       suggestions.replaceChildren();
-      document.getElementById('ml-search-error').textContent = '';
-      document.getElementById('ml-result-name').textContent = row.stock_name + ' (' + row.stock_code + ')';
-      document.getElementById('ml-result-date').textContent = '가격 기준일 ' + row.signal_date + ' · ' + (data.prediction_target === 'next_open_to_fifth_close_v1' ? '다음 거래일 시가 → 5번째 거래일 종가' : '향후 ' + data.horizon_sessions + '거래일');
-      document.getElementById('ml-result-probability').textContent = percent(row.probability);
-      document.getElementById('ml-result-return').textContent = percent(row.predicted_return);
-      document.getElementById('ml-result-decision').textContent = stale(row) ? '가격 갱신 필요' : safeRecommendation(row) ? '관찰 추천' : '추천 보류';
-      document.getElementById('ml-result-note').textContent = stale(row) ? '오래된 가격으로 계산된 과거 예측입니다. 현재 추천에 사용할 수 없습니다.' : '가정 비용 ' + percent(data.cost_assumption) + '를 초과해 상승할 확률입니다. ' + (safeRecommendation(row) ? '검증 기준과 개별 종목 조건을 통과했지만 수익은 보장되지 않습니다.' : '모델 검증 또는 개별 종목 기준을 충족하지 못했습니다.');
-      if (row.lookup_only) {
-        document.getElementById('ml-result-decision').textContent = stale(row) ? '가격 갱신 필요' : '조회용 추정 · 추천 보류';
-        document.getElementById('ml-result-note').textContent = '추가 종목의 조회용 연구 추정치입니다. 정기 학습·평가 대상과 별개이며 사전 기록된 예측 실적에 포함하지 않습니다.' + (stale(row) ? ' 가격 갱신이 필요합니다.' : ' 실제 적중률이나 보장된 신뢰도가 아닙니다.');
+      byId('ml-search-error').textContent = '';
+      byId('ml-result-name').textContent = entry.stock_name + ' (' + entry.stock_code + ')';
+      byId('ml-stock-result').hidden = false;
+    }
+    function show(row) {
+      reset(row);
+      const old = stale(row);
+      const chance = Math.round(row.probability * 100);
+      byId('ml-result-main').textContent = (old ? '지난 예측: ' : '') + '이익이 날 가능성 ' + chance + '%';
+      const side = chance < 50 ? '이익이 나지 않을 가능성이 더 높게 나왔습니다.' : chance > 50 ? '이익이 날 가능성이 더 높게 나왔습니다.' : '반반으로 나왔습니다.';
+      let compare = '';
+      if (!row.lookup_only) {
+        const gap = row.probability - average;
+        compare = ' 오늘 예측한 ' + probabilities.length + '종목의 평균(' + Math.round(average * 100) + '%)' + (gap > .02 ? '보다는 높은 편입니다.' : gap < -.02 ? '보다도 낮은 편입니다.' : '과 비슷합니다.');
       }
-      document.getElementById('ml-stock-result').hidden = false;
+      byId('ml-result-text').textContent = side + compare;
+      byId('ml-result-scale').hidden = false;
+      byId('ml-result-fill').style.width = Math.max(0, Math.min(100, row.probability * 100)) + '%';
+      byId('ml-result-decision').textContent = old ? '가격이 오래되어 판단할 수 없습니다.' : safeRecommendation(row) ? '검증 기준을 통과한 종목입니다. 수익은 보장되지 않습니다.' : '매수 추천이 아닙니다.';
+      byId('ml-result-note').textContent = buying + ' 비용 ' + percent(data.cost_assumption) + '를 빼고도 남을 가능성입니다. ' + Number(row.signal_date.slice(5, 7)) + '월 ' + Number(row.signal_date.slice(8)) + '일 종가로 계산했고, 실제 적중률은 아직 검증 중입니다.' + (row.lookup_only ? ' 이 종목은 매일 검증하는 대상이 아니라 조회용으로만 계산한 값입니다.' : '');
     }
     function showEntry(entry) {
       const regular = byCode.get(entry.stock_code);
       if (regular) { show(regular); return; }
       const additional = extra.get(entry.stock_code);
       if (additional) { show({...entry, ...additional}); return; }
-      suggestions.hidden = true;
-      suggestions.replaceChildren();
-      document.getElementById('ml-search-error').textContent = '';
-      document.getElementById('ml-result-name').textContent = entry.stock_name + ' (' + entry.stock_code + ')';
-      document.getElementById('ml-result-date').textContent = '현재 제공 가능한 예측 데이터 없음';
-      document.getElementById('ml-result-probability').textContent = '미제공';
-      document.getElementById('ml-result-return').textContent = '미제공';
-      document.getElementById('ml-result-decision').textContent = '예측 보류';
-      const reasons = {insufficient_history:'학습 모델 입력을 계산할 가격 이력이 부족합니다.', not_current:'현재 기준일의 완료 가격 데이터가 없습니다.', inactive:'최근 거래량이 없어 현재 예측을 제공하지 않습니다.', price_unavailable:'가격 데이터 수집에 실패했습니다. 다음 갱신에서 다시 시도합니다.'};
-      document.getElementById('ml-result-note').textContent = reasons[states[entry.stock_code]] || '종목은 확인했지만 현재 예측 데이터가 준비되지 않았습니다. 종목이 존재하지 않는다는 뜻은 아닙니다.';
-      document.getElementById('ml-stock-result').hidden = false;
+      reset(entry);
+      byId('ml-result-main').textContent = '지금은 예측할 수 없습니다';
+      byId('ml-result-scale').hidden = true;
+      const reasons = {insufficient_history:'상장한 지 얼마 안 됐거나 가격 기록이 부족합니다.', not_current:'최근 가격이 아직 들어오지 않았습니다.', inactive:'최근 거래가 없는 종목입니다. 거래정지 여부를 확인해 보세요.', price_unavailable:'가격을 가져오지 못했습니다. 다음 갱신에서 다시 시도합니다.'};
+      byId('ml-result-text').textContent = reasons[states[entry.stock_code]] || '아직 예측 데이터가 준비되지 않았습니다.';
+      byId('ml-result-decision').textContent = '';
+      byId('ml-result-note').textContent = '';
     }
+    const contains = query => catalog.filter(row => row.stock_code.startsWith(query.toUpperCase()) || normalize(row.stock_name).includes(query) || row.aliases.some(name => normalize(name).includes(query)))
+      .sort((a, b) => Number(normalize(b.stock_name).startsWith(query)) - Number(normalize(a.stock_name).startsWith(query)) || a.stock_name.length - b.stock_name.length);
     function offer(matches) {
-      matches.slice(0, 12).forEach(row => {
+      suggestions.replaceChildren();
+      matches.slice(0, 8).forEach(row => {
         const li = document.createElement('li'); const button = document.createElement('button');
         button.type = 'button'; button.className = 'ml-stock-button';
         button.textContent = row.stock_name + ' (' + row.stock_code + ')';
-        button.addEventListener('click', () => { input.value = row.stock_code; showEntry(row); });
+        button.addEventListener('click', () => { input.value = row.stock_name; showEntry(row); });
         li.append(button); suggestions.append(li);
       });
       suggestions.hidden = matches.length === 0;
     }
-    document.getElementById('ml-search-form').addEventListener('submit', event => {
+    input.addEventListener('input', () => {
+      byId('ml-search-error').textContent = '';
+      const query = normalize(input.value);
+      offer(query ? contains(query) : []);
+    });
+    ['005930', '000660', '035720'].map(code => catalog.find(row => row.stock_code === code)).filter(Boolean).forEach((row, index) => {
+      if (!index) byId('ml-examples').append('예:');
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'ml-example'; button.textContent = row.stock_name;
+      button.addEventListener('click', () => { input.value = row.stock_name; showEntry(row); });
+      byId('ml-examples').append(button);
+    });
+    byId('ml-search-form').addEventListener('submit', event => {
       event.preventDefault();
       suggestions.replaceChildren(); suggestions.hidden = true;
       const query = normalize(input.value);
@@ -297,14 +351,15 @@ PANEL_SCRIPT = r'''
       const code = formatted ? formatted[1].toUpperCase() : query.toUpperCase();
       if (/^[0-9]+$/.test(query) && query.length !== 6) {
         document.getElementById('ml-stock-result').hidden = true;
-        document.getElementById('ml-search-error').textContent = '종목코드는 6자리입니다. 예: 000660';
+        document.getElementById('ml-search-error').textContent = '종목코드는 숫자 6자리입니다. 예: 005930';
         return;
       }
       const matches = query ? catalog.filter(row => row.stock_code === code || normalize(row.stock_name) === query || row.aliases.some(name => normalize(name) === query)) : [];
       if (matches.length !== 1) {
-        document.getElementById('ml-stock-result').hidden = true;
-        const close = matches.length ? matches : query ? catalog.filter(row => normalize(row.stock_name).includes(query) || row.aliases.some(name => normalize(name).includes(query))) : [];
-        document.getElementById('ml-search-error').textContent = matches.length > 1 ? '같은 이름의 종목이 여러 개입니다. 종목코드를 확인해 선택해 주세요.' : close.length ? '일치하는 종목을 선택해 주세요.' : '현재 조회 목록에 해당 종목이 없습니다.';
+        const close = matches.length ? matches : query ? contains(query) : [];
+        if (close.length === 1) { input.value = close[0].stock_name; showEntry(close[0]); return; }
+        byId('ml-stock-result').hidden = true;
+        byId('ml-search-error').textContent = close.length ? '찾는 종목을 아래에서 골라 주세요.' : '찾는 종목이 없습니다. 이름을 다시 확인하거나 6자리 코드로 검색해 보세요. 모든 상장 종목이 들어 있지는 않습니다.';
         offer(close);
         return;
       }
@@ -315,14 +370,17 @@ PANEL_SCRIPT = r'''
       if (!rows.length) return 0;
       const table = document.createElement('table'); table.className = 'ml-table';
       const header = table.createTHead().insertRow();
-      ['종목', '가격 기준일', '상승 확률 추정', '예상 수익률'].forEach((label, index) => { const th = document.createElement('th'); th.textContent = label; th.scope = 'col'; if (index > 1) th.className = 'ml-numeric'; header.append(th); });
+      ['종목', '이익 가능성'].forEach((label, index) => { const th = document.createElement('th'); th.textContent = label; th.scope = 'col'; if (index) th.className = 'ml-numeric'; header.append(th); });
       const body = table.createTBody();
-      rows.forEach(row => { const tr = body.insertRow(); const cell = tr.insertCell(); const button = document.createElement('button'); button.className = 'ml-stock-button'; button.textContent = row.stock_name + ' (' + row.stock_code + ')'; button.addEventListener('click', () => { input.value = row.stock_code; show(row); document.getElementById('ml-search').scrollIntoView({block:'start',behavior:'smooth'}); }); cell.append(button);
-        [row.signal_date, percent(row.probability), percent(row.predicted_return)].forEach((value, index) => { const td = tr.insertCell(); td.textContent = value; if (index > 0) td.className = 'ml-numeric'; }); });
+      rows.forEach(row => { const tr = body.insertRow(); const button = document.createElement('button'); button.type = 'button'; button.className = 'ml-stock-button'; button.textContent = row.stock_name; button.addEventListener('click', () => { input.value = row.stock_name; show(row); byId('ml-search').scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }); tr.insertCell().append(button);
+        const td = tr.insertCell(); td.textContent = Math.round(row.probability * 100) + '%'; td.className = 'ml-numeric'; });
       document.getElementById(target).append(table); return rows.length;
     }
     const recommended = table('ml-recommendations', data.recommendations, true);
-    document.getElementById('ml-recommendation-note').textContent = recommended ? '검증 기준과 개별 종목 조건을 통과한 관찰 추천입니다. 수익 보장이나 자동 매매는 아닙니다.' : '현재 추천 기준을 충족한 종목이 없습니다. 검증되지 않은 관찰 목록을 추천으로 대체하지 않습니다.';
-    if (!table('ml-watchlist', data.watchlist, false)) document.getElementById('ml-watchlist').textContent = '새로운 완료 일봉 예측이 필요합니다.';
+    const aboveHalf = probabilities.filter(value => value >= .5).length;
+    byId('ml-recommendation-title').textContent = recommended ? recommended + '종목' : '추천할 종목이 없습니다';
+    byId('ml-recommendation-note').textContent = publicationStale ? '가격 정보가 오래되어 추천을 멈췄습니다.' : recommended ? '검증 기준과 개별 조건을 통과한 종목입니다. 수익은 보장되지 않습니다.' : '모델이 아직 검증을 통과하지 못했습니다.' + (aboveHalf ? '' : ' 오늘 예측한 ' + probabilities.length + '종목 모두 이익 가능성이 50%보다 낮습니다.');
+    const shown = table('ml-watchlist', data.watchlist, false);
+    byId('ml-watchlist-note').textContent = shown ? '모델이 상대적으로 높게 본 종목일 뿐, 이 순위가 맞는지는 아직 확인되지 않았습니다.' : '새로운 가격으로 예측한 뒤에 표시됩니다.';
   })();
   </script>'''
