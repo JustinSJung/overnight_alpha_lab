@@ -41,6 +41,12 @@ class DirectionalDashboardTests(unittest.TestCase):
         self.assertIn('45.0%', html)
         self.assertNotIn('합산', html)
 
+    def test_reliability_score_is_labelled_blended_reference(self):
+        import inspect
+        from src.report_generator import dashboard_generator as g
+        source = inspect.getsource(g.build_html) + inspect.getsource(g.build_diagnostics_html)
+        self.assertEqual(source.count('매수형+회피형 혼합, 참고용'), 2)
+
     def test_footnote_lists_both_rates_and_reasons(self):
         text = unavailable_footnote({'buy': dict(success_rate_excluding_unavailable=.5, success_rate_unavailable_as_failure=.4,
                                                  unavailable_cases=3, unavailable_by_reason={'price_file_missing': 1, 'insufficient_price_history': 2})})

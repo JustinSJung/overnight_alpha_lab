@@ -1622,7 +1622,7 @@ def build_diagnostics_html(metrics, stock_data):
       <div class="hero-panel">
         <div>
           <span class="badge {status_class}">{metrics["confidence_status"]} / {metrics["confidence_status_ko"]}</span>
-          <div class="hero-rate-label">Reliability Score<br>신뢰도 점수</div>
+          <div class="hero-rate-label">Reliability Score (buy + avoid blended, reference)<br>신뢰도 점수 (매수형+회피형 혼합, 참고용)</div>
           <div class="hero-rate">{metrics["reliability_score"]}<span class="hero-rate-unit"> / 100</span></div>
           <div class="progress" aria-label="Reliability score">
             <span style="width: {reliability_width:.0f}%"></span>
@@ -2043,8 +2043,8 @@ def build_diagnostics_html(metrics, stock_data):
         </div>
       </div>
       <div class="note section">
-        Reliability Score uses the Wilson lower confidence bound, so it is more conservative than raw success rate when sample size is small.<br>
-        신뢰도 점수는 Wilson 신뢰구간 하한값을 사용하므로, 표본 수가 적을 때 단순 성공률보다 보수적으로 계산됩니다.
+        Reliability Score blends buy-type and avoid-type calls (reference only). It is the lower 95% bound of the mean daily success rate from a 5-date block bootstrap, with signal dates as units.<br>
+        신뢰도 점수는 매수형과 회피형을 혼합한 참고용 값입니다. 신호일을 한 표본으로 보고 5일 블록 부트스트랩으로 구한 일평균 성공률의 95% 하한입니다.
       </div>
     </section>
 
@@ -2817,10 +2817,11 @@ def build_html(metrics, stock_data):
       </div>
       <div class="kpi-grid">
         <div class="card primary">
-          <div class="label">Historical Signal Score</div>
-          <div class="ko-desc">기존 가격 신호 평가 점수</div>
+          <div class="label">Historical Signal Score (buy + avoid blended, reference)</div>
+          <div class="ko-desc">기존 가격 신호 평가 점수 (매수형+회피형 혼합, 참고용)</div>
           <div class="value">{metrics["reliability_score"]} / 100</div>
           <div class="mini-bar"><span style="width: {reliability_width:.0f}%"></span></div>
+          <div class="muted-helper">Date-block lower bound; Wilson reference {metrics["reliability_score_wilson_reference"]}.<br>날짜 블록 하한값입니다. Wilson 참고값 {metrics["reliability_score_wilson_reference"]}.</div>
         </div>
 {open_entry_cards(metrics)}
         <div class="card">
