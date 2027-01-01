@@ -17,6 +17,7 @@ from src.evaluation.execution_adjusted import (
     open_entry_summary,
 )
 from src.evaluation.unavailable_outcomes import legacy_availability_summary
+from src.evaluation.date_block_reliability import date_block_reliability
 from src.evaluation.metrics import (
     classify_confidence_status,
     dedupe_evaluations,
@@ -451,14 +452,18 @@ def build_metrics():
     buy_direction_summary = summarize_direction_group(buy_eval)
     avoid_direction_summary = summarize_direction_group(avoid_eval)
 
-    reliability_score = reliability_score_from_wilson(
+    # Reference only: Wilson treats same-day, overlapping cases as independent.
+    reliability_score_wilson_reference = reliability_score_from_wilson(
         price_success_count,
         price_evaluated_count,
     )
+    reliability_block = date_block_reliability(unique_price_eval, price_results) if not price_results.empty else {
+        "score": None, "daily_mean_rate": None, "dates": 0, "cases": 0}
+    reliability_score = reliability_block["score"] if reliability_block["score"] is not None else 0.0
     confidence_status, confidence_status_ko = classify_confidence_status(reliability_score)
     confidence_comment = (
-        "Wilson 신뢰구간 하한값 기준의 보수적 신뢰도입니다. "
-        "표본 수가 적을수록 단순 성공률보다 낮게 표시됩니다."
+        "신호일별 성공률을 한 표본으로 보고 5일 블록 부트스트랩으로 구한 95% 하한입니다. "
+        "같은 날 종목과 겹친 기간 수익률을 독립으로 세지 않습니다. 신호일이 20일 미만이면 0으로 표시합니다."
     )
 
     high_attention_count = 0
@@ -498,8 +503,8 @@ def build_metrics():
     )
     diagnostics_reliability_score = first_row_value(
         latest_diagnostics,
-        "wilson_reliability_score",
-        None,
+        "date_block_reliability_score",
+        first_row_value(latest_diagnostics, "wilson_reliability_score", None),
     )
     top_10_success_rate = first_row_value(latest_diagnostics, "top_10_success_rate", None)
     top_20_success_rate = first_row_value(latest_diagnostics, "top_20_success_rate", None)
@@ -525,10 +530,12 @@ def build_metrics():
     avoid_model_top20_n = first_row_value(latest_avoid_model, "model_n_20%", 0)
     avoid_model_top20_rate = first_row_value(latest_avoid_model, "model_success_rate_20%", None)
     avoid_model_top20_wilson = first_row_value(latest_avoid_model, "model_wilson_20%", None)
+    avoid_model_top20_date_block = first_row_value(latest_avoid_model, "model_date_block_20%", None)
     avoid_model_top20_insufficient = first_row_value(latest_avoid_model, "model_insufficient_20%", True)
     v2_avoid_top20_n = first_row_value(latest_avoid_model, "v2_n_20%", 0)
     v2_avoid_top20_rate = first_row_value(latest_avoid_model, "v2_success_rate_20%", None)
     v2_avoid_top20_wilson = first_row_value(latest_avoid_model, "v2_wilson_20%", None)
+    v2_avoid_top20_date_block = first_row_value(latest_avoid_model, "v2_date_block_20%", None)
     v2_avoid_top20_insufficient = first_row_value(latest_avoid_model, "v2_insufficient_20%", True)
     integrity_duplicate_rows = first_row_value(latest_integrity, "duplicate_rows", None)
     integrity_duplicate_rate = first_row_value(latest_integrity, "duplicate_rate", None)
@@ -771,6 +778,9 @@ def build_metrics():
         "legacy_execution_note": LEGACY_EXECUTION_NOTE,
         "legacy_execution_note_ko": LEGACY_EXECUTION_NOTE_KO,
         "reliability_score": round(reliability_score, 1),
+        "reliability_score_wilson_reference": round(reliability_score_wilson_reference, 1),
+        "reliability_block_dates": reliability_block["dates"],
+        "reliability_block_daily_mean_rate": reliability_block["daily_mean_rate"],
         "benchmark_evaluated_count": benchmark_evaluated_count,
         "benchmark_success_count": benchmark_success_count,
         "benchmark_success_rate": benchmark_success_rate,
@@ -837,10 +847,12 @@ def build_metrics():
         "avoid_model_top20_n": avoid_model_top20_n,
         "avoid_model_top20_rate": avoid_model_top20_rate,
         "avoid_model_top20_wilson": avoid_model_top20_wilson,
+        "avoid_model_top20_date_block": avoid_model_top20_date_block,
         "avoid_model_top20_insufficient": avoid_model_top20_insufficient,
         "v2_avoid_top20_n": v2_avoid_top20_n,
         "v2_avoid_top20_rate": v2_avoid_top20_rate,
         "v2_avoid_top20_wilson": v2_avoid_top20_wilson,
+        "v2_avoid_top20_date_block": v2_avoid_top20_date_block,
         "v2_avoid_top20_insufficient": v2_avoid_top20_insufficient,
         "suspicious_price_rule_count": suspicious_price_rule_count,
         "top_suspicious_price_rule": top_suspicious_price_rule,
@@ -1769,13 +1781,13 @@ def build_diagnostics_html(metrics, stock_data):
           <div class="label">AVOID Model Score — Top 20% Performance</div>
           <div class="ko-desc">회피 모델 점수 상위 20% 성과</div>
           {render_kpi_value(metrics["avoid_model_top20_rate"], "%") if not metrics["avoid_model_top20_insufficient"] else '<div class="kpi-value-small"><span class="status-pill badge-gray">Insufficient sample<br>표본 부족</span></div>'}
-          <div class="muted-helper">N={metrics["avoid_model_top20_n"]}, Wilson={metrics["avoid_model_top20_wilson"]}<br>표본수={metrics["avoid_model_top20_n"]}, Wilson 신뢰도={metrics["avoid_model_top20_wilson"]}</div>
+          <div class="muted-helper">N={metrics["avoid_model_top20_n"]}, date-block lower={metrics["avoid_model_top20_date_block"]} (Wilson ref {metrics["avoid_model_top20_wilson"]})<br>표본수={metrics["avoid_model_top20_n"]}, 날짜 블록 하한={metrics["avoid_model_top20_date_block"]} (Wilson 참고 {metrics["avoid_model_top20_wilson"]})</div>
         </div>
         <div class="card kpi-card">
           <div class="label">v2 Raw Score — Top 20% Performance (AVOID only)</div>
           <div class="ko-desc">기존 v2 점수 상위 20% 성과 (회피형만)</div>
           {render_kpi_value(metrics["v2_avoid_top20_rate"], "%") if not metrics["v2_avoid_top20_insufficient"] else '<div class="kpi-value-small"><span class="status-pill badge-gray">Insufficient sample<br>표본 부족</span></div>'}
-          <div class="muted-helper">N={metrics["v2_avoid_top20_n"]}, Wilson={metrics["v2_avoid_top20_wilson"]}<br>표본수={metrics["v2_avoid_top20_n"]}, Wilson 신뢰도={metrics["v2_avoid_top20_wilson"]}</div>
+          <div class="muted-helper">N={metrics["v2_avoid_top20_n"]}, date-block lower={metrics["v2_avoid_top20_date_block"]} (Wilson ref {metrics["v2_avoid_top20_wilson"]})<br>표본수={metrics["v2_avoid_top20_n"]}, 날짜 블록 하한={metrics["v2_avoid_top20_date_block"]} (Wilson 참고 {metrics["v2_avoid_top20_wilson"]})</div>
         </div>
         <div class="card kpi-card">
           <div class="label">AVOID Candidates with Model Score</div>
@@ -3007,13 +3019,13 @@ def main():
     print(f"- success count: {metrics['price_success_count']}")
     print(f"- failure count: {metrics['price_failure_count']}")
     print(f"- raw success rate: {metrics['price_success_rate']}%")
-    print(f"- Wilson reliability score: {metrics['reliability_score']}")
+    print(f"- date-block reliability score: {metrics['reliability_score']} (Wilson reference {metrics['reliability_score_wilson_reference']})")
     print(f"- benchmark-adjusted evaluated cases: {metrics['benchmark_evaluated_count']}")
     print(f"- benchmark-adjusted success rate: {format_metric_value(metrics['benchmark_success_rate'], '%')}")
     print(f"- rolling 7-day success rate: {format_metric_value(metrics['rolling_7d_success_rate'], '%')}")
     print(f"- rolling 30-day success rate: {format_metric_value(metrics['rolling_30d_success_rate'], '%')}")
     print(f"- diagnostics overall price success rate: {format_metric_value(metrics['diagnostics_overall_success_rate'], '%')}")
-    print(f"- diagnostics Wilson reliability score: {format_metric_value(metrics['diagnostics_reliability_score'])}")
+    print(f"- diagnostics reliability score: {format_metric_value(metrics['diagnostics_reliability_score'])}")
     print(f"- Top 10 success rate: {format_metric_value(metrics['top_10_success_rate'], '%')}")
     print(f"- Top 20 success rate: {format_metric_value(metrics['top_20_success_rate'], '%')}")
     print(f"- Top 50 success rate: {format_metric_value(metrics['top_50_success_rate'], '%')}")

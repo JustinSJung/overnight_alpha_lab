@@ -16,6 +16,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from src.evaluation.date_block_reliability import date_block_reliability
 from src.evaluation.metrics import (
     dedupe_evaluations,
     reliability_score_from_wilson,
@@ -376,6 +377,8 @@ def build_diagnostics():
     evaluated_count = success_count + failure_count
     raw_success_rate = round(safe_percentage(success_count, evaluated_count), 2) if evaluated_count else None
     reliability_score = round(reliability_score_from_wilson(success_count, evaluated_count), 1)
+    block = date_block_reliability(evaluations, results)
+    date_block_score = None if block["score"] is None else round(block["score"], 1)
 
     rank_rows = []
     for label, end in RANK_BUCKETS:
@@ -476,6 +479,8 @@ def build_diagnostics():
         "pending_count": pending_count,
         "raw_success_rate": raw_success_rate,
         "wilson_reliability_score": reliability_score,
+        "date_block_reliability_score": date_block_score,
+        "date_block_signal_dates": block["dates"],
         "rolling_7d_success_rate": rolling_success_rate(evaluations, 7),
         "rolling_30d_success_rate": rolling_success_rate(evaluations, 30),
         "top_10_success_rate": top_lookup.get("Top 10", {}).get("success_rate"),
@@ -606,7 +611,8 @@ def write_report(data):
         f"- Failure count: **{summary['failure_count']}**",
         f"- Pending count: **{summary['pending_count']}**",
         f"- Raw success rate: **{format_percent(summary['raw_success_rate'])}**",
-        f"- Wilson reliability score: **{summary['wilson_reliability_score']} / 100**",
+        f"- Date-block reliability score (signal dates as units, 5-date blocks): **{summary['date_block_reliability_score']} / 100**",
+        f"- Wilson reliability score (reference; treats cases as independent): {summary['wilson_reliability_score']} / 100",
         f"- Rolling 7-day success rate: **{format_percent(summary['rolling_7d_success_rate'])}**",
         f"- Rolling 30-day success rate: **{format_percent(summary['rolling_30d_success_rate'])}**",
         f"- Score version: **{summary.get('score_version') or 'legacy / mixed'}**",

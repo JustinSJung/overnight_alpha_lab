@@ -99,6 +99,17 @@ def prepare_merge_keys(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def one_row_per_key(df: pd.DataFrame, keys: list[str]) -> pd.DataFrame:
+    """
+    Side tables (news, price reaction, error notes) describe an event key, not a
+    single filing; cumulative files repeat them. Keep the latest row per key so a
+    left merge can never multiply base rows.
+    """
+    if df.empty or not set(keys).issubset(df.columns):
+        return df
+    return df.drop_duplicates(subset=keys, keep="last")
+
+
 def build_ml_dataset() -> pd.DataFrame:
     """
     Build machine learning dataset.
@@ -139,6 +150,7 @@ def build_ml_dataset() -> pd.DataFrame:
         "stock_code",
         "corp_name",
         "report_nm",
+        "rcept_no",
         "event_type",
         "event_date",
         "prediction_direction",
@@ -148,7 +160,7 @@ def build_ml_dataset() -> pd.DataFrame:
     ]
 
     scored_columns = [col for col in base_columns if col in scored_events.columns]
-    dataset = scored_events[scored_columns].copy()
+    dataset = scored_events[scored_columns].drop_duplicates().copy()
 
     news_columns = [
         "stock_code",
@@ -166,9 +178,10 @@ def build_ml_dataset() -> pd.DataFrame:
 
     dataset = pd.merge(
         dataset,
-        news_features[available_news_columns],
+        one_row_per_key(news_features[available_news_columns], merge_keys),
         on=merge_keys,
         how="left",
+        validate="many_to_one",
     )
 
     if not reaction_results.empty:
@@ -188,9 +201,10 @@ def build_ml_dataset() -> pd.DataFrame:
 
         dataset = pd.merge(
             dataset,
-            reaction_results[available_reaction_columns],
+            one_row_per_key(reaction_results[available_reaction_columns], merge_keys),
             on=merge_keys,
             how="left",
+            validate="many_to_one",
         )
 
     error_columns = [
@@ -206,9 +220,10 @@ def build_ml_dataset() -> pd.DataFrame:
 
     dataset = pd.merge(
         dataset,
-        error_notes[available_error_columns],
+        one_row_per_key(error_notes[available_error_columns], merge_keys),
         on=merge_keys,
         how="left",
+        validate="many_to_one",
     )
 
     fill_zero_columns = [

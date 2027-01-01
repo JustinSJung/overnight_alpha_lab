@@ -18,6 +18,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from src.evaluation.date_block_reliability import date_block_reliability
 from src.evaluation.metrics import (
     dedupe_evaluations,
     direction_series,
@@ -49,11 +50,16 @@ def read_all_csv(directory: Path, pattern: str) -> pd.DataFrame:
     return pd.concat(frames, ignore_index=True)
 
 
+def _date_block(frame: pd.DataFrame):
+    block = date_block_reliability(frame, frame["_result"])
+    return None if block["score"] is None else round(block["score"], 1)
+
+
 def top_pct_stats(df: pd.DataFrame, score_column: str, pct: float, ascending: bool) -> dict:
     valid = df.dropna(subset=[score_column])
     n_total = len(valid)
     if n_total == 0:
-        return {"n": 0, "success_count": 0, "success_rate": None, "wilson": None, "insufficient": True}
+        return {"n": 0, "success_count": 0, "success_rate": None, "wilson": None, "date_block": None, "insufficient": True}
 
     k = max(1, int(round(n_total * pct)))
     ordered = valid.sort_values(score_column, ascending=ascending)
@@ -65,6 +71,7 @@ def top_pct_stats(df: pd.DataFrame, score_column: str, pct: float, ascending: bo
         "success_count": success_count,
         "success_rate": round(safe_percentage(success_count, n), 2),
         "wilson": round(reliability_score_from_wilson(success_count, n), 1),
+        "date_block": _date_block(top),
         "insufficient": n < MIN_CELL_COUNT,
     }
 
@@ -111,10 +118,12 @@ def build_report() -> dict | None:
                 "model_n": model_stats["n"],
                 "model_success_rate": model_stats["success_rate"],
                 "model_wilson": model_stats["wilson"],
+                "model_date_block": model_stats["date_block"],
                 "model_insufficient": model_stats["insufficient"],
                 "v2_n": v2_stats["n"],
                 "v2_success_rate": v2_stats["success_rate"],
                 "v2_wilson": v2_stats["wilson"],
+                "v2_date_block": v2_stats["date_block"],
                 "v2_insufficient": v2_stats["insufficient"],
             }
         )
@@ -196,10 +205,12 @@ def write_summary_csv(report: dict) -> Path:
         flat[f"model_n_{prefix}"] = row["model_n"]
         flat[f"model_success_rate_{prefix}"] = row["model_success_rate"]
         flat[f"model_wilson_{prefix}"] = row["model_wilson"]
+        flat[f"model_date_block_{prefix}"] = row["model_date_block"]
         flat[f"model_insufficient_{prefix}"] = row["model_insufficient"]
         flat[f"v2_n_{prefix}"] = row["v2_n"]
         flat[f"v2_success_rate_{prefix}"] = row["v2_success_rate"]
         flat[f"v2_wilson_{prefix}"] = row["v2_wilson"]
+        flat[f"v2_date_block_{prefix}"] = row["v2_date_block"]
         flat[f"v2_insufficient_{prefix}"] = row["v2_insufficient"]
 
     pd.DataFrame([flat]).to_csv(path, index=False, encoding="utf-8-sig")
