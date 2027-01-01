@@ -1,0 +1,221 @@
+{
+  "scope": "legacy_price_candidates",
+  "cost_assumption": 0.003,
+  "entry": "next session open",
+  "model_order": "candidate_rank ascending",
+  "results": {
+    "t1_top10": {
+      "k": 10,
+      "require_traded": true,
+      "outcome": "open_entry_net_return_t1",
+      "score": "candidate_rank",
+      "dates": 72,
+      "dates_skipped": 0,
+      "mean_pool_size": 916.3333333333334,
+      "selectors": {
+        "model": {
+          "mean_daily_net_return": -0.005609399113136259,
+          "mean_daily_success_rate": 0.4027777777777778
+        },
+        "random": {
+          "mean_daily_net_return": -0.0038857151668892443,
+          "mean_daily_success_rate": 0.4004583333333333
+        },
+        "momentum": {
+          "mean_daily_net_return": -0.009028424667328453,
+          "mean_daily_success_rate": 0.4
+        },
+        "low_vol": {
+          "mean_daily_net_return": -0.004953514485549372,
+          "mean_daily_success_rate": 0.2597222222222222
+        },
+        "pool": {
+          "mean_daily_net_return": -0.003891143593158425,
+          "mean_daily_success_rate": 0.39925587160393916
+        }
+      },
+      "model_minus": {
+        "random": {
+          "mean": -0.001723683946247015,
+          "lower_95": -0.004702482965888491,
+          "upper_95": 0.0012827297617895419
+        },
+        "momentum": {
+          "mean": 0.0034190255541921943,
+          "lower_95": -0.002190621909716789,
+          "upper_95": 0.009915741949985136
+        },
+        "low_vol": {
+          "mean": -0.0006558846275868861,
+          "lower_95": -0.0036855105728707824,
+          "upper_95": 0.002409404468483621
+        },
+        "pool": {
+          "mean": -0.0017182555199778357,
+          "lower_95": -0.00467213701042369,
+          "upper_95": 0.0012169953578705993
+        }
+      }
+    },
+    "t1_top20": {
+      "k": 20,
+      "require_traded": true,
+      "outcome": "open_entry_net_return_t1",
+      "score": "candidate_rank",
+      "dates": 72,
+      "dates_skipped": 0,
+      "mean_pool_size": 916.3333333333334,
+      "selectors": {
+        "model": {
+          "mean_daily_net_return": -0.004027357438793594,
+          "mean_daily_success_rate": 0.4138888888888889
+        },
+        "random": {
+          "mean_daily_net_return": -0.0038386377271258853,
+          "mean_daily_success_rate": 0.40031249999999996
+        },
+        "momentum": {
+          "mean_daily_net_return": -0.010493660314700386,
+          "mean_daily_success_rate": 0.37986111111111115
+        },
+        "low_vol": {
+          "mean_daily_net_return": -0.004897160746765815,
+          "mean_daily_success_rate": 0.2826388888888889
+        },
+        "pool": {
+          "mean_daily_net_return": -0.003891143593158425,
+          "mean_daily_success_rate": 0.39925587160393916
+        }
+      },
+      "model_minus": {
+        "random": {
+          "mean": -0.00018871971166770833,
+          "lower_95": -0.002899111632173474,
+          "upper_95": 0.002182507868538319
+        },
+        "momentum": {
+          "mean": 0.00646630287590679,
+          "lower_95": 0.0018897001913078977,
+          "upper_95": 0.011295320446324806
+        },
+        "low_vol": {
+          "mean": 0.0008698033079722218,
+          "lower_95": -0.0010950200257940446,
+          "upper_95": 0.0027134728912585424
+        },
+        "pool": {
+          "mean": -0.00013621384563516982,
+          "lower_95": -0.0028471724665137498,
+          "upper_95": 0.0022246364815864546
+        }
+      }
+    },
+    "t5_top10": {
+      "k": 10,
+      "require_traded": true,
+      "outcome": "open_entry_net_return_t5",
+      "score": "candidate_rank",
+      "dates": 69,
+      "dates_skipped": 0,
+      "mean_pool_size": 898.9420289855072,
+      "selectors": {
+        "model": {
+          "mean_daily_net_return": -0.010337398452970862,
+          "mean_daily_success_rate": 0.3971014492753623
+        },
+        "random": {
+          "mean_daily_net_return": -0.00655955461556486,
+          "mean_daily_success_rate": 0.39646376811594203
+        },
+        "momentum": {
+          "mean_daily_net_return": -0.018428454287832154,
+          "mean_daily_success_rate": 0.3884057971014493
+        },
+        "low_vol": {
+          "mean_daily_net_return": -0.009387128969375979,
+          "mean_daily_success_rate": 0.31014492753623185
+        },
+        "pool": {
+          "mean_daily_net_return": -0.006876482203604339,
+          "mean_daily_success_rate": 0.3959031921598335
+        }
+      },
+      "model_minus": {
+        "random": {
+          "mean": -0.0037778438374060043,
+          "lower_95": -0.015147217411194722,
+          "upper_95": 0.0067271946492498905
+        },
+        "momentum": {
+          "mean": 0.008091055834861296,
+          "lower_95": -0.01232656299368184,
+          "upper_95": 0.02708414310817299
+        },
+        "low_vol": {
+          "mean": -0.0009502694835948865,
+          "lower_95": -0.01298130357473759,
+          "upper_95": 0.011299786074416965
+        },
+        "pool": {
+          "mean": -0.0034609162493665236,
+          "lower_95": -0.014522440003704838,
+          "upper_95": 0.006817847573990596
+        }
+      }
+    },
+    "t5_top20": {
+      "k": 20,
+      "require_traded": true,
+      "outcome": "open_entry_net_return_t5",
+      "score": "candidate_rank",
+      "dates": 69,
+      "dates_skipped": 0,
+      "mean_pool_size": 898.9420289855072,
+      "selectors": {
+        "model": {
+          "mean_daily_net_return": -0.006789923040974162,
+          "mean_daily_success_rate": 0.39855072463768115
+        },
+        "random": {
+          "mean_daily_net_return": -0.006337461865853139,
+          "mean_daily_success_rate": 0.39589855072463764
+        },
+        "momentum": {
+          "mean_daily_net_return": -0.023702357762094176,
+          "mean_daily_success_rate": 0.3710144927536232
+        },
+        "low_vol": {
+          "mean_daily_net_return": -0.0076983062970389935,
+          "mean_daily_success_rate": 0.34057971014492755
+        },
+        "pool": {
+          "mean_daily_net_return": -0.006876482203604339,
+          "mean_daily_success_rate": 0.3959031921598335
+        }
+      },
+      "model_minus": {
+        "random": {
+          "mean": -0.00045246117512102394,
+          "lower_95": -0.011856263742367827,
+          "upper_95": 0.00928993950801403
+        },
+        "momentum": {
+          "mean": 0.01691243472112002,
+          "lower_95": 0.0011395180388026021,
+          "upper_95": 0.03227269306841959
+        },
+        "low_vol": {
+          "mean": 0.0009083832560648297,
+          "lower_95": -0.009396241672967456,
+          "upper_95": 0.011581469369924827
+        },
+        "pool": {
+          "mean": 8.655916263017671e-05,
+          "lower_95": -0.011047525523747907,
+          "upper_95": 0.009640502066722952
+        }
+      }
+    }
+  },
+  "generated_at": "2027-01-01T03:27:07.429476"
+}
