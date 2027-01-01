@@ -16,6 +16,7 @@ from src.evaluation.execution_adjusted import (
     LEGACY_EXECUTION_NOTE_KO,
     open_entry_summary,
 )
+from src.evaluation.unavailable_outcomes import legacy_availability_summary
 from src.evaluation.metrics import (
     classify_confidence_status,
     dedupe_evaluations,
@@ -408,6 +409,7 @@ def build_metrics():
     # Executable reference: next-session open entry, net of fixed round-trip cost.
     open_entry_t1 = open_entry_summary(unique_price_eval, 1)
     open_entry_t5 = open_entry_summary(unique_price_eval, 5)
+    legacy_availability = legacy_availability_summary(unique_price_eval)
 
     waiting_for_outcome_count = 0
     not_scored_count = 0
@@ -762,6 +764,10 @@ def build_metrics():
         "price_success_rate": round(price_success_rate * 100, 2),
         "open_entry_t1": open_entry_t1,
         "open_entry_t5": open_entry_t5,
+        "legacy_availability": legacy_availability,
+        "price_success_rate_unavailable_as_failure": (
+            None if legacy_availability["success_rate_unavailable_as_failure"] is None
+            else round(legacy_availability["success_rate_unavailable_as_failure"] * 100, 2)),
         "legacy_execution_note": LEGACY_EXECUTION_NOTE,
         "legacy_execution_note_ko": LEGACY_EXECUTION_NOTE_KO,
         "reliability_score": round(reliability_score, 1),
@@ -1950,6 +1956,12 @@ def build_diagnostics_html(metrics, stock_data):
           <div class="value">{metrics["not_scored_count"]}</div>
         </div>
         <div class="card kpi-card">
+          <div class="label">Success Rate if Unavailable = Failure</div>
+          <div class="ko-desc">가격 없는 사례를 실패로 친 성공률 (제외 시 {metrics["price_success_rate"]}%)</div>
+          <div class="value">{format_rate(metrics["price_success_rate_unavailable_as_failure"])}</div>
+          <div class="muted-helper">Unavailable with a buy/avoid direction: {metrics["legacy_availability"]["unavailable_cases"]} &mdash; {", ".join(f"{reason}: {count}" for reason, count in metrics["legacy_availability"]["unavailable_by_reason"].items()) or "n/a"}</div>
+        </div>
+        <div class="card kpi-card">
           <div class="label">Data Unavailable</div>
           <div class="ko-desc">데이터 없음 &mdash; {", ".join(f"{reason}: {count}" for reason, count in metrics["data_unavailable_reason_counts"].items()) or "n/a"}</div>
           <div class="value risk">{metrics["data_unavailable_count"]}</div>
@@ -2823,6 +2835,12 @@ def build_html(metrics, stock_data):
           <div class="ko-desc">평가 대상 아님</div>
           <div class="value">{metrics["not_scored_count"]}</div>
           <div class="muted-helper">Not a buy/avoid directional call, so no success/failure applies.<br>매수/회피 방향성 판단이 아니므로 성공/실패를 매기지 않습니다.</div>
+        </div>
+        <div class="card">
+          <div class="label">Success Rate if Unavailable = Failure</div>
+          <div class="ko-desc">가격 없는 사례를 실패로 친 성공률 (제외 시 {metrics["price_success_rate"]}%)</div>
+          <div class="value">{format_rate(metrics["price_success_rate_unavailable_as_failure"])}</div>
+          <div class="muted-helper">Unavailable cases with a buy/avoid direction: {metrics["legacy_availability"]["unavailable_cases"]}<br>방향이 있는데 가격이 없는 사례: {metrics["legacy_availability"]["unavailable_cases"]}</div>
         </div>
         <div class="card">
           <div class="label">Data Unavailable</div>

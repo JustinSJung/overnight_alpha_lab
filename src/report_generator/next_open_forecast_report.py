@@ -4,6 +4,7 @@ from __future__ import annotations
 import pandas as pd
 
 from src.crawler.market_clock import KST
+from src.evaluation.unavailable_outcomes import ml_availability_summary
 from src.features.next_open_dataset import TARGET_VERSION
 from src.models.next_open_price_model import ROOT, current_predictions
 from src.models.price_forecaster import stock_catalog
@@ -22,7 +23,12 @@ def observed_performance(graded):
         raise ValueError('Invalid original selection flags.')
     selected = graded[flags.astype(bool)]
     selected_resolved = selected[selected.target.notna()]
+    availability = ml_availability_summary(graded) if 'label_status' in graded else None
     return dict(
+        # Missing-price cases (halts, delistings, discontinuities) shown both ways.
+        unavailable_cases=None if availability is None else availability['unavailable_cases'],
+        unavailable_by_reason=None if availability is None else availability['unavailable_by_reason'],
+        success_rate_unavailable_as_failure=None if availability is None else availability['success_rate_unavailable_as_failure'],
         evaluated_cases=len(resolved), success_count=int(resolved.target.eq(1).sum()),
         failure_count=int(resolved.target.eq(0).sum()),
         success_rate=float(resolved.target.mean()) if len(resolved) else None,

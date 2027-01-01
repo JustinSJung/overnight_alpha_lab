@@ -148,11 +148,19 @@ def render_observed_performance(data):
         return ''
     all_rate = '미확정' if m['success_rate'] is None else f'{m["success_rate"]:.1%}'
     selected_rate = '미확정' if m['selected_success_rate'] is None else f'{m["selected_success_rate"]:.1%}'
+    as_failure = m.get('success_rate_unavailable_as_failure')
+    reasons = m.get('unavailable_by_reason') or {}
+    unavailable_note = ''
+    if m.get('unavailable_cases') is not None:
+        detail = ', '.join(f'{escape(str(k))} {v:,}' for k, v in sorted(reasons.items())) or '없음'
+        failure_rate = '미확정' if as_failure is None else f'{as_failure:.1%}'
+        unavailable_note = (f"<span class=\"ml-caption\">가격 없는 사례 제외 {all_rate} · 실패로 계산 {failure_rate}"
+                            f" (가격 없음 {m['unavailable_cases']:,}건: {detail})</span>")
     return f'''<section class="ml-observed" id="ml-observed-performance">
       <h3>Recorded Forecast Results <span class="heading-ko">사전 예측 실제 결과</span></h3>
       <div class="ml-observed-grid">
         <div><span class="ml-caption">All Forecasts / 전체 사전 예측 성공률</span><strong>{all_rate}</strong>
-          <span class="ml-caption">평가 {m['evaluated_cases']:,}건 · 성공 {m['success_count']:,}건 · 실패 {m['failure_count']:,}건</span></div>
+          <span class="ml-caption">평가 {m['evaluated_cases']:,}건 · 성공 {m['success_count']:,}건 · 실패 {m['failure_count']:,}건</span>{unavailable_note}</div>
         <div><span class="ml-caption">Selected Candidates / 고정 기준 선택 후보 성공률</span><strong>{selected_rate}</strong>
           <span class="ml-caption">평가 {m['selected_evaluated_cases']:,}건 · 미확인 {m['selected_pending_or_unavailable']:,}건</span></div>
         <div><span class="ml-caption">Evaluated Signal Days / 평가된 신호일</span><strong>{m['signal_dates']:,}일</strong>
