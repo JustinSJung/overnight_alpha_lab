@@ -15,6 +15,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from src.evaluation.execution_adjusted import add_open_entry_columns
 from src.evaluation.metrics import (
     candidate_direction_label,
     expected_positive,
@@ -487,6 +488,7 @@ def evaluate_row(
     next_row = future_rows.iloc[0]
     result["next_trade_date"] = next_row["date"].strftime("%Y-%m-%d")
     result["next_open_return"] = return_from_base(base_close, next_row.get("open"))
+    entry_open = safe_float(next_row.get("open"))
 
     for label, horizon in HORIZONS.items():
         row_at_horizon = horizon_row(future_rows, horizon)
@@ -495,6 +497,10 @@ def evaluate_row(
         close_return = return_from_base(base_close, row_at_horizon["close"])
         result[f"close_{label}_return"] = close_return
         result[f"success_close_{label}"] = classify_success(close_return, expects_positive)
+        # Executable reference: enter at the next session open (additive column).
+        target_close = safe_float(row_at_horizon["close"])
+        if entry_open is not None and entry_open > 0 and target_close is not None:
+            result[f"open_entry_return_{label}"] = target_close / entry_open - 1
 
     result["next_close_return"] = result["close_t1_return"]
 
@@ -693,6 +699,7 @@ def main():
     today = datetime.today().strftime("%Y%m%d")
     output_csv = PREDICTIONS_DIR / f"price_candidate_evaluation_{today}.csv"
     result_df = pd.DataFrame(rows)
+    result_df = add_open_entry_columns(result_df)
     result_df.to_csv(output_csv, index=False, encoding="utf-8-sig")
     report_path = save_report(result_df, output_csv)
 

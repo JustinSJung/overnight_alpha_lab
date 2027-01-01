@@ -146,6 +146,7 @@ run_optional "Generating social attention features..." python src/features/socia
 run_optional "Generating learned event rules..." python src/models/auto_rule_updater.py
 run_optional "Generating learned-rule daily candidate report..." python src/models/learned_rule_daily_recommender.py
 run_optional "Generating evaluation integrity audit..." python src/report_generator/evaluation_integrity_audit.py
+run_optional "Comparing candidates with random, momentum and low-volatility selections..." python src/report_generator/baseline_comparison_report.py
 run_optional "Generating price candidate learned rules..." python src/models/price_candidate_rule_learner.py
 run_optional "Generating directional penalty diagnostics..." python src/report_generator/directional_penalty_diagnostics.py
 run_optional "Generating AVOID model score report..." python src/report_generator/avoid_model_score_report.py

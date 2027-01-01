@@ -11,6 +11,14 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from src.evaluation.execution_adjusted import (
+    LEGACY_EXECUTION_NOTE,
+    LEGACY_EXECUTION_NOTE_KO,
+    open_entry_summary,
+)
+from src.evaluation.unavailable_outcomes import legacy_availability_summary
+from src.evaluation.date_block_reliability import date_block_reliability
+from src.report_generator.baseline_comparison_report import latest_legacy_line
 from src.evaluation.metrics import (
     classify_confidence_status,
     dedupe_evaluations,
@@ -240,6 +248,50 @@ def format_return_pct(value):
     return f"{value * 100:.2f}%"
 
 
+def escape_html(text):
+    from html import escape
+    return escape(str(text))
+
+
+def format_rate(value):
+    return "N/A" if value is None else f"{value}%"
+
+
+def unavailable_footnote(by_direction):
+    """Footnote: success rates if missing-price cases counted as failures, with reason counts."""
+    parts = []
+    for side, label in (("buy", "매수형"), ("avoid", "회피형")):
+        m = by_direction.get(side) or {}
+        excluded, failed = m.get("success_rate_excluding_unavailable"), m.get("success_rate_unavailable_as_failure")
+        if excluded is None:
+            continue
+        reasons = ", ".join(f"{k} {v}" for k, v in sorted((m.get("unavailable_by_reason") or {}).items())) or "없음"
+        failed_text = "N/A" if failed is None else f"{failed * 100:.2f}%"
+        parts.append(f"{label} {excluded * 100:.2f}% → 가격 없음을 실패로 치면 {failed_text} "
+                     f"(가격 없음 {m.get('unavailable_cases', 0)}건: {reasons})")
+    if not parts:
+        return ""
+    return ("* 종가 진입 기준 성공률은 가격이 없는 사례를 빼고 계산합니다. " + " / ".join(parts)
+            + ". insufficient_price_history는 가격 이력이 신호일까지 닿지 않는 수집 공백입니다.")
+
+
+def open_entry_cards(metrics, card_class="card"):
+    d = metrics["open_entry_by_direction"]
+    return f'''
+        <div class="{card_class} primary">
+          <div class="label">Buy-Type, Next-Open Entry Net of 0.3% (T1 / T5)</div>
+          <div class="ko-desc">매수형: 다음 거래일 시가 진입, 비용 0.3% (T1 / T5)</div>
+          <div class="value">{format_rate(d["buy_t1"]["success_rate"])} / {format_rate(d["buy_t5"]["success_rate"])}</div>
+          <div class="muted-helper">Evaluated {d["buy_t1"]["evaluated_count"]} / {d["buy_t5"]["evaluated_count"]}. Success = net return above 0.<br>평가 {d["buy_t1"]["evaluated_count"]} / {d["buy_t5"]["evaluated_count"]}건. 비용 뒤 수익이면 성공.</div>
+        </div>
+        <div class="{card_class} primary">
+          <div class="label">Avoid-Type, Next-Open Entry Net of 0.3% (T1 / T5)</div>
+          <div class="ko-desc">회피형: 다음 거래일 시가 기준, 비용 0.3% (T1 / T5)</div>
+          <div class="value">{format_rate(d["avoid_t1"]["success_rate"])} / {format_rate(d["avoid_t5"]["success_rate"])}</div>
+          <div class="muted-helper">Cost makes an avoid call easier to count as success. Without cost: {format_rate(d["avoid_t1_no_cost"]["success_rate"])} / {format_rate(d["avoid_t5_no_cost"]["success_rate"])}.<br>비용 때문에 성공 판정이 유리해짐. 비용 없이 채점하면 {format_rate(d["avoid_t1_no_cost"]["success_rate"])} / {format_rate(d["avoid_t5_no_cost"]["success_rate"])}.</div>
+        </div>'''
+
+
 def render_kpi_value(value, suffix="", css_class=""):
     if value is None:
         return "\n".join([
@@ -396,6 +448,25 @@ def build_metrics():
         if price_evaluated_count > 0:
             price_success_rate = price_success_count / price_evaluated_count
 
+    # Executable reference: next-session open entry, net of fixed round-trip cost.
+    open_entry_t1 = open_entry_summary(unique_price_eval, 1)
+    open_entry_t5 = open_entry_summary(unique_price_eval, 5)
+    legacy_availability = legacy_availability_summary(unique_price_eval)
+    # Buy and avoid calls succeed in opposite directions, so they are never blended
+    # into one headline. Avoid is also scored without cost: a fixed cost makes
+    # "buying would have lost" easier, which flatters avoid calls.
+    open_entry_by_direction = {
+        f"{side}_t{h}": open_entry_summary(unique_price_eval, h, side) for side in ("buy", "avoid") for h in (1, 5)
+    }
+    open_entry_by_direction.update({
+        f"avoid_t{h}_no_cost": open_entry_summary(unique_price_eval, h, "avoid", cost=0.0) for h in (1, 5)
+    })
+    eval_directions = direction_series(unique_price_eval).reindex(unique_price_eval.index) if not unique_price_eval.empty else pd.Series(dtype=object)
+    availability_by_direction = {
+        side: legacy_availability_summary(unique_price_eval[eval_directions.eq(side)]) for side in ("buy", "avoid")
+    }
+    baseline_comparison_line = latest_legacy_line() or "단순 기준 비교 결과가 아직 없습니다."
+
     waiting_for_outcome_count = 0
     not_scored_count = 0
     data_unavailable_count = 0
@@ -436,14 +507,18 @@ def build_metrics():
     buy_direction_summary = summarize_direction_group(buy_eval)
     avoid_direction_summary = summarize_direction_group(avoid_eval)
 
-    reliability_score = reliability_score_from_wilson(
+    # Reference only: Wilson treats same-day, overlapping cases as independent.
+    reliability_score_wilson_reference = reliability_score_from_wilson(
         price_success_count,
         price_evaluated_count,
     )
+    reliability_block = date_block_reliability(unique_price_eval, price_results) if not price_results.empty else {
+        "score": None, "daily_mean_rate": None, "dates": 0, "cases": 0}
+    reliability_score = reliability_block["score"] if reliability_block["score"] is not None else 0.0
     confidence_status, confidence_status_ko = classify_confidence_status(reliability_score)
     confidence_comment = (
-        "Wilson 신뢰구간 하한값 기준의 보수적 신뢰도입니다. "
-        "표본 수가 적을수록 단순 성공률보다 낮게 표시됩니다."
+        "신호일별 성공률을 한 표본으로 보고 5일 블록 부트스트랩으로 구한 95% 하한입니다. "
+        "같은 날 종목과 겹친 기간 수익률을 독립으로 세지 않습니다. 신호일이 20일 미만이면 0으로 표시합니다."
     )
 
     high_attention_count = 0
@@ -483,8 +558,8 @@ def build_metrics():
     )
     diagnostics_reliability_score = first_row_value(
         latest_diagnostics,
-        "wilson_reliability_score",
-        None,
+        "date_block_reliability_score",
+        first_row_value(latest_diagnostics, "wilson_reliability_score", None),
     )
     top_10_success_rate = first_row_value(latest_diagnostics, "top_10_success_rate", None)
     top_20_success_rate = first_row_value(latest_diagnostics, "top_20_success_rate", None)
@@ -510,10 +585,12 @@ def build_metrics():
     avoid_model_top20_n = first_row_value(latest_avoid_model, "model_n_20%", 0)
     avoid_model_top20_rate = first_row_value(latest_avoid_model, "model_success_rate_20%", None)
     avoid_model_top20_wilson = first_row_value(latest_avoid_model, "model_wilson_20%", None)
+    avoid_model_top20_date_block = first_row_value(latest_avoid_model, "model_date_block_20%", None)
     avoid_model_top20_insufficient = first_row_value(latest_avoid_model, "model_insufficient_20%", True)
     v2_avoid_top20_n = first_row_value(latest_avoid_model, "v2_n_20%", 0)
     v2_avoid_top20_rate = first_row_value(latest_avoid_model, "v2_success_rate_20%", None)
     v2_avoid_top20_wilson = first_row_value(latest_avoid_model, "v2_wilson_20%", None)
+    v2_avoid_top20_date_block = first_row_value(latest_avoid_model, "v2_date_block_20%", None)
     v2_avoid_top20_insufficient = first_row_value(latest_avoid_model, "v2_insufficient_20%", True)
     integrity_duplicate_rows = first_row_value(latest_integrity, "duplicate_rows", None)
     integrity_duplicate_rate = first_row_value(latest_integrity, "duplicate_rate", None)
@@ -747,7 +824,22 @@ def build_metrics():
         "data_unavailable_count": data_unavailable_count,
         "data_unavailable_reason_counts": data_unavailable_reason_counts,
         "price_success_rate": round(price_success_rate * 100, 2),
+        "open_entry_t1": open_entry_t1,
+        "open_entry_t5": open_entry_t5,
+        "legacy_availability": legacy_availability,
+        "open_entry_by_direction": open_entry_by_direction,
+        "availability_by_direction": availability_by_direction,
+        "unavailable_footnote": unavailable_footnote(availability_by_direction),
+        "baseline_comparison_line": baseline_comparison_line,
+        "price_success_rate_unavailable_as_failure": (
+            None if legacy_availability["success_rate_unavailable_as_failure"] is None
+            else round(legacy_availability["success_rate_unavailable_as_failure"] * 100, 2)),
+        "legacy_execution_note": LEGACY_EXECUTION_NOTE,
+        "legacy_execution_note_ko": LEGACY_EXECUTION_NOTE_KO,
         "reliability_score": round(reliability_score, 1),
+        "reliability_score_wilson_reference": round(reliability_score_wilson_reference, 1),
+        "reliability_block_dates": reliability_block["dates"],
+        "reliability_block_daily_mean_rate": reliability_block["daily_mean_rate"],
         "benchmark_evaluated_count": benchmark_evaluated_count,
         "benchmark_success_count": benchmark_success_count,
         "benchmark_success_rate": benchmark_success_rate,
@@ -814,10 +906,12 @@ def build_metrics():
         "avoid_model_top20_n": avoid_model_top20_n,
         "avoid_model_top20_rate": avoid_model_top20_rate,
         "avoid_model_top20_wilson": avoid_model_top20_wilson,
+        "avoid_model_top20_date_block": avoid_model_top20_date_block,
         "avoid_model_top20_insufficient": avoid_model_top20_insufficient,
         "v2_avoid_top20_n": v2_avoid_top20_n,
         "v2_avoid_top20_rate": v2_avoid_top20_rate,
         "v2_avoid_top20_wilson": v2_avoid_top20_wilson,
+        "v2_avoid_top20_date_block": v2_avoid_top20_date_block,
         "v2_avoid_top20_insufficient": v2_avoid_top20_insufficient,
         "suspicious_price_rule_count": suspicious_price_rule_count,
         "top_suspicious_price_rule": top_suspicious_price_rule,
@@ -1528,15 +1622,15 @@ def build_diagnostics_html(metrics, stock_data):
       <div class="hero-panel">
         <div>
           <span class="badge {status_class}">{metrics["confidence_status"]} / {metrics["confidence_status_ko"]}</span>
-          <div class="hero-rate-label">Reliability Score<br>신뢰도 점수</div>
+          <div class="hero-rate-label">Reliability Score (buy + avoid blended, reference)<br>신뢰도 점수 (매수형+회피형 혼합, 참고용)</div>
           <div class="hero-rate">{metrics["reliability_score"]}<span class="hero-rate-unit"> / 100</span></div>
           <div class="progress" aria-label="Reliability score">
             <span style="width: {reliability_width:.0f}%"></span>
           </div>
           <div class="hero-stats">
             <div class="hero-stat">
-              <span>Price Success Rate / 가격 후보 성공률</span>
-              <b>{metrics["price_success_rate"]}%</b>
+              <span>Buy / Avoid, next open net 0.3% (T1) / 매수형·회피형</span>
+              <b>{format_rate(metrics["open_entry_by_direction"]["buy_t1"]["success_rate"])} / {format_rate(metrics["open_entry_by_direction"]["avoid_t1"]["success_rate"])}</b>
             </div>
             <div class="hero-stat">
               <span>Price Evaluated Cases / 가격 후보 평가 완료</span>
@@ -1746,13 +1840,13 @@ def build_diagnostics_html(metrics, stock_data):
           <div class="label">AVOID Model Score — Top 20% Performance</div>
           <div class="ko-desc">회피 모델 점수 상위 20% 성과</div>
           {render_kpi_value(metrics["avoid_model_top20_rate"], "%") if not metrics["avoid_model_top20_insufficient"] else '<div class="kpi-value-small"><span class="status-pill badge-gray">Insufficient sample<br>표본 부족</span></div>'}
-          <div class="muted-helper">N={metrics["avoid_model_top20_n"]}, Wilson={metrics["avoid_model_top20_wilson"]}<br>표본수={metrics["avoid_model_top20_n"]}, Wilson 신뢰도={metrics["avoid_model_top20_wilson"]}</div>
+          <div class="muted-helper">N={metrics["avoid_model_top20_n"]}, date-block lower={metrics["avoid_model_top20_date_block"]} (Wilson ref {metrics["avoid_model_top20_wilson"]})<br>표본수={metrics["avoid_model_top20_n"]}, 날짜 블록 하한={metrics["avoid_model_top20_date_block"]} (Wilson 참고 {metrics["avoid_model_top20_wilson"]})</div>
         </div>
         <div class="card kpi-card">
           <div class="label">v2 Raw Score — Top 20% Performance (AVOID only)</div>
           <div class="ko-desc">기존 v2 점수 상위 20% 성과 (회피형만)</div>
           {render_kpi_value(metrics["v2_avoid_top20_rate"], "%") if not metrics["v2_avoid_top20_insufficient"] else '<div class="kpi-value-small"><span class="status-pill badge-gray">Insufficient sample<br>표본 부족</span></div>'}
-          <div class="muted-helper">N={metrics["v2_avoid_top20_n"]}, Wilson={metrics["v2_avoid_top20_wilson"]}<br>표본수={metrics["v2_avoid_top20_n"]}, Wilson 신뢰도={metrics["v2_avoid_top20_wilson"]}</div>
+          <div class="muted-helper">N={metrics["v2_avoid_top20_n"]}, date-block lower={metrics["v2_avoid_top20_date_block"]} (Wilson ref {metrics["v2_avoid_top20_wilson"]})<br>표본수={metrics["v2_avoid_top20_n"]}, 날짜 블록 하한={metrics["v2_avoid_top20_date_block"]} (Wilson 참고 {metrics["v2_avoid_top20_wilson"]})</div>
         </div>
         <div class="card kpi-card">
           <div class="label">AVOID Candidates with Model Score</div>
@@ -1893,12 +1987,7 @@ def build_diagnostics_html(metrics, stock_data):
         </div>
       </div>
       <div class="kpi-grid">
-        <div class="card kpi-card primary">
-          <div class="label">Price Success Rate</div>
-          <div class="ko-desc">KIS 가격 후보 성공률</div>
-          <div class="value success">{metrics["price_success_rate"]}%</div>
-          <div class="mini-bar"><span style="width: {success_width:.0f}%"></span></div>
-        </div>
+{open_entry_cards(metrics, "card kpi-card")}
         <div class="card kpi-card">
           <div class="label">Price Evaluated Cases</div>
           <div class="ko-desc">가격 후보 평가 완료</div>
@@ -1936,6 +2025,12 @@ def build_diagnostics_html(metrics, stock_data):
           <div class="value">{metrics["price_candidate_rows"]}</div>
         </div>
         <div class="card kpi-card">
+          <div class="label">Simple-Selector Comparison</div>
+          <div class="ko-desc">단순 기준 비교</div>
+          <div class="muted-helper">{escape_html(metrics["baseline_comparison_line"])}</div>
+          <div class="muted-helper">{escape_html(metrics["unavailable_footnote"])}</div>
+        </div>
+        <div class="card kpi-card">
           <div class="label">Benchmark-Adjusted Success Rate</div>
           <div class="ko-desc">시장 대비 성공률</div>
           {render_kpi_value(metrics["benchmark_success_rate"], "%")}
@@ -1948,8 +2043,8 @@ def build_diagnostics_html(metrics, stock_data):
         </div>
       </div>
       <div class="note section">
-        Reliability Score uses the Wilson lower confidence bound, so it is more conservative than raw success rate when sample size is small.<br>
-        신뢰도 점수는 Wilson 신뢰구간 하한값을 사용하므로, 표본 수가 적을 때 단순 성공률보다 보수적으로 계산됩니다.
+        Reliability Score blends buy-type and avoid-type calls (reference only). It is the lower 95% bound of the mean daily success rate from a 5-date block bootstrap, with signal dates as units.<br>
+        신뢰도 점수는 매수형과 회피형을 혼합한 참고용 값입니다. 신호일을 한 표본으로 보고 5일 블록 부트스트랩으로 구한 일평균 성공률의 95% 하한입니다.
       </div>
     </section>
 
@@ -2039,9 +2134,9 @@ def build_diagnostics_html(metrics, stock_data):
         </div>
       </div>
       <div class="kpi-grid">
-        <div class="card kpi-card primary">
-          <div class="label">Overall Price Success Rate</div>
-          <div class="ko-desc">전체 가격 후보 성공률</div>
+        <div class="card kpi-card">
+          <div class="label">Overall Price Success Rate (buy + avoid blended, reference)</div>
+          <div class="ko-desc">전체 가격 후보 성공률 (매수형·회피형 합산, 신호 당일 종가 진입, 참고용)</div>
           {render_kpi_value(metrics["diagnostics_overall_success_rate"], "%", "success")}
         </div>
         <div class="card kpi-card">
@@ -2176,8 +2271,8 @@ def build_diagnostics_html(metrics, stock_data):
       </div>
       <div class="signal-grid">
         <div class="card">
-          <div class="label">Raw Success Rate</div>
-          <div class="ko-desc">단순 성공률</div>
+          <div class="label">Raw Success Rate (blended, reference)</div>
+          <div class="ko-desc">단순 성공률 (합산, 참고용)</div>
           {render_kpi_value(metrics["performance_audit_raw_success_rate"], "%")}
         </div>
         <div class="card">
@@ -2722,18 +2817,13 @@ def build_html(metrics, stock_data):
       </div>
       <div class="kpi-grid">
         <div class="card primary">
-          <div class="label">Historical Signal Score</div>
-          <div class="ko-desc">기존 가격 신호 평가 점수</div>
+          <div class="label">Historical Signal Score (buy + avoid blended, reference)</div>
+          <div class="ko-desc">기존 가격 신호 평가 점수 (매수형+회피형 혼합, 참고용)</div>
           <div class="value">{metrics["reliability_score"]} / 100</div>
           <div class="mini-bar"><span style="width: {reliability_width:.0f}%"></span></div>
+          <div class="muted-helper">Date-block lower bound; Wilson reference {metrics["reliability_score_wilson_reference"]}.<br>날짜 블록 하한값입니다. Wilson 참고값 {metrics["reliability_score_wilson_reference"]}.</div>
         </div>
-        <div class="card">
-          <div class="label">Price Success Rate (All, Reference)</div>
-          <div class="ko-desc">가격 후보 성공률 (전체, 참고용)</div>
-          <div class="value success">{metrics["price_success_rate"]}%</div>
-          <div class="mini-bar"><span style="width: {success_width:.0f}%"></span></div>
-          <div class="muted-helper">Blends buy-type and avoid-type candidates. See directional breakdown below.<br>매수형과 회피형 후보를 합산한 값입니다. 아래 방향별 성과를 함께 확인하세요.</div>
-        </div>
+{open_entry_cards(metrics)}
         <div class="card">
           <div class="label">Benchmark-Adjusted Success Rate</div>
           <div class="ko-desc">시장 대비 성공률</div>
@@ -2758,19 +2848,20 @@ def build_html(metrics, stock_data):
       <div class="section-heading">
         <h2>Historical Signal Performance <span class="heading-ko">기존 가격 신호 성과</span></h2>
         <p class="section-subtitle">Buy-type and avoid-type candidates are evaluated in opposite directions, so their success rates are shown separately as the primary metrics. 매수형과 회피형 후보는 성공 방향이 반대이므로 방향별 성과를 핵심 지표로 우선 표시합니다.</p>
+        <p class="section-subtitle"><b>{escape_html(metrics["baseline_comparison_line"])}</b></p>
       </div>
       <div class="signal-grid">
         <div class="card primary">
           <div class="label">Buy-Type Candidate Success Rate</div>
           <div class="ko-desc">매수형 후보 성과</div>
           {render_kpi_value(metrics["buy_success_rate"], "%")}
-          <div class="muted-helper">Evaluated cases: {metrics["buy_evaluated_count"]}<br>평가 완료: {metrics["buy_evaluated_count"]}</div>
+          <div class="muted-helper">Evaluated cases: {metrics["buy_evaluated_count"]}<br>평가 완료: {metrics["buy_evaluated_count"]}<br>{metrics["legacy_execution_note_ko"]}</div>
         </div>
         <div class="card primary">
           <div class="label">Avoid-Type Candidate Success Rate</div>
           <div class="ko-desc">회피형 후보 성과</div>
           {render_kpi_value(metrics["avoid_success_rate"], "%")}
-          <div class="muted-helper">Evaluated cases: {metrics["avoid_evaluated_count"]}<br>평가 완료: {metrics["avoid_evaluated_count"]}</div>
+          <div class="muted-helper">Evaluated cases: {metrics["avoid_evaluated_count"]}<br>평가 완료: {metrics["avoid_evaluated_count"]}<br>{metrics["legacy_execution_note_ko"]}</div>
         </div>
         <div class="card">
           <div class="label">Recent 7-Day Success Rate</div>
@@ -2806,6 +2897,7 @@ def build_html(metrics, stock_data):
           <div class="value">{metrics["price_candidate_rows"]}</div>
         </div>
       </div>
+      <p class="muted-helper">{escape_html(metrics["unavailable_footnote"])}</p>
     </section>
 
     <section class="section">
@@ -2870,12 +2962,6 @@ def build_html(metrics, stock_data):
           <div class="ko-desc">회피형 추천 품질</div>
           <div>{simple_status(avoid_en, avoid_ko, avoid_class)}</div>
           <div class="muted-helper">{format_metric_value(metrics["avoid_success_rate"], "%")} · {metrics["avoid_evaluated_count"]} evaluated<br>{format_metric_value(metrics["avoid_success_rate"], "%")} · 평가 완료 {metrics["avoid_evaluated_count"]}건</div>
-        </div>
-        <div class="card">
-          <div class="label">Overall Candidate Performance (All, Reference)</div>
-          <div class="ko-desc">전체 후보 성과 (혼합, 참고용)</div>
-          <div>{simple_status(overall_en, overall_ko, overall_class)}</div>
-          <div class="muted-helper">{metrics["price_success_rate"]}%</div>
         </div>
         <div class="card">
           <div class="label">Top Selected Group Performance</div>
@@ -2959,13 +3045,13 @@ def main():
     print(f"- success count: {metrics['price_success_count']}")
     print(f"- failure count: {metrics['price_failure_count']}")
     print(f"- raw success rate: {metrics['price_success_rate']}%")
-    print(f"- Wilson reliability score: {metrics['reliability_score']}")
+    print(f"- date-block reliability score: {metrics['reliability_score']} (Wilson reference {metrics['reliability_score_wilson_reference']})")
     print(f"- benchmark-adjusted evaluated cases: {metrics['benchmark_evaluated_count']}")
     print(f"- benchmark-adjusted success rate: {format_metric_value(metrics['benchmark_success_rate'], '%')}")
     print(f"- rolling 7-day success rate: {format_metric_value(metrics['rolling_7d_success_rate'], '%')}")
     print(f"- rolling 30-day success rate: {format_metric_value(metrics['rolling_30d_success_rate'], '%')}")
     print(f"- diagnostics overall price success rate: {format_metric_value(metrics['diagnostics_overall_success_rate'], '%')}")
-    print(f"- diagnostics Wilson reliability score: {format_metric_value(metrics['diagnostics_reliability_score'])}")
+    print(f"- diagnostics reliability score: {format_metric_value(metrics['diagnostics_reliability_score'])}")
     print(f"- Top 10 success rate: {format_metric_value(metrics['top_10_success_rate'], '%')}")
     print(f"- Top 20 success rate: {format_metric_value(metrics['top_20_success_rate'], '%')}")
     print(f"- Top 50 success rate: {format_metric_value(metrics['top_50_success_rate'], '%')}")

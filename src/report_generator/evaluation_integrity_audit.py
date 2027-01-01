@@ -368,6 +368,32 @@ def dataframe_markdown(df: pd.DataFrame) -> str:
     return "\n".join(lines)
 
 
+def snapshot_duplicate_audit(evaluations: pd.DataFrame) -> dict:
+    """
+    Each price_candidate_evaluation_*.csv is a CUMULATIVE snapshot of every
+    candidate so far, so concatenating all files counts each candidate once per
+    file. Real duplicates are repeats inside the latest snapshot; the old
+    concatenated figure is kept only as a labelled reference.
+    """
+    total = len(evaluations)
+    if not total:
+        return dict(rows=0, unique_keys=0, duplicate_rows=0, duplicate_rate=0.0, basis_file="",
+                    snapshot_files=0, concatenated_rows=0, concatenated_duplicate_rows=0,
+                    concatenated_duplicate_rate=0.0)
+    concatenated_unique = int(evaluations["integrity_candidate_key"].nunique())
+    files = evaluations["source_file"].astype(str) if "source_file" in evaluations.columns else pd.Series("", index=evaluations.index)
+    basis = sorted(files.unique())[-1]
+    latest = evaluations[files.eq(basis)]
+    unique = int(latest["integrity_candidate_key"].nunique())
+    return dict(
+        rows=len(latest), unique_keys=unique, duplicate_rows=len(latest) - unique,
+        duplicate_rate=safe_percentage(len(latest) - unique, len(latest)), basis_file=Path(basis).name,
+        snapshot_files=int(files.nunique()), concatenated_rows=total,
+        concatenated_duplicate_rows=total - concatenated_unique,
+        concatenated_duplicate_rate=safe_percentage(total - concatenated_unique, total),
+    )
+
+
 def build_audit() -> dict:
     evaluations = read_all_csv(PREDICTIONS_DIR, "price_candidate_evaluation_*.csv")
     candidates = read_all_csv(PROCESSED_DIR, "price_based_candidates_*.csv")
@@ -379,12 +405,15 @@ def build_audit() -> dict:
     evaluations["integrity_candidate_key"] = candidate_key_series(evaluations)
     evaluations["integrity_exact_eval_key"] = exact_evaluation_key_series(evaluations)
 
-    total_rows = len(evaluations)
-    unique_candidate_keys = int(evaluations["integrity_candidate_key"].nunique()) if total_rows else 0
-    duplicate_rows = max(total_rows - unique_candidate_keys, 0)
-    exact_unique_keys = int(evaluations["integrity_exact_eval_key"].nunique()) if total_rows else 0
+    snapshot = snapshot_duplicate_audit(evaluations)
+    total_rows = snapshot["rows"]
+    unique_candidate_keys = snapshot["unique_keys"]
+    duplicate_rows = snapshot["duplicate_rows"]
+    duplicate_rate = snapshot["duplicate_rate"]
+    latest_snapshot = evaluations[evaluations["source_file"].astype(str).map(lambda p: Path(p).name).eq(snapshot["basis_file"])] \
+        if total_rows else evaluations
+    exact_unique_keys = int(latest_snapshot["integrity_exact_eval_key"].nunique()) if total_rows else 0
     exact_duplicate_rows = max(total_rows - exact_unique_keys, 0)
-    duplicate_rate = safe_percentage(duplicate_rows, total_rows)
 
     stock_signal_counts = 0
     if not evaluations.empty and {"stock_code", "signal_date"}.issubset(evaluations.columns):
@@ -444,6 +473,11 @@ def build_audit() -> dict:
             "unique_evaluation_keys": unique_candidate_keys,
             "duplicate_rows": duplicate_rows,
             "duplicate_rate": duplicate_rate,
+            "duplicate_rate_basis": "latest cumulative snapshot: " + snapshot["basis_file"],
+            "snapshot_files": snapshot["snapshot_files"],
+            "concatenated_snapshot_rows": snapshot["concatenated_rows"],
+            "concatenated_duplicate_rows": snapshot["concatenated_duplicate_rows"],
+            "concatenated_duplicate_rate": snapshot["concatenated_duplicate_rate"],
             "exact_duplicate_rows": exact_duplicate_rows,
             "same_stock_signal_repeated_keys": stock_signal_counts,
             "candidate_reevaluated_across_files": source_repeats,
@@ -518,7 +552,10 @@ def write_report(audit: dict) -> tuple[Path, Path]:
         f"- Total evaluation rows: **{summary['total_evaluation_rows']}**",
         f"- Unique evaluation keys: **{summary['unique_evaluation_keys']}**",
         f"- Duplicate rows by candidate key: **{summary['duplicate_rows']}**",
-        f"- Duplicate rate: **{summary['duplicate_rate']}%**",
+        f"- Duplicate rate: **{summary['duplicate_rate']}%** ({summary['duplicate_rate_basis']})",
+        f"- Reference only, all {summary['snapshot_files']} cumulative snapshots concatenated: "
+        f"{summary['concatenated_snapshot_rows']} rows, {summary['concatenated_duplicate_rate']}% repeats "
+        "(each snapshot repeats earlier candidates by design; not data corruption)",
         f"- Exact same-day duplicate rows: **{summary['exact_duplicate_rows']}**",
         f"- Same stock_code + signal_date repeated keys: **{summary['same_stock_signal_repeated_keys']}**",
         f"- Same candidate re-evaluated across multiple files: **{summary['candidate_reevaluated_across_files']}**",
