@@ -1,0 +1,116 @@
+{
+  "scope": "ml_beta_original_forecasts",
+  "cost_assumption": 0.003,
+  "entry": "next session open, exit fifth session close",
+  "model_order": "frozen probability descending",
+  "feature_note": "return_20d/volatility_20d read from the current completed history (adjusted prices)",
+  "results": {
+    "top5": {
+      "k": 5,
+      "require_traded": true,
+      "outcome": "net_return_proxy",
+      "score": "probability_above_cost",
+      "dates": 31,
+      "dates_skipped": 0,
+      "mean_pool_size": 834.9354838709677,
+      "selectors": {
+        "model": {
+          "mean_daily_net_return": 0.0020107496723173147,
+          "mean_daily_success_rate": 0.45806451612903226
+        },
+        "random": {
+          "mean_daily_net_return": -0.0024614179280323806,
+          "mean_daily_success_rate": 0.43567741935483867
+        },
+        "momentum": {
+          "mean_daily_net_return": 0.0007376119873857986,
+          "mean_daily_success_rate": 0.43870967741935496
+        },
+        "low_vol": {
+          "mean_daily_net_return": -0.006933037908811718,
+          "mean_daily_success_rate": 0.34838709677419344
+        },
+        "pool": {
+          "mean_daily_net_return": -0.0009377692806219566,
+          "mean_daily_success_rate": 0.4390464854247056
+        }
+      },
+      "model_minus": {
+        "random": {
+          "mean": 0.004472167600349697,
+          "lower_95": -0.01581391430957856,
+          "upper_95": 0.026496931531625544
+        },
+        "momentum": {
+          "mean": 0.0012731376849315084,
+          "lower_95": -0.028110813238439735,
+          "upper_95": 0.03159293506844353
+        },
+        "low_vol": {
+          "mean": 0.008943787581129032,
+          "lower_95": -0.03157738920105913,
+          "upper_95": 0.057525592744134615
+        },
+        "pool": {
+          "mean": 0.00294851895293927,
+          "lower_95": -0.01715898775884265,
+          "upper_95": 0.024840653876010352
+        }
+      }
+    },
+    "top20": {
+      "k": 20,
+      "require_traded": true,
+      "outcome": "net_return_proxy",
+      "score": "probability_above_cost",
+      "dates": 31,
+      "dates_skipped": 0,
+      "mean_pool_size": 834.9354838709677,
+      "selectors": {
+        "model": {
+          "mean_daily_net_return": 0.0029991453763736184,
+          "mean_daily_success_rate": 0.4612903225806451
+        },
+        "random": {
+          "mean_daily_net_return": -0.0006447854074293262,
+          "mean_daily_success_rate": 0.43996774193548377
+        },
+        "momentum": {
+          "mean_daily_net_return": -0.01085816118331129,
+          "mean_daily_success_rate": 0.3983870967741935
+        },
+        "low_vol": {
+          "mean_daily_net_return": -0.0019125405332223195,
+          "mean_daily_success_rate": 0.41129032258064524
+        },
+        "pool": {
+          "mean_daily_net_return": -0.0009377692806219566,
+          "mean_daily_success_rate": 0.4390464854247056
+        }
+      },
+      "model_minus": {
+        "random": {
+          "mean": 0.0036439307838029428,
+          "lower_95": -0.006813711193877549,
+          "upper_95": 0.016742955839954596
+        },
+        "momentum": {
+          "mean": 0.01385730655968491,
+          "lower_95": -0.006145635208600515,
+          "upper_95": 0.03683707602522457
+        },
+        "low_vol": {
+          "mean": 0.0049116859095959375,
+          "lower_95": -0.0289052104087879,
+          "upper_95": 0.04484788602191051
+        },
+        "pool": {
+          "mean": 0.003936914656995574,
+          "lower_95": -0.0063512221511076005,
+          "upper_95": 0.016812285516484622
+        }
+      }
+    }
+  },
+  "generated_at": "2027-01-02T01:12:21.120870+09:00"
+}
