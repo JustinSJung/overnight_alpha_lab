@@ -24,6 +24,12 @@ stage_outputs() {
     if [ -f reports/daily_review/forecast_grade_archive_status.json ]; then
         git add reports/daily_review/forecast_grade_archive_status.json
     fi
+    if compgen -G 'reports/daily_review/*_ml_next_open_baselines.json' > /dev/null; then
+        git add -- reports/daily_review/*_ml_next_open_baselines.json
+    fi
+    if [ -f reports/daily_review/ml_next_open_baselines_status.json ]; then
+        git add reports/daily_review/ml_next_open_baselines_status.json
+    fi
     if [ "${FEEDBACK_READY:-false}" = true ]; then
         git add -- reports/daily_review/forecast_feedback_status.json
         if compgen -G 'data/forecast_feedback/v1/????-??-??.json' > /dev/null; then

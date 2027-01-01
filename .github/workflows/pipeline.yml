@@ -144,6 +144,7 @@ jobs:
           git add data/predictions/ml_price_forecasts_*.csv || true
           git add reports/daily_prediction/*.md || true
           git add reports/daily_review/*.md || true
+          git add reports/daily_review/*_legacy_baseline_comparison.json || true
           git add reports/single_stock/*.md || true
           git add docs/*.md || true
           git add docs/*.html || true

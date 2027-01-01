@@ -166,6 +166,14 @@ def release_beta(state_dir, universe, model_dir, ledger_dir, public_output, goal
         write_json(dict(schema='forecast_grade_archive_v1', status='archive_unavailable',
                         error_type=type(error).__name__, generated_at=datetime.now(KST).isoformat()),
                    report_path.parent / 'forecast_grade_archive_status.json')
+    # Same dates, same names, same cost: model top-k versus random / momentum / low volatility.
+    try:
+        from src.report_generator.baseline_comparison_report import write_ml_baselines
+        write_ml_baselines(history, ledger_dir, report_path.parent, datetime.now(KST) if live_clock else now)
+    except Exception as error:
+        write_json(dict(schema='ml_next_open_baselines_v1', status='comparison_unavailable',
+                        error_type=type(error).__name__, generated_at=datetime.now(KST).isoformat()),
+                   report_path.parent / 'ml_next_open_baselines_status.json')
     improvement['activation'] = ('existing_original_preserved' if not learning['publication_uses_current_model']
                                  else 'current_model_used')
     if improvement['status'] != 'audit_unavailable':
