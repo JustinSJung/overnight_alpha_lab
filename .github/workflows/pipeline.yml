@@ -125,6 +125,7 @@ jobs:
           git add data/processed/daily_price_signals_*.csv || true
           git add data/processed/price_based_candidates_*.csv || true
           git add data/processed/price_signal_diagnostics_summary_*.csv || true
+          git add data/processed/evaluation_integrity_audit_summary_*.csv || true
           git add data/processed/news_provider_features_*.csv || true
           git add data/processed/news_provider_status_*.csv || true
           if .venv-ml/bin/python -c 'from src.features.news_learning import read_archive; read_archive("data/news_learning")'; then
