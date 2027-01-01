@@ -11,6 +11,11 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from src.evaluation.execution_adjusted import (
+    LEGACY_EXECUTION_NOTE,
+    LEGACY_EXECUTION_NOTE_KO,
+    open_entry_summary,
+)
 from src.evaluation.metrics import (
     classify_confidence_status,
     dedupe_evaluations,
@@ -240,6 +245,10 @@ def format_return_pct(value):
     return f"{value * 100:.2f}%"
 
 
+def format_rate(value):
+    return "N/A" if value is None else f"{value}%"
+
+
 def render_kpi_value(value, suffix="", css_class=""):
     if value is None:
         return "\n".join([
@@ -395,6 +404,10 @@ def build_metrics():
         price_pending_count = int((price_results == "pending").sum())
         if price_evaluated_count > 0:
             price_success_rate = price_success_count / price_evaluated_count
+
+    # Executable reference: next-session open entry, net of fixed round-trip cost.
+    open_entry_t1 = open_entry_summary(unique_price_eval, 1)
+    open_entry_t5 = open_entry_summary(unique_price_eval, 5)
 
     waiting_for_outcome_count = 0
     not_scored_count = 0
@@ -747,6 +760,10 @@ def build_metrics():
         "data_unavailable_count": data_unavailable_count,
         "data_unavailable_reason_counts": data_unavailable_reason_counts,
         "price_success_rate": round(price_success_rate * 100, 2),
+        "open_entry_t1": open_entry_t1,
+        "open_entry_t5": open_entry_t5,
+        "legacy_execution_note": LEGACY_EXECUTION_NOTE,
+        "legacy_execution_note_ko": LEGACY_EXECUTION_NOTE_KO,
         "reliability_score": round(reliability_score, 1),
         "benchmark_evaluated_count": benchmark_evaluated_count,
         "benchmark_success_count": benchmark_success_count,
@@ -1898,6 +1915,13 @@ def build_diagnostics_html(metrics, stock_data):
           <div class="ko-desc">KIS 가격 후보 성공률</div>
           <div class="value success">{metrics["price_success_rate"]}%</div>
           <div class="mini-bar"><span style="width: {success_width:.0f}%"></span></div>
+          <div class="muted-helper">{metrics["legacy_execution_note"]}<br>{metrics["legacy_execution_note_ko"]}</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="label">Next-Open Entry, Net of 0.3% (T1 / T5)</div>
+          <div class="ko-desc">다음 거래일 시가 진입, 비용 0.3% 반영 (T1 / T5)</div>
+          <div class="value">{format_rate(metrics["open_entry_t1"]["success_rate"])} / {format_rate(metrics["open_entry_t5"]["success_rate"])}</div>
+          <div class="muted-helper">Evaluated: {metrics["open_entry_t1"]["evaluated_count"]} / {metrics["open_entry_t5"]["evaluated_count"]}. No next open = pending, never estimated.<br>평가: {metrics["open_entry_t1"]["evaluated_count"]} / {metrics["open_entry_t5"]["evaluated_count"]}. 다음 시가가 없으면 추정하지 않고 대기로 둡니다.</div>
         </div>
         <div class="card kpi-card">
           <div class="label">Price Evaluated Cases</div>
@@ -2732,7 +2756,13 @@ def build_html(metrics, stock_data):
           <div class="ko-desc">가격 후보 성공률 (전체, 참고용)</div>
           <div class="value success">{metrics["price_success_rate"]}%</div>
           <div class="mini-bar"><span style="width: {success_width:.0f}%"></span></div>
-          <div class="muted-helper">Blends buy-type and avoid-type candidates. See directional breakdown below.<br>매수형과 회피형 후보를 합산한 값입니다. 아래 방향별 성과를 함께 확인하세요.</div>
+          <div class="muted-helper">Blends buy-type and avoid-type candidates. See directional breakdown below.<br>매수형과 회피형 후보를 합산한 값입니다. 아래 방향별 성과를 함께 확인하세요.<br>{metrics["legacy_execution_note"]}<br>{metrics["legacy_execution_note_ko"]}</div>
+        </div>
+        <div class="card">
+          <div class="label">Next-Open Entry Success, Net of 0.3% (T1 / T5)</div>
+          <div class="ko-desc">다음 거래일 시가 진입 성공률, 비용 0.3% 반영 (T1 / T5)</div>
+          <div class="value">{format_rate(metrics["open_entry_t1"]["success_rate"])} / {format_rate(metrics["open_entry_t5"]["success_rate"])}</div>
+          <div class="muted-helper">Evaluated: {metrics["open_entry_t1"]["evaluated_count"]} / {metrics["open_entry_t5"]["evaluated_count"]}<br>평가 완료: {metrics["open_entry_t1"]["evaluated_count"]} / {metrics["open_entry_t5"]["evaluated_count"]}</div>
         </div>
         <div class="card">
           <div class="label">Benchmark-Adjusted Success Rate</div>
