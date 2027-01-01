@@ -157,6 +157,15 @@ def release_beta(state_dir, universe, model_dir, ledger_dir, public_output, goal
                          report_path.with_name(report_path.stem + '_learning.json'), now=None if live_clock else now,
                          family=family, promotion=improvement)
     copy_primary_originals(ledger_dir, state_dir / 'primary_originals')
+    # Durable case-level grades and calibration; cannot stop publication.
+    from src.evaluator.forecast_grade_archive import update_archive
+    try:
+        update_archive(ledger_dir, ROOT / 'data/forecast_grades/v1', report_path.parent,
+                       None if live_clock else now)
+    except Exception as error:
+        write_json(dict(schema='forecast_grade_archive_v1', status='archive_unavailable',
+                        error_type=type(error).__name__, generated_at=datetime.now(KST).isoformat()),
+                   report_path.parent / 'forecast_grade_archive_status.json')
     improvement['activation'] = ('existing_original_preserved' if not learning['publication_uses_current_model']
                                  else 'current_model_used')
     if improvement['status'] != 'audit_unavailable':
