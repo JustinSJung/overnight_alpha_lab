@@ -18,6 +18,7 @@ from src.evaluation.execution_adjusted import (
 )
 from src.evaluation.unavailable_outcomes import legacy_availability_summary
 from src.evaluation.date_block_reliability import date_block_reliability
+from src.report_generator.baseline_comparison_report import latest_legacy_line
 from src.evaluation.metrics import (
     classify_confidence_status,
     dedupe_evaluations,
@@ -247,8 +248,48 @@ def format_return_pct(value):
     return f"{value * 100:.2f}%"
 
 
+def escape_html(text):
+    from html import escape
+    return escape(str(text))
+
+
 def format_rate(value):
     return "N/A" if value is None else f"{value}%"
+
+
+def unavailable_footnote(by_direction):
+    """Footnote: success rates if missing-price cases counted as failures, with reason counts."""
+    parts = []
+    for side, label in (("buy", "매수형"), ("avoid", "회피형")):
+        m = by_direction.get(side) or {}
+        excluded, failed = m.get("success_rate_excluding_unavailable"), m.get("success_rate_unavailable_as_failure")
+        if excluded is None:
+            continue
+        reasons = ", ".join(f"{k} {v}" for k, v in sorted((m.get("unavailable_by_reason") or {}).items())) or "없음"
+        failed_text = "N/A" if failed is None else f"{failed * 100:.2f}%"
+        parts.append(f"{label} {excluded * 100:.2f}% → 가격 없음을 실패로 치면 {failed_text} "
+                     f"(가격 없음 {m.get('unavailable_cases', 0)}건: {reasons})")
+    if not parts:
+        return ""
+    return ("* 종가 진입 기준 성공률은 가격이 없는 사례를 빼고 계산합니다. " + " / ".join(parts)
+            + ". insufficient_price_history는 가격 이력이 신호일까지 닿지 않는 수집 공백입니다.")
+
+
+def open_entry_cards(metrics, card_class="card"):
+    d = metrics["open_entry_by_direction"]
+    return f'''
+        <div class="{card_class} primary">
+          <div class="label">Buy-Type, Next-Open Entry Net of 0.3% (T1 / T5)</div>
+          <div class="ko-desc">매수형: 다음 거래일 시가 진입, 비용 0.3% (T1 / T5)</div>
+          <div class="value">{format_rate(d["buy_t1"]["success_rate"])} / {format_rate(d["buy_t5"]["success_rate"])}</div>
+          <div class="muted-helper">Evaluated {d["buy_t1"]["evaluated_count"]} / {d["buy_t5"]["evaluated_count"]}. Success = net return above 0.<br>평가 {d["buy_t1"]["evaluated_count"]} / {d["buy_t5"]["evaluated_count"]}건. 비용 뒤 수익이면 성공.</div>
+        </div>
+        <div class="{card_class} primary">
+          <div class="label">Avoid-Type, Next-Open Entry Net of 0.3% (T1 / T5)</div>
+          <div class="ko-desc">회피형: 다음 거래일 시가 기준, 비용 0.3% (T1 / T5)</div>
+          <div class="value">{format_rate(d["avoid_t1"]["success_rate"])} / {format_rate(d["avoid_t5"]["success_rate"])}</div>
+          <div class="muted-helper">Cost makes an avoid call easier to count as success. Without cost: {format_rate(d["avoid_t1_no_cost"]["success_rate"])} / {format_rate(d["avoid_t5_no_cost"]["success_rate"])}.<br>비용 때문에 성공 판정이 유리해짐. 비용 없이 채점하면 {format_rate(d["avoid_t1_no_cost"]["success_rate"])} / {format_rate(d["avoid_t5_no_cost"]["success_rate"])}.</div>
+        </div>'''
 
 
 def render_kpi_value(value, suffix="", css_class=""):
@@ -411,6 +452,20 @@ def build_metrics():
     open_entry_t1 = open_entry_summary(unique_price_eval, 1)
     open_entry_t5 = open_entry_summary(unique_price_eval, 5)
     legacy_availability = legacy_availability_summary(unique_price_eval)
+    # Buy and avoid calls succeed in opposite directions, so they are never blended
+    # into one headline. Avoid is also scored without cost: a fixed cost makes
+    # "buying would have lost" easier, which flatters avoid calls.
+    open_entry_by_direction = {
+        f"{side}_t{h}": open_entry_summary(unique_price_eval, h, side) for side in ("buy", "avoid") for h in (1, 5)
+    }
+    open_entry_by_direction.update({
+        f"avoid_t{h}_no_cost": open_entry_summary(unique_price_eval, h, "avoid", cost=0.0) for h in (1, 5)
+    })
+    eval_directions = direction_series(unique_price_eval).reindex(unique_price_eval.index) if not unique_price_eval.empty else pd.Series(dtype=object)
+    availability_by_direction = {
+        side: legacy_availability_summary(unique_price_eval[eval_directions.eq(side)]) for side in ("buy", "avoid")
+    }
+    baseline_comparison_line = latest_legacy_line() or "단순 기준 비교 결과가 아직 없습니다."
 
     waiting_for_outcome_count = 0
     not_scored_count = 0
@@ -772,6 +827,10 @@ def build_metrics():
         "open_entry_t1": open_entry_t1,
         "open_entry_t5": open_entry_t5,
         "legacy_availability": legacy_availability,
+        "open_entry_by_direction": open_entry_by_direction,
+        "availability_by_direction": availability_by_direction,
+        "unavailable_footnote": unavailable_footnote(availability_by_direction),
+        "baseline_comparison_line": baseline_comparison_line,
         "price_success_rate_unavailable_as_failure": (
             None if legacy_availability["success_rate_unavailable_as_failure"] is None
             else round(legacy_availability["success_rate_unavailable_as_failure"] * 100, 2)),
@@ -1570,8 +1629,8 @@ def build_diagnostics_html(metrics, stock_data):
           </div>
           <div class="hero-stats">
             <div class="hero-stat">
-              <span>Price Success Rate / 가격 후보 성공률</span>
-              <b>{metrics["price_success_rate"]}%</b>
+              <span>Buy / Avoid, next open net 0.3% (T1) / 매수형·회피형</span>
+              <b>{format_rate(metrics["open_entry_by_direction"]["buy_t1"]["success_rate"])} / {format_rate(metrics["open_entry_by_direction"]["avoid_t1"]["success_rate"])}</b>
             </div>
             <div class="hero-stat">
               <span>Price Evaluated Cases / 가격 후보 평가 완료</span>
@@ -1928,19 +1987,7 @@ def build_diagnostics_html(metrics, stock_data):
         </div>
       </div>
       <div class="kpi-grid">
-        <div class="card kpi-card primary">
-          <div class="label">Price Success Rate</div>
-          <div class="ko-desc">KIS 가격 후보 성공률</div>
-          <div class="value success">{metrics["price_success_rate"]}%</div>
-          <div class="mini-bar"><span style="width: {success_width:.0f}%"></span></div>
-          <div class="muted-helper">{metrics["legacy_execution_note"]}<br>{metrics["legacy_execution_note_ko"]}</div>
-        </div>
-        <div class="card kpi-card">
-          <div class="label">Next-Open Entry, Net of 0.3% (T1 / T5)</div>
-          <div class="ko-desc">다음 거래일 시가 진입, 비용 0.3% 반영 (T1 / T5)</div>
-          <div class="value">{format_rate(metrics["open_entry_t1"]["success_rate"])} / {format_rate(metrics["open_entry_t5"]["success_rate"])}</div>
-          <div class="muted-helper">Evaluated: {metrics["open_entry_t1"]["evaluated_count"]} / {metrics["open_entry_t5"]["evaluated_count"]}. No next open = pending, never estimated.<br>평가: {metrics["open_entry_t1"]["evaluated_count"]} / {metrics["open_entry_t5"]["evaluated_count"]}. 다음 시가가 없으면 추정하지 않고 대기로 둡니다.</div>
-        </div>
+{open_entry_cards(metrics, "card kpi-card")}
         <div class="card kpi-card">
           <div class="label">Price Evaluated Cases</div>
           <div class="ko-desc">가격 후보 평가 완료</div>
@@ -1968,12 +2015,6 @@ def build_diagnostics_html(metrics, stock_data):
           <div class="value">{metrics["not_scored_count"]}</div>
         </div>
         <div class="card kpi-card">
-          <div class="label">Success Rate if Unavailable = Failure</div>
-          <div class="ko-desc">가격 없는 사례를 실패로 친 성공률 (제외 시 {metrics["price_success_rate"]}%)</div>
-          <div class="value">{format_rate(metrics["price_success_rate_unavailable_as_failure"])}</div>
-          <div class="muted-helper">Unavailable with a buy/avoid direction: {metrics["legacy_availability"]["unavailable_cases"]} &mdash; {", ".join(f"{reason}: {count}" for reason, count in metrics["legacy_availability"]["unavailable_by_reason"].items()) or "n/a"}</div>
-        </div>
-        <div class="card kpi-card">
           <div class="label">Data Unavailable</div>
           <div class="ko-desc">데이터 없음 &mdash; {", ".join(f"{reason}: {count}" for reason, count in metrics["data_unavailable_reason_counts"].items()) or "n/a"}</div>
           <div class="value risk">{metrics["data_unavailable_count"]}</div>
@@ -1982,6 +2023,12 @@ def build_diagnostics_html(metrics, stock_data):
           <div class="label">Price Candidates</div>
           <div class="ko-desc">오늘 가격 기반 후보</div>
           <div class="value">{metrics["price_candidate_rows"]}</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="label">Simple-Selector Comparison</div>
+          <div class="ko-desc">단순 기준 비교</div>
+          <div class="muted-helper">{escape_html(metrics["baseline_comparison_line"])}</div>
+          <div class="muted-helper">{escape_html(metrics["unavailable_footnote"])}</div>
         </div>
         <div class="card kpi-card">
           <div class="label">Benchmark-Adjusted Success Rate</div>
@@ -2087,9 +2134,9 @@ def build_diagnostics_html(metrics, stock_data):
         </div>
       </div>
       <div class="kpi-grid">
-        <div class="card kpi-card primary">
-          <div class="label">Overall Price Success Rate</div>
-          <div class="ko-desc">전체 가격 후보 성공률</div>
+        <div class="card kpi-card">
+          <div class="label">Overall Price Success Rate (buy + avoid blended, reference)</div>
+          <div class="ko-desc">전체 가격 후보 성공률 (매수형·회피형 합산, 신호 당일 종가 진입, 참고용)</div>
           {render_kpi_value(metrics["diagnostics_overall_success_rate"], "%", "success")}
         </div>
         <div class="card kpi-card">
@@ -2224,8 +2271,8 @@ def build_diagnostics_html(metrics, stock_data):
       </div>
       <div class="signal-grid">
         <div class="card">
-          <div class="label">Raw Success Rate</div>
-          <div class="ko-desc">단순 성공률</div>
+          <div class="label">Raw Success Rate (blended, reference)</div>
+          <div class="ko-desc">단순 성공률 (합산, 참고용)</div>
           {render_kpi_value(metrics["performance_audit_raw_success_rate"], "%")}
         </div>
         <div class="card">
@@ -2775,19 +2822,7 @@ def build_html(metrics, stock_data):
           <div class="value">{metrics["reliability_score"]} / 100</div>
           <div class="mini-bar"><span style="width: {reliability_width:.0f}%"></span></div>
         </div>
-        <div class="card">
-          <div class="label">Price Success Rate (All, Reference)</div>
-          <div class="ko-desc">가격 후보 성공률 (전체, 참고용)</div>
-          <div class="value success">{metrics["price_success_rate"]}%</div>
-          <div class="mini-bar"><span style="width: {success_width:.0f}%"></span></div>
-          <div class="muted-helper">Blends buy-type and avoid-type candidates. See directional breakdown below.<br>매수형과 회피형 후보를 합산한 값입니다. 아래 방향별 성과를 함께 확인하세요.<br>{metrics["legacy_execution_note"]}<br>{metrics["legacy_execution_note_ko"]}</div>
-        </div>
-        <div class="card">
-          <div class="label">Next-Open Entry Success, Net of 0.3% (T1 / T5)</div>
-          <div class="ko-desc">다음 거래일 시가 진입 성공률, 비용 0.3% 반영 (T1 / T5)</div>
-          <div class="value">{format_rate(metrics["open_entry_t1"]["success_rate"])} / {format_rate(metrics["open_entry_t5"]["success_rate"])}</div>
-          <div class="muted-helper">Evaluated: {metrics["open_entry_t1"]["evaluated_count"]} / {metrics["open_entry_t5"]["evaluated_count"]}<br>평가 완료: {metrics["open_entry_t1"]["evaluated_count"]} / {metrics["open_entry_t5"]["evaluated_count"]}</div>
-        </div>
+{open_entry_cards(metrics)}
         <div class="card">
           <div class="label">Benchmark-Adjusted Success Rate</div>
           <div class="ko-desc">시장 대비 성공률</div>
@@ -2812,19 +2847,20 @@ def build_html(metrics, stock_data):
       <div class="section-heading">
         <h2>Historical Signal Performance <span class="heading-ko">기존 가격 신호 성과</span></h2>
         <p class="section-subtitle">Buy-type and avoid-type candidates are evaluated in opposite directions, so their success rates are shown separately as the primary metrics. 매수형과 회피형 후보는 성공 방향이 반대이므로 방향별 성과를 핵심 지표로 우선 표시합니다.</p>
+        <p class="section-subtitle"><b>{escape_html(metrics["baseline_comparison_line"])}</b></p>
       </div>
       <div class="signal-grid">
         <div class="card primary">
           <div class="label">Buy-Type Candidate Success Rate</div>
           <div class="ko-desc">매수형 후보 성과</div>
           {render_kpi_value(metrics["buy_success_rate"], "%")}
-          <div class="muted-helper">Evaluated cases: {metrics["buy_evaluated_count"]}<br>평가 완료: {metrics["buy_evaluated_count"]}</div>
+          <div class="muted-helper">Evaluated cases: {metrics["buy_evaluated_count"]}<br>평가 완료: {metrics["buy_evaluated_count"]}<br>{metrics["legacy_execution_note_ko"]}</div>
         </div>
         <div class="card primary">
           <div class="label">Avoid-Type Candidate Success Rate</div>
           <div class="ko-desc">회피형 후보 성과</div>
           {render_kpi_value(metrics["avoid_success_rate"], "%")}
-          <div class="muted-helper">Evaluated cases: {metrics["avoid_evaluated_count"]}<br>평가 완료: {metrics["avoid_evaluated_count"]}</div>
+          <div class="muted-helper">Evaluated cases: {metrics["avoid_evaluated_count"]}<br>평가 완료: {metrics["avoid_evaluated_count"]}<br>{metrics["legacy_execution_note_ko"]}</div>
         </div>
         <div class="card">
           <div class="label">Recent 7-Day Success Rate</div>
@@ -2849,12 +2885,6 @@ def build_html(metrics, stock_data):
           <div class="muted-helper">Not a buy/avoid directional call, so no success/failure applies.<br>매수/회피 방향성 판단이 아니므로 성공/실패를 매기지 않습니다.</div>
         </div>
         <div class="card">
-          <div class="label">Success Rate if Unavailable = Failure</div>
-          <div class="ko-desc">가격 없는 사례를 실패로 친 성공률 (제외 시 {metrics["price_success_rate"]}%)</div>
-          <div class="value">{format_rate(metrics["price_success_rate_unavailable_as_failure"])}</div>
-          <div class="muted-helper">Unavailable cases with a buy/avoid direction: {metrics["legacy_availability"]["unavailable_cases"]}<br>방향이 있는데 가격이 없는 사례: {metrics["legacy_availability"]["unavailable_cases"]}</div>
-        </div>
-        <div class="card">
           <div class="label">Data Unavailable</div>
           <div class="ko-desc">데이터 없음</div>
           <div class="value risk">{metrics["data_unavailable_count"]}</div>
@@ -2866,6 +2896,7 @@ def build_html(metrics, stock_data):
           <div class="value">{metrics["price_candidate_rows"]}</div>
         </div>
       </div>
+      <p class="muted-helper">{escape_html(metrics["unavailable_footnote"])}</p>
     </section>
 
     <section class="section">
@@ -2930,12 +2961,6 @@ def build_html(metrics, stock_data):
           <div class="ko-desc">회피형 추천 품질</div>
           <div>{simple_status(avoid_en, avoid_ko, avoid_class)}</div>
           <div class="muted-helper">{format_metric_value(metrics["avoid_success_rate"], "%")} · {metrics["avoid_evaluated_count"]} evaluated<br>{format_metric_value(metrics["avoid_success_rate"], "%")} · 평가 완료 {metrics["avoid_evaluated_count"]}건</div>
-        </div>
-        <div class="card">
-          <div class="label">Overall Candidate Performance (All, Reference)</div>
-          <div class="ko-desc">전체 후보 성과 (혼합, 참고용)</div>
-          <div>{simple_status(overall_en, overall_ko, overall_class)}</div>
-          <div class="muted-helper">{metrics["price_success_rate"]}%</div>
         </div>
         <div class="card">
           <div class="label">Top Selected Group Performance</div>

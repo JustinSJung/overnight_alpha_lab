@@ -69,17 +69,21 @@ def add_open_entry_columns(df: pd.DataFrame, cost: float = ROUND_TRIP_COST) -> p
         out[f"open_entry_net_return_t{h}"] = gross - cost
         out[f"success_open_net_t{h}"] = classify_net(gross - cost, direction)
     out["open_entry_cost_assumption"] = cost
+    out["open_entry_direction"] = direction
     out["entry_limit_up_flag"] = next_open.ge(LIMIT_MOVE_FLAG)
     out["day1_limit_down_flag"] = _numeric(out, "next_close_return").le(-LIMIT_MOVE_FLAG)
     return out
 
 
-def open_entry_summary(df: pd.DataFrame, horizon: int = 1) -> dict:
-    """Counts for one horizon; rows without a next open stay pending, never estimated."""
+def open_entry_summary(df: pd.DataFrame, horizon: int = 1, direction: str | None = None,
+                       cost: float = ROUND_TRIP_COST) -> dict:
+    """Counts for one horizon (optionally one direction); rows without a next open stay pending, never estimated."""
     if df.empty:
         return {"evaluated_count": 0, "success_count": 0, "failure_count": 0, "pending_count": 0,
                 "success_rate": None, "entry_limit_up_flags": 0, "day1_limit_down_flags": 0}
-    adjusted = add_open_entry_columns(df)
+    adjusted = add_open_entry_columns(df, cost=cost)
+    if direction is not None:
+        adjusted = adjusted[adjusted["open_entry_direction"].eq(direction)]
     result = adjusted[f"success_open_net_t{horizon}"]
     success = int(result.eq(RESULT_SUCCESS).sum())
     failure = int(result.eq(RESULT_FAILURE).sum())

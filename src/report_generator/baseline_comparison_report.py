@@ -102,6 +102,46 @@ def write_ml_baselines(history, ledger_dir, report_dir, now) -> dict | None:
     return payload
 
 
+def verdict(diff: dict) -> str:
+    lower, upper = diff.get("lower_95"), diff.get("upper_95")
+    if lower is None or upper is None:
+        return "구간 없음"
+    if lower > 0:
+        return "우위"
+    if upper < 0:
+        return "열위"
+    return "구분 안 됨"
+
+
+def summary_line(payload: dict, key: str = "t1_top10") -> str | None:
+    """One Korean sentence for the dashboard; None when the comparison is missing."""
+    result = (payload or {}).get("results", {}).get(key)
+    if not result or not result.get("model_minus"):
+        return None
+    names = {"random": "무작위", "low_vol": "저변동성", "momentum": "20일 모멘텀"}
+    parts = []
+    for other in ("random", "low_vol", "momentum"):
+        d = result["model_minus"].get(other)
+        if d is None:
+            continue
+        interval = ("" if d["lower_95"] is None else
+                    f" [{d['lower_95'] * 100:+.2f}, {d['upper_95'] * 100:+.2f}]")
+        parts.append(f"{names[other]} 대비 {verdict(d)} ({d['mean'] * 100:+.2f}%p{interval})")
+    horizon, top = key.split("_")
+    return (f"단순 기준 비교 ({horizon.upper()}, 상위 {top[3:]}개, 같은 날짜·같은 후보·비용 0.3%, "
+            f"{result['dates']}개 신호일): " + ", ".join(parts))
+
+
+def latest_legacy_line(report_dir: Path = REPORT_DIR) -> str | None:
+    paths = sorted(Path(report_dir).glob("*_legacy_baseline_comparison.json"))
+    if not paths:
+        return None
+    try:
+        return summary_line(json.loads(paths[-1].read_text(encoding="utf-8")))
+    except (ValueError, KeyError, TypeError):
+        return None
+
+
 def main():
     evaluations = read_all_csv(PREDICTIONS_DIR, "price_candidate_evaluation_*.csv")
     if evaluations.empty:
